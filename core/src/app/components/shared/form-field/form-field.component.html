@@ -7,30 +7,34 @@
 
   <ion-label class="webmapp-formfield-label" position="stacked">
     {{ label | wmtrans }}
-    <span *ngIf="secondary" class="webmapp-formfield-label-secondary">
-      ({{ secondary | wmtrans }})
-    </span>
-    <span *ngIf="required" class="webmapp-formfield-label-required"> * </span>
+    @if (secondary) {
+    <span class="webmapp-formfield-label-secondary"> ({{ secondary | wmtrans }}) </span>
+    } @if (required) {
+    <span class="webmapp-formfield-label-required"> * </span>
+    }
   </ion-label>
 
+  @if (!textArea && !hasContent()) {
   <ion-input
-    *ngIf="!textArea && !hasContent()"
     placeholder="{{placeholder | wmtrans}}"
     [(ngModel)]="value"
     (ngModelChange)="valueChanged()"
   ></ion-input>
+  } @if (textArea && !hasContent()) {
   <ion-textarea
     [autoGrow]="!!value"
     placeholder="{{placeholder | wmtrans}}"
-    *ngIf="textArea  && !hasContent()"
     [(ngModel)]="value"
     (ngModelChange)="valueChanged()"
   ></ion-textarea>
+  }
 
   <div #content class="webmapp-formfield-content">
     <ng-content></ng-content>
   </div>
 </ion-item>
-<div class="webmapp-formfield-error" *ngIf="!isValid && validate">
+@if (!isValid && validate) {
+<div class="webmapp-formfield-error">
   {{ error | wmtrans }}
 </div>
+}

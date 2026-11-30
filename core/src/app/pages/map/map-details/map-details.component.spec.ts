@@ -1,4 +1,4 @@
-import {AnimationController, GestureController, Platform} from '@ionic/angular';
+import {AnimationController, GestureController, Platform} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {featureOpened} from '@wm-core/store/features/features.selector';
 import {setMapDetailsStatus} from '@wm-core/store/user-activity/user-activity.action';

@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, Input, OnInit, ViewEncapsulation} from '@angular/core';
-import {NavController} from '@ionic/angular';
+import {NavController} from '@ionic/angular/lazy';
 import {BehaviorSubject} from 'rxjs';
 import {GeohubService} from 'src/app/services/geohub.service';
 import {StatusService} from 'src/app/services/status.service';

@@ -2,7 +2,7 @@ import {ChangeDetectionStrategy, Component, ViewChild, ViewEncapsulation} from '
 import {Observable} from 'rxjs';
 import {StatusService} from 'src/app/services/status.service';
 import {select, Store} from '@ngrx/store';
-import {IonTabs} from '@ionic/angular';
+import {IonTabs} from '@ionic/angular/lazy';
 import {confAUTHEnable} from '@wm-core/store/conf/conf.selector';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';

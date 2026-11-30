@@ -10,7 +10,7 @@ import {
   ViewEncapsulation,
   inject,
 } from '@angular/core';
-import {CommonModule} from '@angular/common';
+
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {GpsBadgeKind} from 'src/app/services/gps-alert.service';
 import {prefersReducedMotion} from 'src/app/functions/prefers-reduced-motion';
@@ -32,20 +32,28 @@ const BADGE_LABEL: Record<GpsBadgeKind, string> = {
 @Component({
   selector: 'webmapp-gps-badge',
   template: `
-    <ng-container [ngSwitch]="shown">
-      <webmapp-gps-signal-icon *ngSwitchCase="'poor'"></webmapp-gps-signal-icon>
-      <webmapp-gps-signal-icon *ngSwitchCase="'good'" [full]="true"></webmapp-gps-signal-icon>
-      <svg *ngSwitchDefault viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
-        <path d="M7 7l10 10M17 7L7 17" />
-      </svg>
-    </ng-container>
-    <span class="webmapp-gps-sr" *ngIf="kind">{{ label | wmtrans }}</span>
-  `,
+@switch (shown) {
+  @case ('poor') {
+    <webmapp-gps-signal-icon></webmapp-gps-signal-icon>
+  }
+  @case ('good') {
+    <webmapp-gps-signal-icon [full]="true"></webmapp-gps-signal-icon>
+  }
+  @default {
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M7 7l10 10M17 7L7 17" />
+    </svg>
+  }
+}
+@if (kind) {
+  <span class="webmapp-gps-sr">{{ label | wmtrans }}</span>
+}
+`,
   styleUrls: ['./gps-badge.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, WmPipeModule, GpsSignalIconComponent],
+  imports: [WmPipeModule, GpsSignalIconComponent],
   host: {
     'class': 'webmapp-gps-badge',
     '[class.webmapp-gps-badge-on]': 'kind != null',
@@ -77,9 +85,19 @@ export class GpsBadgeComponent implements OnChanges, OnDestroy {
     if (next != null) {
       this.shown = next;
       this.label = BADGE_LABEL[next];
-      if (prev !== next) this._animate([{transform: 'scale(0)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], 260);
+      if (prev !== next)
+        this._animate(
+          [{transform: 'scale(0)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}],
+          260,
+        );
     } else if (prev != null) {
-      const anim = this._animate([{transform: 'scale(1)', opacity: 1}, {transform: 'scale(0)', opacity: 0}], 220);
+      const anim = this._animate(
+        [
+          {transform: 'scale(1)', opacity: 1},
+          {transform: 'scale(0)', opacity: 0},
+        ],
+        220,
+      );
       const off = () => {
         // se nel frattempo è arrivato un altro badge, o la vista non c'è più, non c'è nulla da fare
         if (this.kind != null || this._destroyed) return;

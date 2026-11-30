@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {ModalCoinsComponent} from './modal-coins.component';
 import {NgModule} from '@angular/core';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';

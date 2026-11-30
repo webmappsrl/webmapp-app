@@ -1,5 +1,5 @@
-import {Component, Inject, ViewEncapsulation} from '@angular/core';
-import {Platform} from '@ionic/angular';
+import {Component, Inject, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
+import {Platform} from '@ionic/angular/lazy';
 import {filter, take} from 'rxjs/operators';
 import {KeepAwake} from '@capacitor-community/keep-awake';
 import {Router} from '@angular/router';
@@ -27,7 +27,10 @@ import {ecTracks, loadEcPois} from '@wm-core/store/features/ec/ec.actions';
 import {INetworkRootState} from '@wm-core/store/network/netwotk.reducer';
 import {startNetworkMonitoring} from '@wm-core/store/network/network.actions';
 import {syncUgc} from '@wm-core/store/features/ugc/ugc.actions';
-import {checkCurrentUgcTrack, loadHitmapFeatures} from '@wm-core/store/user-activity/user-activity.action';
+import {
+  checkCurrentUgcTrack,
+  loadHitmapFeatures,
+} from '@wm-core/store/user-activity/user-activity.action';
 import {loadBoundingBoxes} from '@map-core/store/map-core.actions';
 import {loadIcons} from '@wm-core/store/icons/icons.actions';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
@@ -37,6 +40,7 @@ import {UrlHandlerService} from '@wm-core/services/url-handler.service';
   selector: 'webmapp-app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class AppComponent {
@@ -137,7 +141,16 @@ export class AppComponent {
     this.showingPhotos = false;
   }
 
-  isRecording() {}
+  /**
+   * Il bottone di registrazione nell'AppComponent non è mai mostrato: il metodo era vuoto e
+   * restituiva `void`, che `*ngIf` trattava come falso; `@if` di Angular 22 vuole un booleano
+   * (oc:9073).
+   *
+   * @returns sempre `false`
+   */
+  isRecording(): boolean {
+    return false;
+  }
 
   /**
    * @description

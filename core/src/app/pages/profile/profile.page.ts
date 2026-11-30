@@ -1,5 +1,11 @@
-import {Component, OnDestroy, ViewChild, ViewEncapsulation} from '@angular/core';
-import {ModalController} from '@ionic/angular';
+import {
+  Component,
+  OnDestroy,
+  ViewChild,
+  ViewEncapsulation,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import {ModalController} from '@ionic/angular/lazy';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {SettingsComponent} from 'src/app/components/settings/settings.component';
 import {select, Store} from '@ngrx/store';
@@ -18,6 +24,7 @@ import {WmHomeHitMapComponent} from '@wm-core/home/home-hitmap/home-hitmap.compo
   selector: 'webmapp-page-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class ProfilePage implements OnDestroy {

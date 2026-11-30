@@ -9,7 +9,7 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import {Animation, AnimationController, Gesture, GestureController, Platform} from '@ionic/angular';
+import {Animation, AnimationController, Gesture, GestureController, Platform} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {featureOpened} from '@wm-core/store/features/features.selector';
 import {

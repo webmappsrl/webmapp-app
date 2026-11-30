@@ -1,5 +1,5 @@
-import {Component} from '@angular/core';
-import {MenuController, NavController} from '@ionic/angular';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
+import {MenuController, NavController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {confAPP} from '@wm-core/store/conf/conf.selector';
@@ -9,6 +9,7 @@ import {APP} from '@wm-types/config';
   standalone: false,
   selector: 'webmapp-home-intro',
   templateUrl: './intro.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./intro.component.scss'],
 })
 export class IntroComponent {

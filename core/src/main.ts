@@ -1,10 +1,9 @@
-import {enableProdMode} from '@angular/core';
+import {enableProdMode, provideZoneChangeDetection} from '@angular/core';
 import {platformBrowserDynamic} from '@angular/platform-browser-dynamic';
 
 import {AppModule} from './app/app.module';
 import {environment} from './environments/environment';
 import {defineCustomElements} from '@ionic/pwa-elements/loader';
-
 
 if (environment.production) {
   enableProdMode();
@@ -16,7 +15,7 @@ if (environment.production) {
 
 // DEBUG: console.log('🚀 Starting Angular app...');
 platformBrowserDynamic()
-  .bootstrapModule(AppModule)
+  .bootstrapModule(AppModule, {applicationProviders: [provideZoneChangeDetection()]})
   .then(() => {
     // DEBUG: console.log('✅ Angular app bootstrapped successfully');
   })

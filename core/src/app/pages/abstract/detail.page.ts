@@ -1,5 +1,5 @@
 import {Share} from '@capacitor/share';
-import {AlertController, MenuController, ToastController} from '@ionic/angular';
+import {AlertController, MenuController, ToastController} from '@ionic/angular/lazy';
 import {TranslateService} from '@ngx-translate/core';
 import {from, Observable} from 'rxjs';
 import {switchMap, take} from 'rxjs/operators';

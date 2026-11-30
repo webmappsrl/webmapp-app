@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, ViewEncapsulation, inject} from '@angular/core';
-import {IonicModule, ModalController} from '@ionic/angular';
+import {IonicModule, ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {setEnablePoiRecorderPanel} from '@wm-core/store/user-activity/user-activity.action';
 import {loginIfNeeded} from 'src/app/functions/login-if-needed';

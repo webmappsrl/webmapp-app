@@ -18,8 +18,8 @@
   <ion-label class="webmapp-store-text"> {{'pages.store.text'|wmtrans}} </ion-label>
   <ion-label class="webmapp-store-text"> {{'pages.store.text2'|wmtrans}} </ion-label>
   <div class="webmapp-store-buttoncontainer">
+    @for (coinSize of coinSizes; track coinSize) {
     <ion-button
-      *ngFor="let coinSize of coinSizes"
       expand="block"
       size="large"
       class="webmapp-store-button"
@@ -37,5 +37,6 @@
       </div>
       <i class="webmapp-store-button-icon webmapp-icon-basket-outline"> </i>
     </ion-button>
+    }
   </div>
 </ion-content>

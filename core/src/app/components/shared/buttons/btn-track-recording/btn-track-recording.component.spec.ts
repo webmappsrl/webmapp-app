@@ -1,5 +1,5 @@
 import {fakeAsync, flushMicrotasks} from '@angular/core/testing';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {
   setEnablePoiRecorderPanel,

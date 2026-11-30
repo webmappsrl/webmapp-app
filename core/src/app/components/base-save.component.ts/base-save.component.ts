@@ -1,5 +1,5 @@
 import {ChangeDetectorRef, ElementRef} from '@angular/core';
-import {IonContent} from '@ionic/angular';
+import {IonContent} from '@ionic/angular/lazy';
 import {UntypedFormGroup} from '@angular/forms';
 import {BehaviorSubject, from} from 'rxjs';
 import {take, tap} from 'rxjs/operators';

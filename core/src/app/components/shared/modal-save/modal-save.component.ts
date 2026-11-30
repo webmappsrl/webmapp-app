@@ -1,8 +1,15 @@
 import {LineString} from 'geojson';
 import {Observable, from, of} from 'rxjs';
-import {ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import {Photo} from '@capacitor/camera';
-import {ActionSheetController, AlertController, IonContent, ModalController} from '@ionic/angular';
+import {ActionSheetController, AlertController, IonContent, ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {DeviceService} from '@wm-core/services/device.service';
 import {syncUgcTracks} from '@wm-core/store/features/ugc/ugc.actions';
@@ -24,6 +31,7 @@ import {saveUgc} from '@wm-core/utils/localForage';
   standalone: false,
   selector: 'webmapp-modal-save',
   templateUrl: './modal-save.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./modal-save.component.scss'],
 })
 export class ModalSaveComponent extends BaseSaveComponent implements OnInit {

@@ -4,21 +4,18 @@
 ></wm-modal-header>
 <ion-content>
   <ion-list class="webmapp-settings-list">
-    <ion-item
-      *ngIf="showLogout && (isLogged$|async)"
-      class="webmapp-settings-button"
-      button
-      (click)="logout()"
-      mode="md"
-    >
+    @if (showLogout && (isLogged$|async)) {
+    <ion-item class="webmapp-settings-button" button (click)="logout()" mode="md">
       <ion-label> {{ "modals.settings.logout" | wmtrans }} </ion-label>
       <i class="icon-outline-chevron-right-outline" slot="end"></i>
     </ion-item>
+    }
     <ion-item class="webmapp-settings-version" mode="md">
       <ion-label> {{ "modals.settings.version" | wmtrans }} {{ APP_VERSION }}</ion-label>
     </ion-item>
     <wm-lang-selector>{{ "Lingua" | wmtrans }}</wm-lang-selector>
-    <ion-item-group *ngIf="(confMap$|async)?.record_track_show">
+    @if ((confMap$|async)?.record_track_show) {
+    <ion-item-group>
       <ion-item-divider>
         <ion-label>GPS</ion-label>
       </ion-item-divider>
@@ -26,6 +23,7 @@
         <ion-note>
           <h5>
             {{ "Per registrare tracce e poi correttamente, abilita l'autorizzazione alla posizione nelle impostazioni" | wmtrans
+
             }}.
           </h5>
         </ion-note>
@@ -45,16 +43,16 @@
       </ion-item>
       <ion-item>
         <ion-segment [value]="currentDistanceFilter" (ionChange)="changeDistanceFilter($event)">
-          <ion-segment-button
-            *ngFor="let df of gpsAccuracy|keyvalue:orderOriginal"
-            [value]="df.key"
-          >
+          @for (df of gpsAccuracy|keyvalue:orderOriginal; track df) {
+          <ion-segment-button [value]="df.key">
             <ion-label>{{df.key}} {{'metri'|wmtrans}}</ion-label>
           </ion-segment-button>
+          }
         </ion-segment>
       </ion-item>
       <br />
     </ion-item-group>
+    }
     <ion-item-group>
       <ion-item-divider>
         <ion-label>{{'rimani acceso'|wmtrans}}</ion-label>

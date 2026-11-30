@@ -3,14 +3,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
-    "types": [
-      "jasmine"
-    ]
+    "types": ["jasmine"]
   },
-  "files": [
-    "src/test.ts",
-    "src/polyfills.ts"
-  ],
+  "files": ["src/test.ts", "src/polyfills.ts"],
   "include": [
     "src/app/services/**/*.spec.ts",
     "src/app/components/shared/buttons/btn-start-walk/**/*.spec.ts",
@@ -35,5 +30,13 @@
     "src/app/shared/wm-core/projects/wm-core/src/ugc-track-properties/**/*.spec.ts",
     "src/app/shared/wm-core/projects/wm-core/src/search-bar/**/*.spec.ts",
     "src/**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

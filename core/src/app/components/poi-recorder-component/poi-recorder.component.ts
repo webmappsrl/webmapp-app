@@ -4,7 +4,7 @@ import {Location} from '@wm-types/feature';
 import {BehaviorSubject, from, Observable, Subscription} from 'rxjs';
 import {switchMap, take} from 'rxjs/operators';
 import {NominatimService} from 'src/app/services/nominatim.service';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {confPOIFORMS} from '@wm-core/store/conf/conf.selector';
 import {
   refreshMapFeaturesInLocationRange,

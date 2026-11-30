@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {WmCoreModule} from '@wm-core/wm-core.module';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {ProfileDiaryTabComponent} from './profile-diary-tab.component';
