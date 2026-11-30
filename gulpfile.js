@@ -249,6 +249,11 @@ function getUrlFile(file, src, dest) {
     // scritta su disco come se fosse il file atteso — nessun rifiuto della Promise, quindi
     // l'eventuale fallback del chiamante (es. notification_icon.png -> icon.png) non scattava
     // mai. Interrompe subito lo stream su status non-2xx invece di lasciarlo proseguire.
+    // req.abort() su una risposta già ricevuta fa emettere a request un 'error' ("aborted"):
+    // senza un listener diventa un'eccezione non gestita che fa cadere l'intero processo gulp,
+    // anche quando il chiamante tratta il 404 come opzionale. La Promise è già rifiutata, quindi
+    // il secondo reject è un no-op.
+    req.on('error', reject);
     req.on('response', response => {
       if (response.statusCode < 200 || response.statusCode >= 300) {
         req.abort();
@@ -2725,6 +2730,25 @@ function manageAndroidPermissions(hasUgc) {
       const toAdd = ugcPermissions.map(p => p.tag).join('\n    ');
       content = content.replace(/<\/manifest>/, `    ${toAdd}\n</manifest>`);
     }
+
+    // @capacitor-community/background-geolocation dichiara android.hardware.location.gps senza
+    // required="false": il merge del manifest lo rende obbligatorio e Google Play blocca l'invio
+    // perché esclude i dispositivi senza GPS. tools:node="replace" fa prevalere questa
+    // dichiarazione su quella del plugin.
+    if (!/xmlns:tools=/.test(content)) {
+      content = content.replace(
+        /<manifest\b/,
+        '<manifest xmlns:tools="http://schemas.android.com/tools"',
+      );
+    }
+    content = content.replace(
+      /\s*<uses-feature[^>]*android:name="android\.hardware\.location\.gps"[^>]*\/>/g,
+      '',
+    );
+    content = content.replace(
+      /<\/manifest>/,
+      '    <uses-feature android:name="android.hardware.location.gps" android:required="false" tools:node="replace" />\n</manifest>',
+    );
 
     file.contents = Buffer.from(content, encoding);
     this.push(file);
