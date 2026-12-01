@@ -61,6 +61,61 @@ Con jasmine-core 7 i test non partono: `zone.js/testing` non riesce a fare la pa
 
 Baseline degli altri test (Task 1): app 564/564, map-core (sottoinsieme CI) 45/45, webapp 20/20.
 
+### 2026-12-01 — Gli E2E in CI non partono più, in app e webapp
+Su `develop` il job E2E fallisce prima di lanciare un test, con `Socket closed before the
+connection was established` subito dopo `waiting on "http://localhost:8100"` (run del 2026-11-04,
+2026-11-05 e 2026-11-26 dell'app, 2026-11-26 della webapp). `cypress-io/github-action@v6` gira su
+Node 20, che GitHub ora forza su Node 24. Passati a `@v7`, che dichiara `node24`. L'ultima run
+dell'app che ha eseguito i test (2026-09-08) aveva già 3 spec rossi su 36: `import-ugc`,
+`route-filters`, `sync.badge`, gli stessi rimasti dopo le correzioni sotto.
+
+### 2026-12-01 — Gli spec Cypress non compilano con TypeScript 6
+Tutti i 36 spec dell'app si fermano in compilazione con `TS5011: The common source directory of
+'tsconfig.json' is './cypress/support'. The 'rootDir' setting must be explicitly set`. Il
+preprocessore di Cypress compila con `core/tsconfig.json`, che ha `outDir` senza `rootDir`.
+Aggiunto `"rootDir": "./"` nel `tsconfig.json` di app e webapp.
+
+### 2026-12-01 — Cypress 16 ha rimosso `Cypress.env()`
+`e2eLogin` leggeva le credenziali con `Cypress.env('email')`: 12 spec che fanno login fallivano con
+`Cypress.env() was removed in Cypress version 16.0.0`. Ora le legge con `cy.env(['email',
+'password'])`, asincrono, in app e webapp; `login-error.cy.ts` passa `undefined` per usare l'email
+di `cypress.env.json`.
+
+### 2026-12-01 — L'avviso GPS copre i controlli negli E2E
+Chrome headless nega la geolocalizzazione, e dall'avviso di oc:8766 la mappa mostra «Your location
+is not available» sopra i controlli: `distance-and-duration-filters`, `login-offline` e
+`ugc-tracks-map-click` non riuscivano a cliccare. `cypress/support/e2e.ts` concede il permesso e
+fissa una posizione con 5 m di precisione dal protocollo di debug di Chrome
+(`Browser.grantPermissions`, `Emulation.setGeolocationOverride`); gli spec che stubbano
+`navigator.geolocation` restano liberi di farlo.
+
+### 2026-12-01 — Il titolo «I miei percorsi» copriva il bottone di upload
+In `wm-ugc-box` il bottone di upload e il titolo sono entrambi assoluti, e il titolo viene dopo nel
+DOM: quando il box è basso (pannello della mappa ridotto) il titolo stava sopra il bottone e il
+tocco finiva sul titolo. Era la causa di `import-ugc` (7 test) e di `sync.badge` (1), rossi già il
+2026-09-08. Corretto in wm-core con `z-index: 2` sul bottone.
+
+### 2026-12-01 — `route-filters` gira solo sulla build camminiditalia
+Lo spec (oc:8414) prova la searchbar con i filtri, che `fileReplacements` monta solo con
+`--configuration=camminiditalia`; la CI serve la build predefinita, quindi è rosso da quando è
+nato. Spostato in `cypress/e2e/camminiditalia/`, con `cypress.camminiditalia.config.ts` (porta
+8101) e lo script `npm run e2e:camminiditalia`; `cypress.config.ts` limita la run predefinita a
+`cypress/e2e/app_52/`, e `test-e2e.yml` ha un secondo passo che serve la build camminiditalia e
+lancia solo quella cartella. Il timeout del job passa da 20 a 30 minuti.
+
+### 2026-12-01 — In locale gli E2E dipendevano dalla lingua del Mac
+Su un Mac in italiano Chrome ha `navigator.language` `it-IT` (misurato: `it-IT,it,en-US,en`), e con
+una conf che elenca `it` fra le lingue l'app partiva in italiano: `route-filters` cercava «Type» e
+trovava «Tipologia». In CI (Linux) la lingua è `en-US`. Su macOS Chrome ignora `--lang`, quindi
+`cypress/support/e2e.ts` fissa `navigator.language` su `en-US` prima che l'app parta.
+`translation.cy.ts`, in `describe.skip`, ora gira: fissa `it-IT` nel suo `onBeforeLoad`.
+
+### 2026-12-01 — Il cuore dei preferiti può tornare vuoto dopo il tocco
+All'apertura di una traccia `MapPageBase` chiede l'elenco dei preferiti; se l'utente tocca il cuore
+prima della risposta, la risposta arriva dopo e rimette il cuore vuoto. `favourites.cy.ts`
+cliccava troppo presto ed era instabile (1 rosso su 3 run): ora aspetta l'elenco prima del clic.
+Il difetto nell'app resta, vedi «Follow-up».
+
 ## Decisioni
 
 ### 2026-11-30 — Modifiche locali nel working tree
@@ -137,6 +192,36 @@ Baseline degli altri test (Task 1): app 564/564, map-core (sottoinsieme CI) 45/4
 - `@types/node` resta alla 22.x: i tipi seguono la versione di Node usata (22), l'ultima è la 26.
 - **Scartato:** Vitest al posto di Karma (migrazione facoltativa di Angular 22).
 
+### 2026-12-01 — HttpClient su `fetch`
+- **Decide:** dev
+- In Angular 22 il backend predefinito di `HttpClient` è `FetchBackend`; XHR resta solo con
+  `withXhr()`. App e webapp usano `HttpClientModule` e non attivano `CapacitorHttp`, quindi tutte
+  le chiamate passano ora dal `fetch` della WebView. Nel codice non c'è `reportProgress`, quindi
+  non si perde nessuna funzione. Alle prove sul dispositivo si aggiungono login, sincronizzazione
+  di UGC con foto (upload multipart), download offline e hit map.
+- **Scartato:** tornare subito a XHR con `provideHttpClient(withInterceptorsFromDi(), withXhr())`:
+  resta la correzione se le prove mostrano un problema.
+
+### 2026-12-01 — Confronto con le guide di aggiornamento di Angular 20 → 22 e Ionic 8 → 9
+- **Decide:** agente
+- Fonti: `adev/src/app/features/update/recommendations.ts` di angular/angular (voci 21.0.0 e
+  22.0.0, fino al livello avanzato), la guida `ionicframework.com/docs/updating/9-0` e la sezione
+  9.x di `BREAKING.md` di ionic-framework. La guida 8.0 riguarda il passaggio già fatto prima di
+  questo ticket.
+- Non toccano il codice: `strictTemplates` predefinito (già attivo in app, webapp e wm-core),
+  `paramsInheritanceStrategy: 'always'` (nessuna route con parametri nel path, solo
+  `queryParams`), Hammer.js (non usato), attributi `data-*` sui componenti (nessuno), `OnPush`
+  predefinito (`ng update` ha messo `Eager`), `?.` che restituisce `undefined`
+  (`$safeNavigationMigration` in 56 file), Zone.js (`provideZoneChangeDetection` in
+  `applicationProviders` di app e webapp), Node ≥ 22.22.3 (si usa la 22.23.2). Per Ionic:
+  `autocorrect`, picker legacy, sintassi legacy dei form, label floating, `ionChange` di
+  `ion-select`, selettori sulle classi interne di input/select/textarea, import profondi da
+  `@ionic/core` — nessuno usato nel codice; `ion-nav` perde solo l'integrazione con il router
+  vanilla, e qui si usa come stack locale (diari, passaporto).
+- Da controllare a vista sul dispositivo: `handleBehavior` dei modal a scheda ora vale `"cycle"`
+  (`user-activity.effects.ts`, `breakpoints: [0, 0.25]`, e `date-range-picker`, `[0, 1]`); in
+  modalità `md` (Android) la `ion-textarea` ha un'altezza minima di 72px (prima 44 o 56).
+
 ## Follow-up
 
 - **Violazioni del lint già presenti nel codice** (app, `ng lint` con la config flat, Task 8):
@@ -148,3 +233,18 @@ Baseline degli altri test (Task 1): app 564/564, map-core (sottoinsieme CI) 45/4
   sta togliendo: va decisa insieme alla pulizia.
 - Passaggio di iOS a Swift Package Manager.
 - Valutazione del builder `application` ([R9](overview.md#r9)): va scritta qui alla chiusura.
+  Angular 22 dichiara deprecati i builder webpack (`@angular-devkit/build-angular`, quindi anche
+  `:browser`); con il builder `application` vanno tolte le `~` da `@import '~ol/ol.css'` e
+  `@import '~ol-ext/dist/ol-ext.min.css'` in `global.scss` di app e webapp.
+- `ion-img` è deprecato e sarà rimosso in Ionic 10: 5 usi nell'app (`modal-gift-coins`,
+  `modal-store-success`, due in `modal-coins`, `download.component`), da sostituire con `<img>`.
+- I token `--ion-color-step-*` non sono più letti dai componenti Ionic dalla versione 8 (al loro
+  posto `--ion-background-color-step-*` e `--ion-text-color-step-*`): li usano ancora
+  `select-nearby-layer.component.scss` di wm-core (sempre con il fallback) e
+  `core/src/global.scss:136`. Il problema c'era già prima di questo ticket.
+- Gara del cuore dei preferiti in `MapPageBase`: l'elenco chiesto all'apertura della traccia può
+  arrivare dopo il tocco e annullarlo (vedi «Bug trovati»). `GeohubService.favourites()` andrebbe
+  condiviso fra le due richieste, o lo stato ignorato se nel frattempo c'è stato un tocco.
+- E2E disattivati da prima di questo ticket: `release-update-modal.cy.ts` dell'app è tutto
+  commentato (non riesce a simulare `isAppMobile`); nella webapp 47 test su 67 sono in
+  `describe.skip` con il TODO «migra a fixture + `cy.intercept()` per CI».
