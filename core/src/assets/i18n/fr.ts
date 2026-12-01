@@ -238,6 +238,7 @@ export const appFR = {
       'downloadpanel': {
         'complete': 'Téléchargement terminé',
         'dontclose': 'Ne fermez pas l\'application pendant la phase d\'installation des données',
+        'failed': "Échec du téléchargement. Vérifiez votre connexion et réessayez.",
         'downdata': 'Date de téléchargement',
         'downsize': 'Taille du téléchargement',
         'download': 'Télécharger',
@@ -435,6 +436,7 @@ export const appFR = {
       'downloadpanel': {
         'complete': 'Téléchargement terminé',
         'dontclose': 'Ne fermez pas l\'application pendant la phase d\'installation des données',
+        'failed': "Échec du téléchargement. Vérifiez votre connexion et réessayez.",
         'downdata': 'Téléchargement de données',
         'downsize': 'Taille du téléchargement',
         'download': 'Télécharger',

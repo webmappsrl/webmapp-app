@@ -238,6 +238,7 @@ export const appEN = {
       'downloadpanel': {
         'complete': 'Download completed',
         'dontclose': 'Do not close the application during the data installation phase',
+        'failed': "Download failed. Check your connection and try again.",
         'downdata': 'Data download',
         'downsize': 'Download size',
         'download': 'Download',
@@ -435,6 +436,7 @@ export const appEN = {
       'downloadpanel': {
         'complete': 'Download completed',
         'dontclose': 'Do not close the application during the data installation phase',
+        'failed': "Download failed. Check your connection and try again.",
         'downdata': 'Data download',
         'downsize': 'Download size',
         'download': 'Download',

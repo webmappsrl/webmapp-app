@@ -15,9 +15,11 @@ import {
 import {DownloadStatus} from 'src/app/types/download';
 import {downloadPanelStatus} from 'src/app/types/downloadpanel.enum';
 import {LineString, MultiPolygon} from 'geojson';
-import {downloadEcTrack} from '@wm-core/utils/localForage';
+import {downloadEcTrack, iconsUsedByTrack, saveEcTrack} from '@wm-core/utils/localForage';
 import {WmFeature} from '@wm-types/feature';
 import {Store} from '@ngrx/store';
+import {ToastController} from '@ionic/angular/lazy';
+import {LangService} from '@wm-core/localization/lang.service';
 import {POSTHOG_CLIENT} from '@wm-core/store/conf/conf.token';
 import {WmPosthogClient} from '@wm-types/posthog';
 import {
@@ -26,7 +28,22 @@ import {
   setEnableTilesDownload,
 } from '@wm-core/store/user-activity/user-activity.action';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
-import {downloadOverlay, downloadTilesByBoundingBox} from '@map-core/utils';
+import {
+  downloadOverlay,
+  downloadTilesByBoundingBox,
+  downloadVectorArea,
+  generateUUID,
+  getVectorAreaStatus,
+  getTilesByGeometry,
+  removeVectorArea,
+  saveBoundingBox,
+} from '@map-core/utils';
+import {
+  GET_TILES_BY_GEOMETRY_MAX_ZOOM,
+  GET_TILES_BY_GEOMETRY_MIN_ZOOM,
+} from '@map-core/readonly/constants';
+import {ICONTROLSBUTTON} from '@map-core/types/model';
+import {ICONS} from '@wm-types/config';
 import {currentHitmapFeature} from '@wm-core/store/user-activity/user-activity.selector';
 import {take} from 'rxjs/operators';
 import {combineLatest, from} from 'rxjs';
@@ -64,6 +81,8 @@ export class WmDownloadPanelComponent implements OnChanges {
     private _cdr: ChangeDetectorRef,
     private _store: Store,
     private _urlHandlerSvc: UrlHandlerService,
+    private _langSvc: LangService,
+    private _toastCtrl: ToastController,
     @Optional() @Inject(POSTHOG_CLIENT) private _posthogClient?: WmPosthogClient,
   ) {
     this.changeStatus.emit(downloadPanelStatus.INITIALIZE);
@@ -110,20 +129,45 @@ export class WmDownloadPanelComponent implements OnChanges {
     combineLatest([this._store.select(confMAP), this._store.select(icons)])
       .pipe(take(1))
       .subscribe(([map, storeIcons]) => {
+        // La prima mappa è la prima voce `button` di `controls.tiles`: `MAP.tiles` non ha il tipo (oc:9085)
+        const firstMap = map?.controls?.tiles?.find(
+          (entry: any) => entry?.type === 'button',
+        ) as ICONTROLSBUTTON | undefined;
+        const isVector = firstMap?.source_type === 'vector';
+
+        // Con la prima mappa vettoriale e senza `style_url` si scarica niente: il pannello va in errore, ma
+        // l'overlay (carg) non dipende dalla prima mappa e prosegue
+        let vectorStyleUrl: string | null = null;
+        if (isVector) {
+          vectorStyleUrl = firstMap.style_url || null;
+          if (!vectorStyleUrl) {
+            console.error('downloadPanel: la prima mappa è vettoriale ma manca style_url');
+            if (this.track != null || this.boundingBox != null) {
+              this._failDownload();
+            }
+          } else if (this.track != null) {
+            // Il download vettoriale è asincrono e si occupa di traccia e bounding box da solo
+            if (this._posthogClient) {
+              this._posthogClient.capture('trackDownloaded');
+            }
+            this._downloadVectorTrack(vectorStyleUrl, storeIcons);
+          }
+        }
+
         const firstEntry = map?.tiles?.[0];
         const firstEntryKey = firstEntry ? Object.keys(firstEntry)[0] : null;
         // TODO: dovrà essere gestito per scaricare le tiles del tipo selezionato o eventualmente di poter scegliere quale scaricare
         const tileUrlTemplate = firstEntry ? Object.values(firstEntry)[0] : null;
-        
+
         // TODO: andrà gestita con un parametro delle tiles se è possibile o meno fare il download
-        if (firstEntryKey === 'satellite') {
+        if (!isVector && firstEntryKey === 'satellite') {
           console.error(
             'downloadPanel: confMAP.tiles[0] is "satellite", download not allowed. Aborting.',
           );
           return;
         }
 
-        if (this.track != null) {
+        if (this.track != null && !isVector) {
           if (!tileUrlTemplate) {
             console.error('downloadPanel: confMAP.tiles[0] is missing, aborting track download');
           } else {
@@ -152,7 +196,12 @@ export class WmDownloadPanelComponent implements OnChanges {
               downloadOverlay(current, this.overlayXYZ, this.updateStatus.bind(this));
             });
         }
-        if (this.boundingBox != null) {
+        if (this.boundingBox != null && isVector) {
+          if (vectorStyleUrl) {
+            this.status = {finish: false, map: 0};
+            this._downloadVectorBoundingBox(vectorStyleUrl);
+          }
+        } else if (this.boundingBox != null) {
           if (!tileUrlTemplate) {
             console.error(
               'downloadPanel: confMAP.tiles[0] is missing, aborting bounding box tiles download',
@@ -191,5 +240,121 @@ export class WmDownloadPanelComponent implements OnChanges {
     }
 
     this._cdr.detectChanges();
+  }
+
+  /**
+   * Download di una traccia con la mappa di sfondo vettoriale (oc:9085 R5). Non si usa `downloadEcTrack`
+   * perché scaricherebbe anche le tile raster: si scarica l'area vettoriale (areaId = id della traccia,
+   * lo stesso che usa `removeEcTrack`) e poi si salva la copia della traccia con `saveEcTrack`
+   * (immagini, icone), esattamente come fa la seconda metà di `downloadEcTrack`.
+   * I due passi sono in sequenza: `map` arriva a 1 prima che `media` parta, quindi la barra non torna indietro
+   * e `updateStatus` chiude solo a copia salvata.
+   *
+   * Se l'area resta incompleta la traccia non si salva (non risulta scaricata) e si mostra l'errore,
+   * ma le tile già salvate restano: l'areaId è sempre l'id della traccia, quindi riprovare riprende
+   * da lì e `downloadVectorArea` scarica solo quelle che mancano. L'area conserva `complete: false`
+   * finché un tentativo non la completa (oc:9085, review finale).
+   */
+  private async _downloadVectorTrack(styleUrl: string, storeIcons: ICONS): Promise<void> {
+    const trackId = `${this.track.properties.id}`;
+    try {
+      const tileIds = getTilesByGeometry(this.track.geometry);
+      const size = await downloadVectorArea(
+        trackId,
+        tileIds,
+        styleUrl,
+        this.updateStatus.bind(this),
+      );
+      // `downloadVectorArea` non rigetta sulle richieste fallite: l'esito sta nello stato dell'area
+      if (!(await getVectorAreaStatus(trackId))?.complete) {
+        this._failDownload();
+        return;
+      }
+      await saveEcTrack(
+        trackId,
+        this.track,
+        this.updateStatus.bind(this),
+        size,
+        iconsUsedByTrack(this.track, storeIcons),
+      );
+    } catch (error) {
+      // come sopra, l'area parziale resta per il prossimo tentativo
+      console.error('downloadPanel: vector track download failed', error);
+      this._failDownload();
+    }
+  }
+
+  /**
+   * Download di un'area (bounding box) con la mappa di sfondo vettoriale. L'areaId è l'`uuid` che il
+   * percorso raster genera in `downloadTilesByBoundingBox`, così la cancellazione dell'area resta uguale.
+   * `downloadVectorArea` non manda mai `finish`, ma `map: 1` basterebbe a `updateStatus` per chiudere il
+   * pannello: l'avanzamento resta sotto 1 finché il bounding box non è salvato.
+   * Un'area incompleta si toglie: l'`uuid` è nuovo a ogni tentativo, quindi non si potrebbe riprendere.
+   */
+  private async _downloadVectorBoundingBox(styleUrl: string): Promise<void> {
+    let areaId: string | null = null;
+    try {
+      const uuid = generateUUID();
+      const tileIds = getTilesByGeometry(
+        this.boundingBox.geometry,
+        GET_TILES_BY_GEOMETRY_MIN_ZOOM,
+        GET_TILES_BY_GEOMETRY_MAX_ZOOM,
+      );
+      areaId = uuid;
+      const size = await downloadVectorArea(uuid, tileIds, styleUrl, status =>
+        this.updateStatus({...status, map: Math.min(status.map ?? 0, 0.99)}),
+      );
+      if (!(await getVectorAreaStatus(uuid))?.complete) {
+        await this._discardVectorArea(uuid);
+        this._failDownload();
+        return;
+      }
+      await saveBoundingBox({
+        ...this.boundingBox,
+        properties: {...this.boundingBox.properties, idsTiles: tileIds, uuid, size},
+      });
+      this._store.dispatch(loadBoundingBoxes());
+      this.updateStatus({finish: false, map: 1});
+    } catch (error) {
+      console.error('downloadPanel: vector bounding box download failed', error);
+      if (areaId) {
+        await this._discardVectorArea(areaId);
+      }
+      this._failDownload();
+    }
+  }
+
+  /** Toglie un'area vettoriale scaricata a metà; un errore di storage si registra e basta. */
+  private async _discardVectorArea(areaId: string): Promise<void> {
+    try {
+      await removeVectorArea(areaId);
+    } catch (error) {
+      console.error('downloadPanel: removeVectorArea failed', error);
+    }
+  }
+
+  /**
+   * Chiude il pannello in errore: torna allo stato iniziale (il pulsante di download permette di
+   * riprovare), avvisa il parent con `INITIALIZE` e mostra un messaggio all'utente.
+   */
+  private async _failDownload(): Promise<void> {
+    if (this._myEventSubscription) {
+      this._myEventSubscription.unsubscribe();
+    }
+    this.isInit = true;
+    this.isDownloading = false;
+    this.isDownloaded = false;
+    this.status = {finish: false, map: 0, media: 0};
+    this.changeStatus.emit(downloadPanelStatus.INITIALIZE);
+    this._cdr.detectChanges();
+    try {
+      const toast = await this._toastCtrl.create({
+        message: this._langSvc.instant('pages.route.downloadpanel.failed'),
+        duration: 4000,
+      });
+      await toast.present();
+    } catch (error) {
+      console.error('downloadPanel: toast failed', error);
+    }
   }
 }

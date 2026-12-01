@@ -235,6 +235,7 @@ export const appPR = {
       'downloadpanel': {
         'complete': 'Download concluído',
         'dontclose': 'Não feche o aplicativo durante a fase de instalação dos dados',
+        'failed': "Falha no download. Verifique sua conexão e tente novamente.",
         'downdata': 'Baixando dados',
         'downsize': 'Tamanho do download',
         'download': 'Baixar',
@@ -432,6 +433,7 @@ export const appPR = {
       'downloadpanel': {
         'complete': 'Download concluído',
         'dontclose': 'Não feche o aplicativo durante a fase de instalação dos dados',
+        'failed': "Falha no download. Verifique sua conexão e tente novamente.",
         'downdata': 'Baixando dados',
         'downsize': 'Tamanho do download',
         'download': 'Baixar',

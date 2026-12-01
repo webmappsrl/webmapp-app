@@ -235,6 +235,7 @@ export const appSQ = {
       'downloadpanel': {
         'complete': 'Shkarkimi përfundoi',
         'dontclose': 'Mos e mbyll aplikacionin gjatë fazës së instalimit të të dhënave',
+        'failed': "Shkarkimi dështoi. Kontrollo lidhjen dhe provo përsëri.",
         'downdata': 'Shkarkimi i të dhënave',
         'downsize': 'Madhësia e shkarkimit',
         'download': 'Shkarko',
@@ -432,6 +433,7 @@ export const appSQ = {
       'downloadpanel': {
         'complete': 'Shkarkimi përfundoi',
         'dontclose': 'Mos e mbyll aplikacionin gjatë fazës së instalimit të të dhënave',
+        'failed': "Shkarkimi dështoi. Kontrollo lidhjen dhe provo përsëri.",
         'downdata': 'Shkarkimi i të dhënave',
         'downsize': 'Madhësia e shkarkimit',
         'download': 'Shkarko',
