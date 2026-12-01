@@ -188,6 +188,19 @@ controllava anche `src/app/shared/`: wm-types si vedeva chiedere il prefisso `I`
 convenzione non usa, e i selettori `wm-` di wm-core risultavano errori. Ora `src/app/shared/` è
 ignorato, in app e webapp.
 
+### 2026-12-01 — Le tracce mancavano alla prima apertura della mappa
+Segnalato dal dev: aprendo la tab Mappa le tracce comparivano solo dopo un pan o uno zoom.
+Riprodotto con Cypress e misurato: alla fine dell'animazione iniziale la vista è a zoom 5,96, e
+OpenLayers chiede i pbf al livello 4, che il server non ha (wm-package genera i pbf dal livello 5
+al 13, `PBF_MIN_ZOOM`/`PBF_MAX_ZOOM`); in più il server risponde 404 per i pbf delle zone senza
+tracce. OpenLayers mette in `ERROR` un tile di rendering appena uno dei suoi pbf fallisce, e da
+OpenLayers 10 un tile in errore non viene disegnato e non tiene aperto il rendering: la mappa si
+considera completa e le tracce restano fuori finché un altro rendering non chiede altri tile. In
+OpenLayers 7 il ripiego `useInterimTilesOnError` lo nascondeva. Corretto in map-core, `initVectorTileLayer`:
+`loadPbfTile` tratta il 404 come pbf vuoto, la sorgente dichiara `minZoom: 5`. Test in
+`ol-vector-tile.spec.ts` (rosso prima della correzione), verificato sull'app con Cypress: le
+tracce compaiono a 6 secondi dall'apertura senza toccare la mappa.
+
 ### 2026-12-01 — `--force` del gulpfile non ha mai funzionato
 L'opzione era dichiarata in yargs con `type: 'string'` e `default: false`: scritta da sola,
 `--force` valeva `false`, e solo `--force=true` la attivava. Con `gulp build-android --force`
@@ -378,3 +391,9 @@ Il difetto nell'app resta, vedi «Follow-up».
 - Con Node 24 arriva npm 11, che non esegue gli script di installazione delle dipendenze non
   approvati (`npm install-scripts ls`): su un'installazione nuova restano senza binario Cypress,
   esbuild, il `sharp` di `cordova-res` e gli altri. Con Node 22 il problema non c'è.
+- La CI dipende da un download da GitHub a ogni `npm ci`: la `sharp` 0.29 di `cordova-res` scarica
+  `libvips` da una release di GitHub, e quando il download fallisce (`Status 618 jwt:expired`) il
+  job si ferma prima dei test. Successo due volte il 2026-12-01, passato al rilancio.
+- Lo spec di wm-core `EcService › versione della traccia (oc:8998) › aggiornando la copia salva la
+  traccia adattata` aspetta il salvataggio in IndexedDB al massimo un secondo: su una macchina CI
+  carica a volte non basta (fallito una volta nella CI della webapp, passato al rilancio).
