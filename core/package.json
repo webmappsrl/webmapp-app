@@ -12,6 +12,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
+    "e2e:camminiditalia": "cypress run --config-file cypress.camminiditalia.config.ts",
     "postinstall": "npx jetifier",
     "deploy-to-web": "node scripts/deploy-to-web.js",
     "deploy-to-web-default": "node scripts/deploy-to-web-default.js",
