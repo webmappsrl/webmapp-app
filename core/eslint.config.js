@@ -9,7 +9,9 @@ const jsdoc = require('eslint-plugin-jsdoc');
 
 module.exports = tseslint.config(
   {
-    ignores: ['projects/**/*'],
+    // I submodule hanno convenzioni proprie (wm-types senza prefisso `I`, selettori `wm-`): le
+    // regole di questo prodotto li segnalerebbero nella direzione sbagliata (oc:9073).
+    ignores: ['projects/**/*', 'src/app/shared/**/*'],
   },
   {
     files: ['**/*.ts'],
