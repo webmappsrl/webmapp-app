@@ -3,12 +3,15 @@
 ## Come funziona oggi
 
 App, webapp e i tre submodule sono allineati alle stesse versioni, che stanno nei `package.json`;
-lo stack è nel `CLAUDE.md` di ciascun repo. Tre dipendenze non sono all'ultima versione, per un
-vincolo:
+lo stack è nel `CLAUDE.md` di ciascun repo. Quattro famiglie di dipendenze non sono all'ultima
+versione, per un vincolo:
 
 - `typescript` alla 6.0: Angular 22 chiede `>=6.0 <6.1`;
 - `@types/node` alla 22: i tipi seguono la versione di Node usata;
 - `jasmine-core` alla 6.3: la 7 rompe `zone.js/testing` (`.claude/rules/test-unitari.md`).
+- `@capacitor/*` alla 8: con la 9 il template Android passa ad AGP 9, che due plugin di terze
+  parti non supportano ancora (`background-geolocation` usa `proguard-android.txt`,
+  `capawesome-posthog` applica a mano il plugin Kotlin).
 
 Gli import di Ionic da `@ionic/angular/lazy` e `"strict": false` sono convenzioni del
 `CLAUDE.md`; qui ne resta il perché. In più:
@@ -61,5 +64,11 @@ background è stata provata su Android e iOS con lo schermo spento.
 - **Builder `application` al posto di `:browser`** (oc:9073, da valutare): Angular 22 dichiara
   deprecati i builder webpack. Con `application` vanno tolte le `~` dagli `@import` di `ol` e
   `ol-ext` in `global.scss`.
+- **Capacitor 9** (oc:9073, rimandato): uscita il 2026-11-30, provata su camminiditaliadev. iOS
+  compila senza interventi; su Android i due plugin di terze parti compilano solo correggendo a
+  mano il loro `build.gradle`, e l'opt-out `android.builtInKotlin=false` rompe `@capacitor/camera`
+  9. Scartato anche `patch-package`, che modificherebbe codice di terze parti a ogni install. La
+  CLI della 9 vuole Node 24, che porta npm 11: senza approvazione non esegue gli script di
+  installazione delle dipendenze (binario di Cypress, esbuild, `sharp`).
 - **iOS 15 tenuto con camera < 8.1, Ionic 8 e Swiper 12** (oc:9073, scartato): tre dipendenze
   ferme a una versione vecchia per non escludere iPhone 6s, SE di prima generazione e 7.

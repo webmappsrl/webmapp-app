@@ -25,6 +25,10 @@ La release Android passa da R8 (oc:8892). `_updateAndroidFiles()` porta il blocc
 - **`pod install --repo-update` come ripiego di `cap update ios`** (oc:9073): con il repository
   delle spec di CocoaPods non aggiornato `cap update` non trova le versioni nuove dei pod (è
   successo con PostHog) e lascia un Podfile senza i plugin, che compila ma non li ha.
+- **`--force` è un'opzione booleana** (oc:9073): dichiarata come stringa, scritta da sola valeva
+  `false`, e l'istanza non veniva mai rigenerata. Ora con `--force` si cancellano e si ricreano
+  `android/` e `ios/` e si reinstallano le dipendenze dell'istanza, e un `npm install` fallito
+  ferma la build.
 - **Niente versioni forzate di Gradle e AGP** (oc:9073): il gulpfile le alzava a mano su ogni
   istanza, e a ogni aggiornamento di Capacitor si sarebbero ripresentate più vecchie del template.
 - **Le soglie vengono dal sorgente, non dal README** (oc:8246): sono verificate in `cordova-res/dist/resources.js` (`getRasterResourceSchema`). Il README riporta 2732×2732 come raccomandazione universale, che letta come requisito Android è fuorviante.

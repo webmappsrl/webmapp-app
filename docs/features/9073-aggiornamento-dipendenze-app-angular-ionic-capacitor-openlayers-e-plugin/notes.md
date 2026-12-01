@@ -188,6 +188,14 @@ controllava anche `src/app/shared/`: wm-types si vedeva chiedere il prefisso `I`
 convenzione non usa, e i selettori `wm-` di wm-core risultavano errori. Ora `src/app/shared/` è
 ignorato, in app e webapp.
 
+### 2026-12-01 — `--force` del gulpfile non ha mai funzionato
+L'opzione era dichiarata in yargs con `type: 'string'` e `default: false`: scritta da sola,
+`--force` valeva `false`, e solo `--force=true` la attivava. Con `gulp build-android --force`
+l'istanza non veniva rigenerata e le dipendenze non venivano reinstallate, senza nessun messaggio:
+se ne è accorta la prova di Capacitor 9, che generava ancora il progetto della 8. Ora l'opzione è
+`boolean`. Nella stessa funzione `copy()` l'`npm install` dell'istanza scartava l'output e non
+controllava l'esito: ora un install fallito ferma la build.
+
 ### 2026-12-01 — Il cuore dei preferiti può tornare vuoto dopo il tocco
 All'apertura di una traccia `MapPageBase` chiede l'elenco dei preferiti; se l'utente tocca il cuore
 prima della risposta, la risposta arriva dopo e rimette il cuore vuoto. `favourites.cy.ts`
@@ -268,7 +276,24 @@ Il difetto nell'app resta, vedi «Follow-up».
   7 richiederebbe test senza Zone.js o il passaggio a Vitest, fuori scope.
 - `typescript` resta alla 6.0: Angular 22 chiede `>=6.0 <6.1`, l'ultima è la 7.0.2.
 - `@types/node` resta alla 22.x: i tipi seguono la versione di Node usata (22), l'ultima è la 26.
+- `@capacitor/*` restano alla 8: la 9 è uscita dopo l'approvazione, vedi «Capacitor resta alla 8».
 - **Scartato:** Vitest al posto di Karma (migrazione facoltativa di Angular 22).
+
+### 2026-12-01 — Capacitor resta alla 8
+- **Decide:** dev
+- Capacitor 9.0.0 è uscito il 2026-11-30, dopo l'approvazione dell'overview. Provato su
+  camminiditaliadev: l'API JS dei plugin ufficiali non cambia (solo funzioni nuove in
+  `@capacitor/app`) e iOS compila senza interventi, ma su Android il template passa ad AGP 9.4.1 e
+  Gradle 9.8.2, e due plugin di terze parti non compilano:
+  `@capacitor-community/background-geolocation` 1.3.2 usa `getDefaultProguardFile('proguard-android.txt')`,
+  che AGP 9 rifiuta; `@capawesome/capacitor-posthog` 8.6.2 applica a mano il plugin Kotlin, in
+  conflitto con il Kotlin integrato di AGP 9. L'opt-out `android.builtInKotlin=false` sistema
+  PostHog ma rompe `@capacitor/camera` 9, che quel Kotlin lo usa. Con le due righe corrette a mano
+  nei `build.gradle` dei plugin la build Android passa. Il dev ha deciso di non introdurre
+  interventi fuori dall'install: Capacitor resta alla 8 finché i due plugin non escono in versione
+  compatibile. La CLI di Capacitor 9 vuole anche Node 24.
+- **Scartato:** correggere i due plugin con `patch-package`: è automatico, ma modifica codice di
+  terze parti a ogni install e va tolto a mano quando i plugin si aggiornano.
 
 ### 2026-12-01 — HttpClient su `fetch`
 - **Decide:** dev
@@ -347,3 +372,9 @@ Il difetto nell'app resta, vedi «Follow-up».
   - commenti e nomi rimasti a ngx-translate 17 (`setDefaultLang` in un commento di
     `search-bar.component.camminiditalia.ts`, variabili `defaultLang`, fake dei test con i campi
     vecchi).
+- Capacitor 9: da riprendere quando `@capacitor-community/background-geolocation` e
+  `@capawesome/capacitor-posthog` usciranno in versione compatibile con AGP 9 (vedi «Capacitor resta
+  alla 8»). Servirà anche Node 24 per la CLI.
+- Con Node 24 arriva npm 11, che non esegue gli script di installazione delle dipendenze non
+  approvati (`npm install-scripts ls`): su un'installazione nuova restano senza binario Cypress,
+  esbuild, il `sharp` di `cordova-res` e gli altri. Con Node 22 il problema non c'è.
