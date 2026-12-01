@@ -1,6 +1,6 @@
 import {clearTestState, confURL, goProfile, mapReadyTimeout} from "cypress/utils/test-utils";
 
-describe.skip('Change lenguage from english to italian', () => {
+describe('Change lenguage from english to italian', () => {
   before(() => {
     clearTestState();
     cy.intercept('GET', confURL, req => {
@@ -21,7 +21,14 @@ describe.skip('Change lenguage from english to italian', () => {
         res.send(newRes);
       });
     }).as('getConf');
-    cy.visit('/');
+    // Dispositivo in italiano: con `available: ['en', 'it']` la lingua del dispositivo vince sul
+    // default della conf, e il support la fissa in inglese per tutti gli altri spec (oc:9073).
+    cy.visit('/', {
+      onBeforeLoad(win) {
+        Object.defineProperty(win.navigator, 'language', {value: 'it-IT', configurable: true});
+        Object.defineProperty(win.navigator, 'languages', {value: ['it-IT', 'it'], configurable: true});
+      },
+    });
     cy.wait('@getConf');
     // Aspetta che Angular applichi la lingua 'it' alla UI prima di iniziare i test
     goProfile();
