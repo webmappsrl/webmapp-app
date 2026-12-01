@@ -16,8 +16,9 @@ Il perché sta in [docs/knowledge/gulp-e-build-native.md](../../docs/knowledge/g
   Studio. `build-android-apk(-debug)` e `build-android-bundle` funzionano solo per le app dello shard
   geohub, perché non passano lo shard (oc:8892).
 
-- **I comandi gulp vanno lanciati con Node ≥ 20.19**: con Node 18 `ng build` non parte e
-  `build-android` si ferma su «Failed to copy android platform», che non dice la causa (oc:8892).
+- **I comandi gulp vanno lanciati con Node 22.22.3 o successivo**, il minimo di Angular 22 (oc:9073):
+  con un Node più vecchio `ng build` non parte e `build-android` si ferma su «Failed to copy
+  android platform», che non dice la causa (oc:8892).
 
 - **Le regole R8/ProGuard si modificano in `resources/android/proguard-rules.pro`**, mai in
   `instances/<app>/android/app/`: il gulpfile lo sovrascrive a ogni build (oc:8892).

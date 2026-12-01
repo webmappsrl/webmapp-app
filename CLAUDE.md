@@ -11,7 +11,8 @@ Supporta più istanze brandizzate: la config specifica di ciascuna — temi, ass
 vive in `instances/<nome>/`, e `environment.ts` decide quale è attiva. Le build web escono in
 `core/www/`, Capacitor le impacchetta per iOS e Android. App ID: `it.webmapp.webmapp`.
 
-Stack: Angular 20, Ionic 8, Capacitor 7, NgRx 20, OpenLayers 7, Swiper 12, PostHog, Cypress 14.
+Stack: Angular 22, Ionic 9, Capacitor 8, NgRx 22, OpenLayers 10, Swiper 14, PostHog, Cypress 16;
+TypeScript 6.0, Node 22 dalla 22.22.3 (o 24 dalla 24.15), come chiede Angular 22. iOS minimo 16.4.
 
 Qui vive la **customizzazione di questo prodotto**: pagine, temi, script di build e deploy, gulp.
 Il dominio condiviso — componenti, store, mappa, tipi — vive nei submodule, che hanno ciascuno il
@@ -56,7 +57,8 @@ Tutti dalla directory `core/`, salvo dove indicato.
 | Build native | `gulp build-android` (prepara, R8 compreso; `--skip-r8` solo in emergenza), poi compilazione e firma da Android Studio; `gulp build-ios` — `build-android-apk`/`-bundle` funzionano solo per lo shard geohub |
 | Test unitari | `npm run test` (Karma + Jasmine) |
 | Test delle funzioni del gulpfile | `npm run test:gulp` dalla root |
-| Test E2E | `npx cypress open` (interattivo) o `npx cypress run` (headless) |
+| Test E2E | `npx cypress open` (interattivo) o `npx cypress run` (headless), con `ng serve` sulla 8100 |
+| Test E2E della build camminiditalia | `npm run e2e:camminiditalia`, con `ng serve --configuration=camminiditalia --port 8101` |
 | Lint | `npm run lint` |
 
 ## Convenzioni
@@ -66,8 +68,14 @@ Tutti dalla directory `core/`, salvo dove indicato.
   dei componenti con prefisso `webmapp-`. JSDoc obbligatorio su funzioni e metodi. **Non vale per
   `wm-types`**, che dichiara la convenzione opposta — i suoi tipi non hanno il prefisso `I` — e non
   va allineato a questa.
-- **TypeScript in strict mode** (`strictTemplates`, `strictInjectionParameters`,
-  `strictInputAccessModifiers`), target ES2022.
+- **Template in strict mode** (`strictTemplates`, `strictInjectionParameters`,
+  `strictInputAccessModifiers`), target ES2022; **TypeScript invece no**: `"strict": false` è
+  dichiarato in `tsconfig.json` perché TypeScript 6 lo accende di default, e toglierlo dà un
+  migliaio di errori di null check.
+- **Gli import di Ionic per moduli e servizi vengono da `@ionic/angular/lazy`**
+  (`IonicModule`, `ModalController`, `NavController`, `IonContent`…): da Ionic 9
+  `@ionic/angular` esporta i componenti standalone, che in un NgModule non funzionano. Vale anche
+  nei tre submodule.
 - **Gli ID dei ticket hanno la forma `oc:<numero>`** e vengono da Orchestrator. Ogni documento sotto
   `docs/features/` inizia con `> Ticket: oc:<ID>`, lo slug della cartella è
   `<ID>-<titolo-in-kebab-case>`, e lo scope dei commit porta il ticket: `feat(oc:<ID>): …`.
@@ -99,6 +107,7 @@ effects, selettori) e `types/`. I tre submodule stanno sotto `core/src/app/share
 | Registrazione di una traccia | La plancia con la barra di avanzamento partenza/arrivo, la riduzione a linguetta con l'informazione a scelta, la riduzione automatica camminando, cosa è stato provato e ritirato, i valori della plancia e del riepilogo letti da wm-core, l'avvio senza slider da «Inizia il tuo cammino» | oc:8284, oc:8743, oc:8762, oc:8798, oc:8808, plancia-registrazione-riducibile | [docs/knowledge/registrazione-traccia.md](docs/knowledge/registrazione-traccia.md) |
 | Tab Passaporto | Voce e rotta solo camminiditalia, guardia che aspetta il login ripristinato, ascolto del logout a pagina visibile | oc:8703 | [docs/knowledge/tab-passaporto.md](docs/knowledge/tab-passaporto.md) |
 | Temi e varianti di shard | Come questo prodotto usa `fileReplacements` e i fogli per app — che stanno in `wm-core`, e lì è documentato il dominio; qui i tre temi nati qui, i dodici punti che invocano il controllo sui temi, il gulpfile; la searchbar camminiditalia; il profilo camminiditalia a tab; quando estrarre una classe base (`MapPageBase`) | oc:8305, oc:8391, oc:8414, oc:8406, oc:8613, oc:8703, oc:8764, oc:8762, oc:8169 | [docs/knowledge/temi-e-varianti-di-shard.md](docs/knowledge/temi-e-varianti-di-shard.md) |
+| Versioni delle dipendenze | Le eccezioni all'ultima versione, Ionic da `@ionic/angular/lazy`, Zone.js, `strict: false`, `HttpClient` su `fetch`, iOS 16.4, cosa è stato scartato (Vitest, SPM, standalone) | oc:9073 | [docs/knowledge/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin.md](docs/knowledge/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin.md) |
 
 ## Trappole
 
@@ -112,6 +121,8 @@ su `<wm-map>`), `temi-css-per-app` (perché `querySelectorAll` non misura gli ps
 mount point di `wm-home-layer`, il ramo `.details-container` da aggiungere e non sostituire),
 `avvisi-gps` (lo slot `fixed` di `ion-content` che rende largo zero un figlio `fixed`, dove montare
 il badge, le animazioni Web Animations che prevalgono sugli stili inline), `plancia-registrazione`
-(il controllo sulla pausa che deve restare nel componente) e `test-unitari` (i due
+(il controllo sulla pausa che deve restare nel componente), `test-unitari` (i due
 elenchi di cartelle da aggiornare per uno spec nuovo, l'host di TestBed che è un `div`, Node 22 e i
-timeout di Karma in locale, le animazioni infinite).
+timeout di Karma in locale, le animazioni infinite, jasmine-core fermo alla 6) e `test-e2e` (gli
+spec della build camminiditalia in una cartella a parte, lingua e GPS fissati nel support,
+`cy.env()` al posto di `Cypress.env()`, le chiamate non intercettate che vanno al backend vero).
