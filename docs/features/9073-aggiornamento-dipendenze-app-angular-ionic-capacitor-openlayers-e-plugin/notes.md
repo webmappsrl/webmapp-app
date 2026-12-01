@@ -23,7 +23,60 @@
 
 ## Divergenze dal piano, task per task
 
-Nessuna, per ora.
+### Task 2: Angular 22, TypeScript 6.0, NgRx 22
+Il piano prevedeva un commit per ogni famiglia di dipendenze (Task 2, 3, 4, 5, 6, 9). Le
+dipendenze sono state aggiornate insieme, perché un passo intermedio non compilava, e sono finite
+in un commit per repo (`48a0d7d4` nell'app), con le correzioni emerse dall'aggiornamento
+(`isRecording()` nell'`AppComponent`, il `@case` della linguetta). Un revert di una sola famiglia,
+per esempio solo OpenLayers, non è possibile.
+
+### Task 4: OpenLayers 10 e ol-ext
+- La suite completa di map-core in locale (passo 5) non è stata lanciata: richiede una GPU, e si è
+  usato il sottoinsieme della CI (45/45, poi 48/48 con lo spec nuovo delle icone).
+- La rimozione di `imgSize` da `Icon` non bastava: con OpenLayers 10 un `Icon` costruito su un
+  `<img>` ancora in caricamento non viene mai disegnato. Trovato dalla review finale, vedi «Bug
+  trovati».
+
+### Task 6: Capacitor 8 e plugin
+- **API di `@capacitor-community/background-geolocation` 1.2.26 → 1.3.2:** `definitions.d.ts` è
+  identico, quindi `addWatcher`, `WatcherOptions` e `Location` non cambiano, e le tracce salvate
+  prima dell'aggiornamento si leggono come prima. Cambia il nativo Android
+  (`BackgroundGeolocationService.java`: i watcher in un `LinkedHashSet`, la notifica è quella del
+  watcher aggiunto per ultimo, `startForeground` dentro un `try`) e le dipendenze di sviluppo
+  passano a Capacitor 8; il peer resta `@capacitor/core >=3.0.0`.
+- **Guida Capacitor 7 → 8:** per i progetti generati valgono SPM come default (si resta su
+  CocoaPods), il minimo iOS 15 dei pod (alzato a 16.4, vedi «Decisioni») e il template Android
+  con AGP 8.13.0 e Gradle 8.14.3 (vedi Task 7). Edge-to-edge è gestito dal plugin SystemBars del
+  core.
+- Le note di rilascio di Swiper 13 e 14 (Task 5) hanno dato solo il minimo iOS/Safari 16.4.
+
+### Task 7: gulpfile per Capacitor 8
+Oltre a `--packagemanager CocoaPods` e alla rimozione della forzatura di Gradle:
+- dopo `cap add ios` il deployment target viene alzato a 16.4 nel Podfile e nel `project.pbxproj`,
+  con le funzioni in `scripts/ios-deployment-target.js` (5 test in `npm run test:gulp`);
+- `pod install` è stato sostituito da `npx cap update ios`, con `pod install --repo-update` come
+  ripiego: con il repository delle spec di CocoaPods non aggiornato `cap update` non trovava la
+  versione nuova di PostHog e lasciava un Podfile senza i plugin, che compilava ma non li aveva;
+- se anche il ripiego fallisce la build si ferma con un errore, dove prima c'era un warning;
+- dalla review finale: il deployment target si alza anche sulle piattaforme già generate
+  (`updateIosPlatform`), e le istanze generate prima di Capacitor 8 vanno rigenerate con
+  `--force` (trappola in `gulp-e-risorse.md`).
+
+### Task 8: ESLint 10 con configurazione flat
+La configurazione flat usa i meta-pacchetti `angular-eslint` e `typescript-eslint`.
+`eslint-plugin-import` è stato tolto invece che aggiornato, perché nessuna regola del team lo
+usava, e così le regole `import/*` portate da `ng-cli-compat`. `eslint-plugin-prefer-arrow` e i
+plugin diretti `@angular-eslint/*` e `@typescript-eslint/*` restano installati senza uso (vedi
+«Follow-up»). Dalla review finale: il lint ignora `src/app/shared/`, perché i submodule hanno
+convenzioni proprie.
+
+### Task 12: prove su dispositivo, Android e iOS
+Le prove le ha fatte il dev su camminiditaliadev, Android e iOS, e il 2026-12-01 ha riportato che
+tutti i punti sono a posto: registrazione in background con lo schermo spento, barre di sistema,
+login, sincronizzazione di UGC con foto, download offline, hit map, tocco sulla maniglia del modal
+a scheda, campi di testo su Android. Durata, numero di punti e intervallo massimo per piattaforma
+(passo 3) non sono stati registrati. Le prove sono precedenti alla correzione dei marker di
+partenza e arrivo (vedi «Bug trovati»), che va guardata di nuovo a vista.
 
 ## Bug trovati
 
@@ -109,6 +162,31 @@ una conf che elenca `it` fra le lingue l'app partiva in italiano: `route-filters
 trovava «Tipologia». In CI (Linux) la lingua è `en-US`. Su macOS Chrome ignora `--lang`, quindi
 `cypress/support/e2e.ts` fissa `navigator.language` su `en-US` prima che l'app parta.
 `translation.cy.ts`, in `describe.skip`, ora gira: fissa `it-IT` nel suo `onBeforeLoad`.
+
+### 2026-12-01 — Con OpenLayers 10 i marker di partenza e arrivo non comparivano
+Trovato dalla review finale. Con OpenLayers 10 un `Icon` costruito su un `<img>` con
+`complete === false` nasce in `LOADING`, e niente lo porta più a `LOADED`: `IconImage.load()` esce
+se lo stato non è `IDLE`, e il renderer disegna solo le icone in `LOADED`. In OpenLayers 7, con
+`imgSize`, l'icona nasceva già `LOADED`. `createIconFeatureFromHtml` (partenza e arrivo in
+`track.directive.ts` e `custom-tracks.directive.ts`) e i POI correlati con foto passavano un
+`<img>` con il `src` appena assegnato: i marker non comparivano, senza errori. Riprodotto in Chrome
+headless; corretto in map-core passando l'SVG come `src` e restituendo da `createCanvasForHtml`
+un'immagine già caricata, con `ol-icons.spec.ts` (3 test, rossi prima della correzione).
+
+### 2026-12-01 — Le varianti camminiditalia non erano passate dalle migrazioni
+Trovato dalla review finale. Le migrazioni di `ng update` lavorano sul programma TypeScript, che
+non contiene i file montati da `fileReplacements`: `profile.page.camminiditalia.ts` era rimasto
+senza `changeDetection` (OnPush per il nuovo default di Angular 22, mentre la variante predefinita
+ha `Eager`), e cinque template `.camminiditalia.html` usavano ancora `*ngIf`/`*ngFor` e `?.` senza
+`$safeNavigationMigration`. Migrati con lo schematic `control-flow-migration`, includendo i file
+per il tempo della migrazione, e con `Eager` e `$safeNavigationMigration` messi a mano come nelle
+varianti predefinite.
+
+### 2026-12-01 — Il lint applicava le regole dell'app ai submodule
+Trovato dalla review finale. La configurazione flat ignorava solo `projects/**`, quindi
+controllava anche `src/app/shared/`: wm-types si vedeva chiedere il prefisso `I`, che per
+convenzione non usa, e i selettori `wm-` di wm-core risultavano errori. Ora `src/app/shared/` è
+ignorato, in app e webapp.
 
 ### 2026-12-01 — Il cuore dei preferiti può tornare vuoto dopo il tocco
 All'apertura di una traccia `MapPageBase` chiede l'elenco dei preferiti; se l'utente tocca il cuore
@@ -225,7 +303,8 @@ Il difetto nell'app resta, vedi «Follow-up».
 ## Follow-up
 
 - **Violazioni del lint già presenti nel codice** (app, `ng lint` con la config flat, Task 8):
-  8364 errori e 2900 warning in 688 file, di cui 586 nei submodule. Le regole più violate:
+  8364 errori e 2900 warning in 688 file, di cui 586 nei submodule. Con i submodule esclusi
+  (review finale) restano 1396 errori e 422 warning. Le regole più violate:
   `@typescript-eslint/naming-convention` 5369, `@typescript-eslint/no-explicit-any` 1298,
   `@angular-eslint/prefer-inject` 550, `@typescript-eslint/no-unused-vars` 239,
   `@angular-eslint/prefer-standalone` 231, `@angular-eslint/component-selector` 151. La regola di
@@ -248,3 +327,23 @@ Il difetto nell'app resta, vedi «Follow-up».
 - E2E disattivati da prima di questo ticket: `release-update-modal.cy.ts` dell'app è tutto
   commentato (non riesce a simulare `isAppMobile`); nella webapp 47 test su 67 sono in
   `describe.skip` con il TODO «migra a fixture + `cy.intercept()` per CI».
+- Dalla review finale, non bloccanti:
+  - `LangService` e il `TranslateService` registrato da `provideTranslateService` sono due istanze,
+    e con ngx-translate 18 la lingua non si condivide più fra istanze: chi inietta
+    `TranslateService` (`MinuteTimePipe`) parte senza lingua. Si chiude con
+    `{provide: TranslateService, useExisting: LangService}`;
+  - nella webapp sono state tolte le mappe `@ionic/*` e `swiper` verso i `node_modules` dell'host,
+    che evitavano due copie di Angular e Ionic quando c'è un `node_modules` dentro wm-core;
+  - `@capacitor/camera` 8 depreca `getPhoto` e `pickImages`, usati in `camera.service.ts` di
+    wm-core;
+  - dipendenze senza uso: `eslint-plugin-prefer-arrow` e i plugin diretti di `@angular-eslint` e
+    `@typescript-eslint`, `@angular/animations` come peer di map-core, gli strumenti di lint ed E2E
+    nelle devDependencies di wm-core; il target `e2e` con il builder protractor, che non esiste più;
+    `surge` vecchio in map-core; il `package.json` della root fermo ad Angular 20 e Capacitor 7;
+  - `isRecording()` dell'`AppComponent` restituisce sempre `false`: il bottone, `recBtnPosition()`
+    e i suoi stili sono codice morto;
+  - `specPattern` di Cypress elenca solo `app_52/` e `camminiditalia/`: gli spec di una cartella
+    nuova non girerebbero;
+  - commenti e nomi rimasti a ngx-translate 17 (`setDefaultLang` in un commento di
+    `search-bar.component.camminiditalia.ts`, variabili `defaultLang`, fake dei test con i campi
+    vecchi).

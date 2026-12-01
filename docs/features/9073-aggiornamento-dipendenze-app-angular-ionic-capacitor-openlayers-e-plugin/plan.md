@@ -79,6 +79,8 @@ ESLint 10, Karma/Jasmine, Cypress 16, gulp.
 
 ### Task 2: Angular 22, TypeScript 6.0, NgRx 22
 
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-2-angular-22-typescript-60-ngrx-22)
+
 Realizza [R1](overview.md#r1) per Angular, TypeScript e NgRx.
 
 **Files:**
@@ -124,6 +126,8 @@ Realizza [R10](overview.md#r10).
 - [ ] **Commit:** `chore(oc:9073): tsconfig senza opzioni deprecate da TypeScript 6`
 
 ### Task 4: OpenLayers 10 e ol-ext
+
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-4-openlayers-10-e-ol-ext)
 
 Realizza [R1](overview.md#r1) per OpenLayers e i requisiti [R1](../../../core/src/app/shared/map-core/docs/features/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin/overview.md#r1), [R2](../../../core/src/app/shared/map-core/docs/features/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin/overview.md#r2) e [R4](../../../core/src/app/shared/map-core/docs/features/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin/overview.md#r4) dell'overview di
 `map-core`.
@@ -175,6 +179,8 @@ Realizza [R1](overview.md#r1) per Ionic e Swiper.
 
 ### Task 6: Capacitor 8 e plugin
 
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-6-capacitor-8-e-plugin)
+
 Realizza [R1](overview.md#r1) per Capacitor; prepara [R3](overview.md#r3).
 
 **Files:**
@@ -195,6 +201,8 @@ Realizza [R1](overview.md#r1) per Capacitor; prepara [R3](overview.md#r3).
 - [ ] **Commit:** `chore(oc:9073): Capacitor 8 e plugin`
 
 ### Task 7: gulpfile per Capacitor 8
+
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-7-gulpfile-per-capacitor-8)
 
 Realizza [R5](overview.md#r5).
 
@@ -218,6 +226,8 @@ Realizza [R5](overview.md#r5).
   `chore(oc:9073): gulpfile per Capacitor 8, CocoaPods su iOS e Gradle del template`
 
 ### Task 8: ESLint 10 con configurazione flat
+
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-8-eslint-10-con-configurazione-flat)
 
 Realizza [R6](overview.md#r6) per il lint, in app (e nel Task 10 per la webapp).
 
@@ -286,6 +296,8 @@ Realizza [R6](overview.md#r6) e [R8](overview.md#r8).
 - [ ] **Commit:** nell'app, commit a parte per i puntatori dei submodule.
 
 ### Task 12: prove su dispositivo, Android e iOS
+
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-12-prove-su-dispositivo-android-e-ios)
 
 Realizza [R3](overview.md#r3), [R4](overview.md#r4), [R5](overview.md#r5). Le fa il dev.
 
