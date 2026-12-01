@@ -47,6 +47,7 @@ jobs:
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v1
       - name: Run Cypress E2E
+        id: e2e-default
         uses: cypress-io/github-action@v7
         with:
           browser: chrome
@@ -61,9 +62,10 @@ jobs:
         env:
           CI: true
       # Gli spec di cypress/e2e/camminiditalia/ provano le varianti montate da fileReplacements,
-      # che esistono solo nella build camminiditalia: secondo server sulla 8101 (oc:9073).
+      # che esistono solo nella build camminiditalia: secondo server sulla 8101 (oc:9073). Parte
+      # anche se il primo passo ha test rossi, ma non se è stato saltato (installazione fallita).
       - name: Run Cypress E2E (camminiditalia)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (steps.e2e-default.outcome == 'success' || steps.e2e-default.outcome == 'failure') }}
         uses: cypress-io/github-action@v7
         with:
           browser: chrome
