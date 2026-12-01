@@ -175,7 +175,9 @@ const argv = yargs(hideBin(process.argv))
       default: false,
       describe:
         'Force the update of the instance reinstalling npm, plugins and the capacitor project',
-      type: 'string',
+      // boolean: con type string `--force` da solo valeva false, e l'istanza non veniva mai
+      // rigenerata (oc:9073).
+      type: 'boolean',
     },
     skipResourceValidation: {
       demandOption: false,
@@ -223,9 +225,15 @@ function copy(src, dest, options, force) {
       .on('end', () => {
         if (force) {
           if (verbose) debug('Installing npm');
-          sh.exec('npm install' + outputRedirect, {
+          const installResult = sh.exec('npm install' + outputRedirect, {
             cwd: dest,
           });
+          // Un install fallito lascerebbe nell'istanza le dipendenze vecchie, e `cap add`
+          // genererebbe il progetto nativo con la CLI vecchia (oc:9073).
+          if (installResult.code !== 0) {
+            reject(new Error('npm install non riuscito in ' + dest + ': rilancia con --verbose'));
+            return;
+          }
         }
         if (verbose) debug('Copy completed from ' + src + ' to ' + dest);
         resolve();
