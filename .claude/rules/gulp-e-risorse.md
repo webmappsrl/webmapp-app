@@ -20,6 +20,11 @@ Il perché sta in [docs/knowledge/gulp-e-build-native.md](../../docs/knowledge/g
   con un Node più vecchio `ng build` non parte e `build-android` si ferma su «Failed to copy
   android platform», che non dice la causa (oc:8892).
 
+- **Un'istanza con `android/` o `ios/` generati prima di Capacitor 8 va rigenerata con `--force`**:
+  il gulpfile non migra un progetto nativo esistente (template di Gradle, pod, `AppDelegate`), alza
+  solo il deployment target iOS. Senza `--force` la build Android si ferma in Gradle con errori che
+  non dicono la causa, e su iOS `pod install` può fallire con un semplice warning (oc:9073).
+
 - **Le regole R8/ProGuard si modificano in `resources/android/proguard-rules.pro`**, mai in
   `instances/<app>/android/app/`: il gulpfile lo sovrascrive a ogni build (oc:8892).
 

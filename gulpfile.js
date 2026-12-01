@@ -1831,6 +1831,9 @@ function updateIosPlatform(instanceName, appId, appName) {
     // Installa i pod per completare la struttura iOS dopo npx cap copy
     const podfilePath = instancesDir + instanceName + '/ios/App/Podfile';
     if (fs.existsSync(podfilePath)) {
+      // Anche su una piattaforma generata prima di Capacitor 8 (minimo iOS 14): i pod di
+      // Capacitor 8 vogliono almeno iOS 15 e `pod install` fallirebbe (oc:9073).
+      setIosDeploymentTarget(instanceName);
       if (verbose) debug('Installing CocoaPods dependencies after npx cap copy');
       const podInstallResult = sh.exec('pod install' + outputRedirect, {
         cwd: instancesDir + instanceName + '/ios/App',
