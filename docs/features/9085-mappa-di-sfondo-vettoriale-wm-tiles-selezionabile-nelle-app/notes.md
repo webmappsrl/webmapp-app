@@ -26,9 +26,14 @@
 ## Bug trovati
 
 - 2026-12-01: Review finale. **Il download vettoriale di una traccia buttava l'area intera per una sola tile fallita.** Ora, se l'area resta `complete: false` (o il download lancia), `_downloadVectorTrack` non chiama più `removeVectorArea`: la traccia non si salva, quindi non risulta scaricata, e si mostra l'errore come prima; al nuovo tentativo l'areaId è lo stesso (id della traccia) e `downloadVectorArea` scarica solo le tile mancanti. In `map-core` ogni tile fallita si riprova fino a due volte. Il bounding box continua a togliere l'area parziale: il suo `uuid` è nuovo a ogni tentativo e non si potrebbe riprendere. Sostituisce, per la sola traccia, la rimozione decisa nel Fix round 1 del Task 2.
+- 2026-12-02: **I layer MapLibre non si disegnavano nell'app locale.** Il submodule `core/src/app/shared/map-core` aveva una `node_modules` propria con un'altra copia di `ol`, e con due classi `Layer` il `MapLibreLayer` non riceveva mai la mappa (dettaglio nelle note di `map-core`). Riguarda solo l'ambiente locale: in CI e nelle build il submodule non ha `node_modules`. Risolto in locale rinominando la cartella in `node_modules.off-oc9085`; chi prova l'app con MapLibre deve controllare di non avere dipendenze installate dentro il submodule.
 
 ## Decisioni
 
 - **2026-12-01 — overview: solo forma, prima del primo commit.** Nei Rischi il riferimento testuale al requisito di `wm-package` è diventato un link a [R4](../../../../../BackEnd/maphub/wm-package/docs/features/9085-mappa-di-sfondo-vettoriale-wm-tiles-selezionabile-nelle-app/overview.md#r4) dell'overview di `wm-package`, perché il controllo dei documenti chiede gli identificativi come link. Nessun requisito cambia. L'impronta in testa passa da `59206371c107e0d49eb2ece91b5d8f3c3bd97368` a `f6cbb949cd8be89e061e973e273f6e0c11df80f4`.
 
+- **2026-12-02 — MapLibre GL fra le dipendenze.** Come nella webapp: `maplibre-gl` 6.20.0 e `@geoblocks/ol-maplibre-layer` 2.0.0 a versione esatta in `core/package.json`, `maplibre-gl-worker.mjs` copiato in `maplibre/` fra gli asset (`core/angular.json`), change detection coalescente in `core/src/main.ts`. Lo sfondo vettoriale dell'app lo disegna MapLibre (`USE_MAPLIBRE_BACKGROUND` in `map-core`), e le aree scaricate dal pannello valgono anche per MapLibre senza riscaricarle: legge lo stesso store attraverso il protocollo `wmvector://`.
+
 ## Follow-up
+
+- **Prova su un dispositivo in modalità aereo** di un'area scaricata, con MapLibre: finora provato solo nel browser.
