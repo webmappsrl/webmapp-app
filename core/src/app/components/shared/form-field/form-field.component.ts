@@ -1,13 +1,22 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
   standalone: false,
   selector: 'webmapp-form-field',
   templateUrl: './form-field.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./form-field.component.scss'],
 })
 export class FormFieldComponent implements OnInit {
-
   public value;
 
   @Input() icon: string;
@@ -22,21 +31,21 @@ export class FormFieldComponent implements OnInit {
 
   @Input() validate: boolean = false;
 
-  @Input('value') set setValue(val: any) { this.value = val; this.valueChanged() }
+  @Input('value') set setValue(val: any) {
+    this.value = val;
+    this.valueChanged();
+  }
 
   @Output() valueChange = new EventEmitter<string>();
 
   @Output() validChange = new EventEmitter<boolean>();
 
-
   public isValid: boolean = false;
 
-  @ViewChild('content', { read: ElementRef, static: true }) content: ElementRef;
-  constructor() { }
+  @ViewChild('content', {read: ElementRef, static: true}) content: ElementRef;
+  constructor() {}
 
-  ngOnInit() {
-
-  }
+  ngOnInit() {}
 
   hasContent() {
     return !!this.content.nativeElement.innerHTML;
@@ -48,8 +57,6 @@ export class FormFieldComponent implements OnInit {
     setTimeout(() => {
       this.isValid = this.required ? !!this.value : true;
       this.validChange.emit(this.isValid);
-    }, 0)
-
+    }, 0);
   }
-
 }

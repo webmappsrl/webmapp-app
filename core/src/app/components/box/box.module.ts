@@ -1,6 +1,6 @@
 import {CommonModule} from '@angular/common';
 import {DownloadedTracksBoxComponent} from './downloaded-tracks-box/downloaded-tracks-box.component';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {NgModule} from '@angular/core';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {BoxModule as BaseBoxModule} from '@wm-core/box/box.module';

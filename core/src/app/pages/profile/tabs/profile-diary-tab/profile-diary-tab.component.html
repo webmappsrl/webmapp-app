@@ -1,14 +1,18 @@
 <ion-content>
-  <div class="webmapp-profile-diary-tab" *ngIf="vm$ | async as vm">
+  @if (vm$ | async; as vm) {
+  <div class="webmapp-profile-diary-tab">
+    @for (group of vm.groups; track trackByLayer($index, group)) {
     <wm-diaries-section
-      *ngFor="let group of vm.groups; trackBy: trackByLayer"
       [layerId]="group.layerId"
       [title]="group.title"
       layout="list"
       [showCreate]="false"
     ></wm-diaries-section>
-    <p class="webmapp-profile-diary-tab-empty" *ngIf="vm.empty">
+    } @if (vm.empty) {
+    <p class="webmapp-profile-diary-tab-empty">
       {{ 'Non hai ancora scritto nessun diario' | wmtrans }}
     </p>
+    }
   </div>
+  }
 </ion-content>

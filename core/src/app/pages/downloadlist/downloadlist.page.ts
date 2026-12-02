@@ -1,5 +1,5 @@
-import {AlertController, NavController} from '@ionic/angular';
-import {Component, OnInit} from '@angular/core';
+import {AlertController, NavController} from '@ionic/angular/lazy';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {LineString} from 'geojson';
 import {LangService} from '@wm-core/localization/lang.service';
 import {getEcTracks, removeEcTrack} from '@wm-core/utils/localForage';
@@ -10,6 +10,7 @@ import {WmFeature} from '@wm-types/feature';
   standalone: false,
   selector: 'app-downloadlist',
   templateUrl: './downloadlist.page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./downloadlist.page.scss'],
 })
 export class DownloadlistPage implements OnInit {
@@ -54,9 +55,12 @@ export class DownloadlistPage implements OnInit {
 
   open(track: WmFeature<LineString>): void {
     const clickedFeatureId = track.properties.id ?? null;
-    this._urlHandlerSvc.updateURL({
-      track: clickedFeatureId,
-    }, ['map']);
+    this._urlHandlerSvc.updateURL(
+      {
+        track: clickedFeatureId,
+      },
+      ['map'],
+    );
   }
 
   async remove(track: WmFeature<LineString>) {

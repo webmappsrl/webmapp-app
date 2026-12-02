@@ -1,7 +1,7 @@
 import {CommonModule} from '@angular/common';
 import {NgModule} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 
 import {ButtonsModule} from 'src/app/components/shared/buttons/buttons.module';
 import {SharedModule} from 'src/app/components/shared/shared.module';

@@ -1,10 +1,11 @@
 <ion-app>
   <ion-router-outlet id="main"></ion-router-outlet>
 
+  @if (isRecording()) {
   <webmapp-recording-btn
     class="webmapp-app-recordingbtn webmapp-app-recordingbtn-{{recBtnPosition()}}"
     (btnClick)="recordingClick($event)"
-    *ngIf="isRecording()"
   >
   </webmapp-recording-btn>
+  }
 </ion-app>

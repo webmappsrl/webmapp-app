@@ -1,6 +1,6 @@
 import {KeyValue} from '@angular/common';
-import {Component, Inject, Input} from '@angular/core';
-import {AlertController, ModalController} from '@ionic/angular';
+import {Component, Inject, Input, ChangeDetectionStrategy} from '@angular/core';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {switchMap, take} from 'rxjs/operators';
@@ -25,6 +25,7 @@ import {LogoutService} from 'src/app/services/logout.service';
   standalone: false,
   selector: 'wm-settings',
   templateUrl: './settings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent {

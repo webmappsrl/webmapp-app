@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import {Store} from '@ngrx/store';
-import {Platform} from '@ionic/angular';
+import {Platform} from '@ionic/angular/lazy';
 import {BehaviorSubject, of} from 'rxjs';
 
 import {HomePage} from './home.page';

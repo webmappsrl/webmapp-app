@@ -15,7 +15,7 @@ import {GeoutilsService} from '@wm-core/services/geoutils.service';
 import {Store} from '@ngrx/store';
 import {BehaviorSubject, Observable} from 'rxjs';
 import {ModalSaveComponent} from '../shared/modal-save/modal-save.component';
-import {ModalController, NavController} from '@ionic/angular';
+import {ModalController, NavController} from '@ionic/angular/lazy';
 import {confTRACKFORMS} from '@wm-core/store/conf/conf.selector';
 import {
   onRecord,

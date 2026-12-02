@@ -5,8 +5,10 @@
       {{'pages.map.recordingbtn' | wmtrans}}
     </div>
     <div class="webmapp-pagemap-recordingbtn-content-time">
-      {{time?.hours | number : '2.0-0'}}:{{time?.minutes| number : '2.0-0'
-      }}:{{time?.seconds| number : '2.0-0'}}
+      {{$safeNavigationMigration(time?.hours) | number : '2.0-0'
+      }}:{{$safeNavigationMigration(time?.minutes)| number : '2.0-0'
+
+      }}:{{$safeNavigationMigration(time?.seconds)| number : '2.0-0'}}
     </div>
   </div>
 </ion-button>

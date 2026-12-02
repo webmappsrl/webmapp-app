@@ -11,16 +11,16 @@
       <ion-ripple-effect></ion-ripple-effect>
     </div>
 
-    <ion-label *ngIf="message">
+    @if (message) {
+    <ion-label>
       {{message| wmtrans}}
     </ion-label>
-
-    <div *ngIf="!message">
+    } @if (!message) {
+    <div>
       <ion-label class="webmapp-modalcoins-title">
         {{ 'modals.coin.defaultmessage' | wmtrans }}
       </ion-label>
       <ion-img class="webmapp-modalcoins-image" src="assets/animations/coins.gif"></ion-img>
-
       <div class="webmapp-modalcoins-info">
         <i class="wwebmapp-modalcoins-info-check webmapp-icon-check-outline"> </i>
         <ion-label class="webmapp-modalcoins-info-main">
@@ -30,7 +30,6 @@
           {{ 'modals.coin.subinfo1' | wmtrans }}
         </ion-label>
       </div>
-
       <div class="webmapp-modalcoins-info">
         <i class="wwebmapp-modalcoins-info-check webmapp-icon-check-outline"> </i>
         <ion-label class="webmapp-modalcoins-info-main">
@@ -40,7 +39,6 @@
           {{ 'modals.coin.subinfo2' | wmtrans }}
         </ion-label>
       </div>
-
       <div class="webmapp-modalcoins-info">
         <i class="wwebmapp-modalcoins-info-check webmapp-icon-check-outline"> </i>
         <ion-label class="webmapp-modalcoins-info-main">
@@ -50,7 +48,6 @@
           {{ 'modals.coin.subinfo3' | wmtrans }}
         </ion-label>
       </div>
-
       <div class="wwebmapp-modalcoins-buttoncontainer">
         <ion-button
           expand="block"
@@ -66,5 +63,6 @@
         </ion-button>
       </div>
     </div>
+    }
   </div>
 </ion-content>

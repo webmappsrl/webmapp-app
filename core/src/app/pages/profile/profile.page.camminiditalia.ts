@@ -1,5 +1,12 @@
-import {Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
-import {ModalController} from '@ionic/angular';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  ViewEncapsulation,
+} from '@angular/core';
+import {ModalController} from '@ionic/angular/lazy';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {SettingsComponent} from 'src/app/components/settings/settings.component';
 import {select, Store} from '@ngrx/store';
@@ -19,6 +26,7 @@ import {WmHomeHitMapComponent} from '@wm-core/home/home-hitmap/home-hitmap.compo
   templateUrl: './profile.page.camminiditalia.html',
   styleUrls: ['./profile.page.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ProfilePage implements OnInit, OnDestroy {
   private _destroyer: Subject<boolean> = new Subject<boolean>();

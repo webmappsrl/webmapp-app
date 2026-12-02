@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component} from '@angular/core';
 
 import {DomSanitizer} from '@angular/platform-browser';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {confPROJECT} from '@wm-core/store/conf/conf.selector';
 

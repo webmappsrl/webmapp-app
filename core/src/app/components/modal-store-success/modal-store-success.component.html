@@ -12,11 +12,13 @@
       {{ 'modals.storesuccess.info' | wmtrans }}
     </ion-label>
 
-    <ion-label *ngIf="trackname" class="webmapp-modalstoresuccess-info-sub">
+    @if (trackname) {
+    <ion-label class="webmapp-modalstoresuccess-info-sub">
       {{ 'modals.storesuccess.continue' | wmtrans }}
       "{{trackname}}"
       {{ 'modals.storesuccess.continue2' | wmtrans }}
     </ion-label>
+    }
 
     <div class="wwebmapp-modalstoresuccess-buttoncontainer">
       <ion-button

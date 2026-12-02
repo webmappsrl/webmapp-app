@@ -17,10 +17,13 @@ paths:
   annidati sotto il suo selettore (es. `wm-track-recorder { … }`) non si applicano alla fixture.
   Per misurare posizioni o stili calcolati, sposta `fixture.nativeElement` dentro un elemento con
   quel tag, attaccato a `document.body` (plancia-registrazione-riducibile).
-- **In locale servono Node 22 e una config Karma con timeout più alti**: con il Node 18 di default
-  Angular CLI 20 non parte; con `ChromeHeadless` e spec lunghi Karma si scollega (`DISCONNECTED`,
-  ping timeout). Una config locale che estende `karma.conf.js` con `pingTimeout`,
+- **In locale servono il Node indicato nel `CLAUDE.md` e una config Karma con timeout più
+  alti**: con un Node più vecchio Angular CLI 22 non parte (oc:9073); con `ChromeHeadless` e
+  spec lunghi Karma si scollega (`DISCONNECTED`, ping timeout). Una config locale che estende `karma.conf.js` con `pingTimeout`,
   `browserNoActivityTimeout` e `browserDisconnectTimeout` alti risolve (oc:8766).
 - **Le animazioni infinite non si possono `finish()`**: `document.getAnimations().forEach(a =>
   a.finish())` lancia `InvalidStateError` se c'è una pulsazione CSS infinita nel DOM. Filtra per
   `effect.getComputedTiming().endTime !== Infinity` (plancia-registrazione-riducibile).
+- **`jasmine-core` resta alla 6**: con la 7 i test non partono, perché `zone.js/testing` non
+  riesce a fare la patch di `describe` (`Cannot assign to read only property 'describe'`).
+  Passare alla 7 vuol dire togliere Zone.js dai test o passare a Vitest (oc:9073).
