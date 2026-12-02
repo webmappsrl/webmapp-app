@@ -37,10 +37,8 @@ export class DownloadlistPage implements OnInit {
         this._langSvc.instant('Annulla'),
         {
           text: this._langSvc.instant('Elimina'),
-          handler: () => {
-            this.selected.forEach(track => {
-              removeEcTrack(`${track.properties.id}`);
-            });
+          handler: async () => {
+            await Promise.all(this.selected.map(track => removeEcTrack(`${track.properties.id}`)));
             this.isSelectedActive = false;
           },
         },
