@@ -49,18 +49,6 @@
         (click)="savePosition()"
         class="webmapp-track-details"
       >
-        @if ((confOPTIONS$|async); as opt) { @if (currentEcTrackProperties$|async; as
-        currentEcTrackProperties) { @if (opt.print_track_enable != null && opt.print_track_enable
-        === true) {
-        <ion-item
-          [href]="'https://geohub.webmapp.it/track/pdf/'+$safeNavigationMigration(currentEcTrackProperties?.id)+'/?app_id='+(geohubId$|async)"
-          class="wm-feature-useful-urls-item"
-          target="_blank"
-        >
-          <ion-icon name="link-outline" slot="start"></ion-icon>
-          <ion-label class="wm-feature-useful-urls-item-label"> {{"Apri pdf"|wmtrans}} </ion-label>
-        </ion-item>
-        } } }
       </wm-track-properties>
 
       } @if (currentUgcPoiProperties$|async; as ugcPoiProperties) {
