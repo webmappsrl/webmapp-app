@@ -15,7 +15,11 @@ if (environment.production) {
 
 // DEBUG: console.log('🚀 Starting Angular app...');
 platformBrowserDynamic()
-  .bootstrapModule(AppModule, {applicationProviders: [provideZoneChangeDetection()]})
+  .bootstrapModule(AppModule, {
+    // Un solo giro di change detection per frame invece di uno per evento: la mappa vettoriale
+    // fa centinaia di fetch, Promise e requestAnimationFrame per vista (oc:9085)
+    applicationProviders: [provideZoneChangeDetection({eventCoalescing: true, runCoalescing: true})],
+  })
   .then(() => {
     // DEBUG: console.log('✅ Angular app bootstrapped successfully');
   })
