@@ -29,6 +29,7 @@
     "src/app/shared/wm-core/projects/wm-core/src/layer-features-counter-badge/**/*.spec.ts",
     "src/app/shared/wm-core/projects/wm-core/src/ugc-track-properties/**/*.spec.ts",
     "src/app/shared/wm-core/projects/wm-core/src/search-bar/**/*.spec.ts",
+    "src/app/shared/wm-core/projects/wm-core/src/tab-description/**/*.spec.ts",
     "src/**/*.d.ts"
   ],
   "angularCompilerOptions": {
