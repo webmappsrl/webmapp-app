@@ -1,5 +1,5 @@
 > Ticket: oc:9170
-> Stato: approvato il 2026-12-16
+> Stato: seguito, con 1 divergenza annotata in notes.md
 
 # Versione web per telefoni di Sardegna Sentieri — piano di implementazione
 

@@ -1,5 +1,5 @@
 > Ticket: oc:9170
-> Stato: approvata il 2026-12-16
+> Stato: chiusa il 2026-12-16 · approvata il 2026-12-16
 
 # Versione web per telefoni di Sardegna Sentieri su map.sardegnasentieri.it
 
@@ -44,20 +44,24 @@ conversione, da telefono porterebbero tutti alla home.
 - <a id="r1"></a>**R1** — Il bundle per telefoni aperto su `map.sardegnasentieri.it` o su
   `map.forestas.maphub.it` usa lo shard `forestas` e carica i sentieri da
   `https://catasto.forestas.maphub.it`.
+  - Verifica: a mano — agente, 2026-12-16: `ionic build --configuration=production`, il `main` del bundle contiene `catasto.forestas.maphub.it` e `map.sardegnasentieri.it` e nessuna occorrenza di `forestas.maphub.it/wmfe/forestas`
 - <a id="r2"></a>**R2** — Un indirizzo con il routing a hash, `/#/<qualsiasi percorso>?<query>`, aperto
   sulla versione per telefoni, diventa `/map?<query>` prima che l'app parta, come lo mostra la
   webapp per computer, che ignora il percorso: `/#/map?track=420` e `/#/?track=420` aprono il
   sentiero 420 sulla mappa. Una query prima dell'hash si unisce a quella dopo.
+  - Verifica: [hash-route-to-path.spec.ts](../../../core/src/app/functions/hash-route-to-path.spec.ts) › `#/ con la track: apre la mappa, come la webapp per computer`; a mano — agente, 2026-12-16: bundle di produzione su localhost, `/?utm_source=x#/qualcosa?track=420` diventa `/map?utm_source=x&track=420`
 - <a id="r3"></a>**R3** — Un hash che non comincia con `#/` resta com'è, e un indirizzo senza hash
   non cambia: le webapp per telefoni degli altri clienti si comportano come prima.
+  - Verifica: [hash-route-to-path.spec.ts](../../../core/src/app/functions/hash-route-to-path.spec.ts) › `hash di un àncora: nessuna riscrittura`; a mano — agente, 2026-12-16: bundle di produzione su localhost, `/#section` resta con l'hash
 - <a id="r4"></a>**R4** — Da un telefono vero, con il flag del server acceso,
   `map.sardegnasentieri.it` e `32.app.webmapp.it` (tramite il redirect già attivo) aprono la
   versione per telefoni con i dati del catasto.
+  - Non fatto: [in attesa del deploy](notes.md#2026-12-16--prova-da-telefono-in-attesa-del-deploy)
 
 ## Rischi
 
 - **Il bundle è uno solo per tutti i clienti.** Il deploy pubblica, insieme a questo ticket, tutto
-  ciò che è nel branch da cui si fa la build. Che cosa giri oggi su `mobile.webmapp.it` non si sa:
+  ciò che è nel branch da cui si fa la build. Che cosa girasse su `mobile.webmapp.it` prima del deploy non si sa:
   la build del 04/12 non è legata a un commit. Il bundle online contiene già Angular 22.3.0, come
   `develop`. Mitigazione: build dal branch del ticket nato da `origin/develop`, team avvisato prima
   del deploy, prova di un secondo cliente dopo il deploy.
@@ -82,5 +86,6 @@ conversione, da telefono porterebbero tutti alla home.
 ## Moduli toccati
 
 - `webmapp-app`: puntatore del submodule `core/src/app/shared/wm-types` (`be97816` → `08c3a10`).
-- `webmapp-app`: `core/src/main.ts`, conversione dell'hash prima del bootstrap, con il suo test.
-- Server delle webapp: `/etc/apache2/oc9169/mobile-on`, fuori dal repo.
+- `webmapp-app`: `core/src/main.ts`, `core/src/app/functions/hash-route-to-path.ts` e il suo spec.
+- `webmapp-app`: `docs/features/9170-versione-web-per-telefoni-di-sardegna-sentieri-su-map-sardegnasentieri-it/`.
+- Server delle webapp: `/etc/apache2/oc9169/mobile-on`, fuori dal repo, a cura del dev.
