@@ -17,17 +17,15 @@ describe('hashRouteToPath (oc:9170)', () => {
     expect(hashRouteToPath('', '#/map')).toBe('/map');
   });
 
-  it('query prima dell hash: si unisce a quella dopo', () => {
-    expect(hashRouteToPath('?utm_source=x', '#/map?track=420')).toBe(
-      '/map?utm_source=x&track=420',
-    );
+  it("query prima dell'hash: si unisce a quella dopo", () => {
+    expect(hashRouteToPath('?utm_source=x', '#/map?track=420')).toBe('/map?utm_source=x&track=420');
   });
 
-  it('stessa chiave prima e dopo l hash: vince quella dopo', () => {
+  it("stessa chiave prima e dopo l'hash: vince quella dopo", () => {
     expect(hashRouteToPath('?track=1', '#/map?track=420')).toBe('/map?track=420');
   });
 
-  it('valori codificati: restano codificati', () => {
+  it('spazi codificati: diventano +', () => {
     expect(hashRouteToPath('', '#/map?search=monte%20limbara')).toBe('/map?search=monte+limbara');
   });
 

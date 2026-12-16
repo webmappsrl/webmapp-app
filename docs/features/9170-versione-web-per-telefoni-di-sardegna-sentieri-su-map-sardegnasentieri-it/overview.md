@@ -74,6 +74,9 @@ conversione, da telefono porterebbero tutti alla home.
   con un nuovo deploy da `origin/develop`: dal 04/12 `develop` ha ricevuto solo il bump di map-core
   `63ea27e` e la rimozione di un file di documentazione, quindi quella build equivale a quella
   online prima del ticket.
+- **La conversione vale per tutti i clienti del bundle.** Un link `/#/…` di un altro cliente ora
+  apre `/map` con la sua query invece della home. Nessun file del progetto o dei submodule produce
+  link `#/`: arrivano solo dalla webapp per computer, che mostra comunque la mappa.
 - **Percorsi sconosciuti dopo `#/`.** L'app non ha una route `**`: un percorso copiato alla lettera
   e sconosciuto farebbe fallire la prima navigazione. Per questo [R2](#r2) porta sempre a `/map`.
 

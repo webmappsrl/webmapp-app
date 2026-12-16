@@ -8,7 +8,8 @@
 ### 2026-12-16 — Prova da telefono in attesa del deploy
 - **Requisito:** [R4](overview.md#r4)
 - **Effetto:** non fatto
-- **Decide:** agente, alla chiusura
+- **Decide:** agente, alla chiusura; il dev ne è informato (review del 2026-12-16) e fa la prova
+  da telefono dopo il deploy
 - **Perché:** la prova da un telefono vero richiede il deploy su `mobile.webmapp.it` e il flag
   `mobile-on` sul server, a cura del dev (Task 4 del piano). Va fatta prima di chiudere il ticket.
 

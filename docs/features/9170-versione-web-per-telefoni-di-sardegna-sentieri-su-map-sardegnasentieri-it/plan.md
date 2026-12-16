@@ -34,8 +34,8 @@ convertito; `core/src/main.ts` la chiama prima del bootstrap e riscrive l'URL co
    webapp (test in Task 2).
 4. App nativa (Capacitor): l'URL di avvio non ha hash, la funzione restituisce `null` (coperto dal
    test dell'hash vuoto).
-5. Valori codificati (`?search=monte%20limbara`): restano codificati come arrivano (test in
-   Task 2).
+5. Valori codificati (`?search=monte%20limbara`): lo spazio diventa `+`, che il router legge
+   come spazio (test in Task 2).
 
 ---
 
@@ -138,6 +138,8 @@ Realizza [R4](overview.md#r4). Ogni passo lo esegue il dev.
 
 - [ ] **Passo 1: avvisare il team** che `mobile.webmapp.it` sta per essere aggiornato per tutti i
   clienti.
+- [ ] **Passo 1bis: submodule allineati:** dalla root, `git submodule status` → nessuna riga con
+  il `+` tranne wm-types; altrimenti il bundle pubblicherebbe a tutti i clienti codice non mergiato.
 - [ ] **Passo 2: deploy:** da `core/`, `npm run deploy-to-web-default`.
 - [ ] **Passo 3: prova con l'header**, user agent da telefono e `X-Oc9169-Mobile: 1` su
   `https://map.sardegnasentieri.it/map` → mappa con i sentieri, richieste a
