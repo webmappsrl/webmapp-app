@@ -46,6 +46,10 @@ perché delle scelte in
   separato, con la propria build e il proprio target rsync. È il vincolo più costoso da scoprire
   tardi.
 
+- **Prima di `deploy-to-web-default` controlla `git submodule status`: nessuna riga con il `+`.**
+  `git checkout` di un branch non sposta i submodule, quindi un wm-core rimasto sul branch di un
+  altro lavoro entra nel bundle condiviso e pubblica a tutti i clienti codice non mergiato (oc:9170).
+
 - **`serve.js` legge lo `shardName` una volta sola, all'avvio.** Cambiare `environment.ts` a server
   acceso ricompila il bundle ma **non** rilegge la configuration: i `fileReplacements` restano
   quelli del lancio. Si ottiene così uno stato incoerente e convincente — il tema del nuovo shard

@@ -47,6 +47,30 @@ quello che trova, quindi va introdotto e provato per conto suo, non di passaggio
 copia con `scp -r`. Nessuno dei due cancella, quindi l'esito è identico — ma non è «la stessa
 riga», e chi ci andasse a cercare `RSYNC_ARGS` non lo troverebbe.
 
+## Sardegna Sentieri sulla versione per telefoni
+
+Da telefono `map.sardegnasentieri.it` riceve il bundle di `mobile.webmapp.it` **senza cambiare
+indirizzo** (oc:9169, oc:9170). La regola sta sul server, in
+`/etc/apache2/oc9169/map-mobile.conf`: ai telefoni serve `/var/www/html/mobile.webmapp.it/`
+attraverso l'alias interno `/__mobile_internal__/`. È accesa finché esiste il file
+`/etc/apache2/oc9169/mobile-on`, che Apache controlla a ogni richiesta (nessun reload per
+accendere o spegnere); l'header `X-Oc9169-Mobile: 1` la forza per provarla prima di accendere.
+`redirect-32.conf` manda la vecchia webapp 32 su `map.sardegnasentieri.it`.
+
+- **Stesso hostname, non un redirect a `mobile.webmapp.it`** (oc:9170): lo shard si sceglie da
+  `window.location.hostname`, e la voce `map.sardegnasentieri.it` → `forestas` di `redirects` in
+  wm-types vale solo se l'app parte su quell'indirizzo. Su `mobile.webmapp.it` cadrebbe su geohub.
+- **I link con il routing a hash diventano `/map?<query>`** (oc:9170): la webapp per computer usa
+  `useHash`, l'app il routing a path, e i link del sito hanno la forma `/#/map?track=420`.
+  `core/src/main.ts` li riscrive con `hashRouteToPath()` prima del bootstrap. Il percorso dopo `#/`
+  si scarta perché la webapp ha una sola route e l'app non ha una route `**`: un percorso
+  sconosciuto copiato alla lettera farebbe fallire la prima navigazione. Una regola Apache non può
+  farlo, perché la parte dopo `#` non arriva al server.
+- **Ritorno indietro** (oc:9170): `rm /etc/apache2/oc9169/mobile-on` per i telefoni di Sardegna
+  Sentieri; per il bundle, un nuovo deploy dal commit precedente. Una copia della cartella sul server
+  prima del deploy è stata scartata: il rideploy basta, e non aggiunge passi su un server di
+  produzione.
+
 ## Trappole e debito
 
 - **`pages/poi/utils.ts` non era dead code** (oc:8382) pur vivendo in quella cartella: lo importava `map.page.ts`, che è viva. È stato spostato in `pages/map/utils.ts`. L'obbligo che ne discende — controllare gli import relativi e non solo il nome della cartella — sta in [.claude/rules/download-offline.md](../../.claude/rules/download-offline.md).

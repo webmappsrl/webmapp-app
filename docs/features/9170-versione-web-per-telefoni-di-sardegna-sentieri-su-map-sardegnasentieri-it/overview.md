@@ -56,7 +56,7 @@ conversione, da telefono porterebbero tutti alla home.
 - <a id="r4"></a>**R4** — Da un telefono vero, con il flag del server acceso,
   `map.sardegnasentieri.it` e `32.app.webmapp.it` (tramite il redirect già attivo) aprono la
   versione per telefoni con i dati del catasto.
-  - Non fatto: [in attesa del deploy](notes.md#2026-12-16--prova-da-telefono-in-attesa-del-deploy)
+  - Verifica: a mano — dev, 2026-12-16: da un telefono vero, dopo il deploy delle 14:05 e il flag `mobile-on` delle 15:14; con `curl` (user agent iPhone, senza header) `map.sardegnasentieri.it/map` serve `main.d6cee20333f77132.js` e `32.app.webmapp.it` risponde 302 verso `https://map.sardegnasentieri.it/map`
 
 ## Rischi
 

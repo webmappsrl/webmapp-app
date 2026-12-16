@@ -13,6 +13,13 @@
 - **Perché:** la prova da un telefono vero richiede il deploy su `mobile.webmapp.it` e il flag
   `mobile-on` sul server, a cura del dev (Task 4 del piano). Va fatta prima di chiudere il ticket.
 
+### 2026-12-16 — Prova da telefono fatta dopo il deploy
+- **Requisito:** [R4](overview.md#r4)
+- **Effetto:** fatto
+- **Decide:** dev
+- **Perché:** il bundle per telefoni è stato deployato su `mobile.webmapp.it` alle 14:05 e il flag
+  `/etc/apache2/oc9169/mobile-on` acceso alle 15:14; il dev ha provato da un telefono vero.
+
 ## Divergenze dal piano, task per task
 
 ### Task 1: Branch e puntatore di wm-types
