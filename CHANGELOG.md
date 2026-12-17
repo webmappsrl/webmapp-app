@@ -55,7 +55,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-
 * **<a href="https://orchestrator.maphub.it/resources/customer-stories/8808" target="_blank" rel="noopener noreferrer">OC[8808]</a>:** testo neutro nella conferma di eliminazione registrazione ([#242](https://github.com/webmappsrl/webmapp-app/issues/242)) ([f9280a8](https://github.com/webmappsrl/webmapp-app/commit/f9280a8f15e3f85a627a1383bc6391ce090772f0))
 <!-- COMMIT_DESC -->
     
@@ -77,7 +76,6 @@
     Claude-Session: https://claude.ai/code/session_01TthDLjLX4gBpCDLX65Zr3n
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-### Miscellaneous
 
 * enrich changelog with commit descriptions ([dfb051c](https://github.com/webmappsrl/webmapp-app/commit/dfb051cee5a92a67efd744929655c8b70511782a))
 <!-- COMMIT_DESC -->
@@ -156,7 +154,6 @@
     - Docs: cantiere, pagina di conoscenza, varianti per shard.
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-
 ## [3.1.18](https://github.com/webmappsrl/webmapp-app/compare/v3.1.17...v3.1.18) (2026-10-16)
 
 
@@ -306,7 +303,6 @@
     mancasse il negativo. Aggiunta chiave i18n `slope` (generica) usata
     al posto di `ascent` quando properties.roundtrip è true.
     docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/8493" target="_blank" rel="noopener noreferrer">OC[8493]</a>): aggiorna CLAUDE.md con feature e decisioni etichetta dislivello anello
-* **wm-core:** changelog for bump to e8fe186 ([6bcdf59](https://github.com/webmappsrl/webmapp-app/commit/6bcdf59ffb11180b7eab2217c4783c5fc0429abb))
 <!-- COMMIT_DESC -->
     
     - Passaporto: passaporto del camminatore e funzioni collegate (#217)
@@ -1409,7 +1405,6 @@
     (asseriti da test unitari).
     
     Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-### Bug Fixes
 
 * align overlayXYZ URL to CARG origin ([bbb20b4](https://github.com/webmappsrl/webmapp-app/commit/bbb20b4325245de85c6b01dd13d656f545ebc5af))
 <!-- COMMIT_DESC -->
@@ -1457,7 +1452,6 @@
     
     overview.md, notes.md documenting the wmMapPadding binding added to
     modal-ugc-uploader as part of the map-core padding fix.
-### Miscellaneous
 
 * enrich changelog with commit descriptions ([89c3d3a](https://github.com/webmappsrl/webmapp-app/commit/89c3d3ac081bde63875159cd6c83b4679dab08c4))
 <!-- COMMIT_DESC -->
@@ -1561,7 +1555,6 @@
     ---------
     
     Co-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>
-* trigger release 3.1.13 ([d9e5a6a](https://github.com/webmappsrl/webmapp-app/commit/d9e5a6a3d6ef88894a3934f9ea146dc7b0080e88))
 <!-- COMMIT_DESC -->
         - poi-recorder: dispatch refreshMapFeaturesInLocationRange before opening modal to pre-populate nearby layer; move setEnablePoiRecorderPanel to onDidDismiss.
         - modal-save: add layer_id top-level in properties (POI recorder save flow)
@@ -1856,7 +1849,6 @@
         Enhanced the URL query parameters for the 'home' tab by including the 'search' parameter. This ensures that the search state is preserved and properly handled when navigating to the home tab.
         - chore(device): ✨ add isAppMobile property to enhance mobile detection
         Introduced a new property `isAppMobile` in the `DeviceService` to better determine if the application is running on a mobile device but not in a browser. Updated the configuration effect and reducer to incorporate this new property.
-
         - Added `isAppMobile` getter in `DeviceService`.
         - Updated `ConfEffects` to include `isAppMobile` in the configuration state.
         - Modified the `conf.reducer.ts` to initialize `isAppMobile`.
