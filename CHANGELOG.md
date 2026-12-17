@@ -36,7 +36,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* **<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>:** versione web per telefoni di Sardegna Sentieri su map.sardegnasentieri.it ([#254](https://github.com/webmappsrl/webmapp-app/issues/254)) ([b14ae63](https://github.com/webmappsrl/webmapp-app/commit/b14ae6392e36705d377b9b7d32f09cb47123c63d))
 <!-- COMMIT_DESC -->
     
     * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>): wm-types a 08c3a10, indirizzi nuovi di forestas
@@ -78,11 +77,9 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-
 ### Miscellaneous
 
 * enrich changelog with commit descriptions ([d5111da](https://github.com/webmappsrl/webmapp-app/commit/d5111da5b74fd0f5c1a0acc0128be04336e12a2e))
-* enrich changelog with commit descriptions ([0514c99](https://github.com/webmappsrl/webmapp-app/commit/0514c993efbe04c930e63a2a1b01d49324038c17))
 * **map-core:** changelog for bump to 02a86a5 ([ae55d86](https://github.com/webmappsrl/webmapp-app/commit/ae55d86621e772b94ba459e7fe7672d896fcbd67))
 <!-- COMMIT_DESC -->
     
@@ -109,7 +106,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* **map-core:** changelog for bump to 8a66e5c ([19c86b9](https://github.com/webmappsrl/webmapp-app/commit/19c86b986d28a42f244c3cebe89f30c1608a91c8))
 <!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): le tracce compaiono alla prima apertura della mappa (#70)
@@ -383,7 +379,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* release-as 4.0.0 temporaneo per la release ([14c6bbf](https://github.com/webmappsrl/webmapp-app/commit/14c6bbf74cd53d166846e3ced523b181381e0e41))
 <!-- COMMIT_DESC -->
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -437,7 +432,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* **wm-core:** changelog for bump to 6553f9e ([27fac17](https://github.com/webmappsrl/webmapp-app/commit/27fac17d236bbb99c276f3d727a8be88dea3805c))
 <!-- COMMIT_DESC -->
     
     - Link «Apri PDF» della traccia: API dello shard e colore primary (<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>) (#226)
@@ -493,7 +487,6 @@
     
     Co-authored-by: peppedeka <giuseppebonfanti@webmapp.it>
     Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
-* **wm-types:** changelog for bump to be97816 ([92d7c7a](https://github.com/webmappsrl/webmapp-app/commit/92d7c7a5763f17b9a5bebd1fdf6ca5fa5d558b93))
 <!-- COMMIT_DESC -->
     
     - Link «Apri PDF» della traccia: API dello shard e colore primary (<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>) (#37)
@@ -569,7 +562,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     Nell'alert «Elimina per sempre?» che compare scartando una registrazione
     appena conclusa, «da Webmapp» diventa «dai nostri server» in tutte e 7 le
@@ -667,7 +659,6 @@
     - Docs: cantiere, pagina di conoscenza, varianti per shard.
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-
 
 ### Bug Fixes
 
@@ -1706,7 +1697,6 @@
     Co-authored-by: Claude Sonnet 5 <noreply@anthropic.com>
     Co-authored-by: Rubens <122286591+RubensGarofalo@users.noreply.github.com>
     Co-authored-by: Cursor <cursoragent@cursor.com>
-
 * inject shardName alongside appId for E2E CI environment ([#214](https://github.com/webmappsrl/webmapp-app/issues/214)) ([a1eba3d](https://github.com/webmappsrl/webmapp-app/commit/a1eba3d62b39f7c8b58f3c2e9a8e2511740b30d7))
 <!-- COMMIT_DESC -->
     
@@ -1916,7 +1906,6 @@
     (asseriti da test unitari).
     
     Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-* align overlayXYZ URL to CARG origin ([bbb20b4](https://github.com/webmappsrl/webmapp-app/commit/bbb20b4325245de85c6b01dd13d656f545ebc5af))
 <!-- COMMIT_DESC -->
     
     Updated the hardcoded overlayXYZ URL in `map.page.html` to match the same tile origin used by the geological basemap, ensuring both display and offline download share the same source. Adjusted environment settings to align with shard carg.
@@ -2168,7 +2157,6 @@
         - Import `register` from `swiper/element/bundle` to enable swiper functionality.
         - Implement module constructor to invoke `register()`, ensuring swiper elements are properly initialized during module loading.
         - This change allows for enhanced carousel and slider capabilities within the module.
-
         feat(initialization): ✨ enhance environment and posthog configuration
 
         - Replaced inline `EnvironmentConfig` interface with imported `Environment` type from `@wm-types/environment`.
@@ -2362,7 +2350,6 @@
         - Modified the `conf.reducer.ts` to initialize `isAppMobile`.
         - Extended the `ICONF` interface to define the `isAppMobile` property.
         This change improves the ability to differentiate between mobile app environments and browser-based environments, which can be critical for certain app behaviors and optimizations.
-
         - refactor(modal-release-update): ✨ rename productionVersion to gitVersion
         The `productionVersion` input has been renamed to `gitVersion` across several components to better reflect its purpose. Updated the modal-release-update component and related service logic accordingly.
 
