@@ -1,5 +1,42 @@
 # Changelog
 
+## [4.0.0](https://github.com/webmappsrl/webmapp-app/compare/v3.1.19...v4.0.0) (2026-12-17)
+
+
+### Features
+
+* **oc:8998:** tassonomie del dettaglio traccia in forma v1 ([#249](https://github.com/webmappsrl/webmapp-app/issues/249)) ([6c48ec5](https://github.com/webmappsrl/webmapp-app/commit/6c48ec5179d0013e32ebe26fad06e6f1f229901e))
+* **oc:9085:** mappa di sfondo vettoriale di wm-tiles e download offline nell'app ([#251](https://github.com/webmappsrl/webmapp-app/issues/251)) ([34ac404](https://github.com/webmappsrl/webmapp-app/commit/34ac404a713bc3aa25447868184e2aeffe2d402c))
+* **oc:9170:** versione web per telefoni di Sardegna Sentieri su map.sardegnasentieri.it ([#254](https://github.com/webmappsrl/webmapp-app/issues/254)) ([b14ae63](https://github.com/webmappsrl/webmapp-app/commit/b14ae6392e36705d377b9b7d32f09cb47123c63d))
+
+
+### Bug Fixes
+
+* **troncamento-descrizione-tab-description:** descrizione a righe intere con «…» e animazione ([#253](https://github.com/webmappsrl/webmapp-app/issues/253)) ([d5e0dfa](https://github.com/webmappsrl/webmapp-app/commit/d5e0dfa3b04548d099bac5030be23a01e6257bf3))
+
+
+### Miscellaneous
+
+* enrich changelog with commit descriptions ([d5111da](https://github.com/webmappsrl/webmapp-app/commit/d5111da5b74fd0f5c1a0acc0128be04336e12a2e))
+* enrich changelog with commit descriptions ([fc23f74](https://github.com/webmappsrl/webmapp-app/commit/fc23f748b7ed4699db27d1be1c099e37d24dda83))
+* enrich changelog with commit descriptions ([0514c99](https://github.com/webmappsrl/webmapp-app/commit/0514c993efbe04c930e63a2a1b01d49324038c17))
+* enrich changelog with commit descriptions ([a71512b](https://github.com/webmappsrl/webmapp-app/commit/a71512b6ec454988ab4935322b0941f8dc224cf9))
+* **map-core:** changelog for bump to 02a86a5 ([ae55d86](https://github.com/webmappsrl/webmapp-app/commit/ae55d86621e772b94ba459e7fe7672d896fcbd67))
+* **map-core:** changelog for bump to 63ea27e ([d910600](https://github.com/webmappsrl/webmapp-app/commit/d910600e2f7803a7c9eb8f046eb1b9510abdea19))
+* **map-core:** changelog for bump to 8a66e5c ([19c86b9](https://github.com/webmappsrl/webmapp-app/commit/19c86b986d28a42f244c3cebe89f30c1608a91c8))
+* **map-core:** changelog for bump to fadf175 ([e9e2138](https://github.com/webmappsrl/webmapp-app/commit/e9e2138631d2babcd399461a4170719f1d3bc0c8))
+* **oc:9073:** aggiornamento a Angular 22, Ionic 9, Capacitor 8 e OpenLayers 10 ([#250](https://github.com/webmappsrl/webmapp-app/issues/250)) ([1873df1](https://github.com/webmappsrl/webmapp-app/commit/1873df12843ae9659cbffb610de6bfcea0fb38e5))
+* **oc:9114:** toglie il wireframe del passaporto ([62a99f5](https://github.com/webmappsrl/webmapp-app/commit/62a99f5234d3d537c1fdcc4cd9e0292d75e1e0ec))
+* release-as 4.0.0 temporaneo per la release ([14c6bbf](https://github.com/webmappsrl/webmapp-app/commit/14c6bbf74cd53d166846e3ced523b181381e0e41))
+* tolto release-as dopo la release 3.1.19 ([3c4904b](https://github.com/webmappsrl/webmapp-app/commit/3c4904b0b6f16502325cc4cb07c7025667c6a6c7))
+* **wm-core:** changelog for bump to 0dbfb08 ([ab06adb](https://github.com/webmappsrl/webmapp-app/commit/ab06adbcf0dc914c1fc4eb3646519d14ed1d2630))
+* **wm-core:** changelog for bump to 0fc909d ([8ff343a](https://github.com/webmappsrl/webmapp-app/commit/8ff343a5f8ef85a03095def0976302e5e1f70afc))
+* **wm-core:** changelog for bump to 6553f9e ([27fac17](https://github.com/webmappsrl/webmapp-app/commit/27fac17d236bbb99c276f3d727a8be88dea3805c))
+* **wm-core:** changelog for bump to 9db7372 ([8bc939c](https://github.com/webmappsrl/webmapp-app/commit/8bc939c135c0e2bd2a700c1e07d5320fb5b44a93))
+* **wm-types:** changelog for bump to 08c3a10 ([248e281](https://github.com/webmappsrl/webmapp-app/commit/248e281fb58b3447fd09d703a2fdb27ccb9bc21a))
+* **wm-types:** changelog for bump to 2d9666d ([b2d97f7](https://github.com/webmappsrl/webmapp-app/commit/b2d97f79f0a1b4d3a663bc04740ef56ce4adbf2c))
+* **wm-types:** changelog for bump to be97816 ([92d7c7a](https://github.com/webmappsrl/webmapp-app/commit/92d7c7a5763f17b9a5bebd1fdf6ca5fa5d558b93))
+
 ## [3.1.19](https://github.com/webmappsrl/webmapp-app/compare/v3.1.18...v3.1.19) (2026-11-05)
 
 
