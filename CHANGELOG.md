@@ -5,38 +5,515 @@
 
 ### Features
 
-* **oc:8998:** tassonomie del dettaglio traccia in forma v1 ([#249](https://github.com/webmappsrl/webmapp-app/issues/249)) ([6c48ec5](https://github.com/webmappsrl/webmapp-app/commit/6c48ec5179d0013e32ebe26fad06e6f1f229901e))
-* **oc:9085:** mappa di sfondo vettoriale di wm-tiles e download offline nell'app ([#251](https://github.com/webmappsrl/webmapp-app/issues/251)) ([34ac404](https://github.com/webmappsrl/webmapp-app/commit/34ac404a713bc3aa25447868184e2aeffe2d402c))
-* **oc:9170:** versione web per telefoni di Sardegna Sentieri su map.sardegnasentieri.it ([#254](https://github.com/webmappsrl/webmapp-app/issues/254)) ([b14ae63](https://github.com/webmappsrl/webmapp-app/commit/b14ae6392e36705d377b9b7d32f09cb47123c63d))
-
+* **<a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>:** tassonomie del dettaglio traccia in forma v1 ([#249](https://github.com/webmappsrl/webmapp-app/issues/249)) ([6c48ec5](https://github.com/webmappsrl/webmapp-app/commit/6c48ec5179d0013e32ebe26fad06e6f1f229901e))
+<!-- COMMIT_DESC -->
+    
+    * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>): il download della traccia salva anche le icone usate
+    
+    download-panel passa a downloadEcTrack lo store delle icone: la traccia v1 non
+    porta più gli SVG inline di GeoHub, e offline non arriverebbero da nessun'altra
+    parte. Richiede il puntatore di wm-core che include <a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>): puntatori di wm-core e wm-types per le tassonomie v1 della traccia
+    
+    - wm-core 0dbfb08: adapter alla forma v1, URL versionato, copie offline in v1 con le icone usate
+      dalla traccia (serve al download-panel del commit precedente)
+    - wm-types 2d9666d: tipo di taxonomies, awsVersions dello shard
+    
+    Il puntatore di wm-core include anche i commit già su develop fino a a3012db (<a href="https://orchestrator.maphub.it/resources/customer-stories/8958" target="_blank" rel="noopener noreferrer">OC[8958]</a>, <a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore: puntatore di map-core a 02a86a5, come in wm-webapp
+    
+    wm-core a3012db, incluso dal puntatore precedente, contiene la parte wm-core di <a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>: la parte
+    map-core è 02a86a5 (ref delle tracce tradotto sulla mappa).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* **<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>:** versione web per telefoni di Sardegna Sentieri su map.sardegnasentieri.it ([#254](https://github.com/webmappsrl/webmapp-app/issues/254)) ([b14ae63](https://github.com/webmappsrl/webmapp-app/commit/b14ae6392e36705d377b9b7d32f09cb47123c63d))
+<!-- COMMIT_DESC -->
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>): wm-types a 08c3a10, indirizzi nuovi di forestas
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>): i link con il routing a hash aprono /map con la loro query
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>): chiusura dell'overview, R4 in attesa del deploy
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>): correzioni della review su test, piano e rischi
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 
 ### Bug Fixes
 
 * **troncamento-descrizione-tab-description:** descrizione a righe intere con «…» e animazione ([#253](https://github.com/webmappsrl/webmapp-app/issues/253)) ([d5e0dfa](https://github.com/webmappsrl/webmapp-app/commit/d5e0dfa3b04548d099bac5030be23a01e6257bf3))
-
+<!-- COMMIT_DESC -->
+    
+    * fix(troncamento-descrizione-tab-description): aggiorna wm-core e i test di tab-description
+    
+    Puntatore di wm-core al fix del troncamento in wm-tab-description; la cartella
+    tab-description entra nei due elenchi degli spec (tsconfig.spec.json e angular.json).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * fix(troncamento-descrizione-tab-description): aggiorna wm-core alle correzioni della review
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 
 ### Miscellaneous
 
 * enrich changelog with commit descriptions ([d5111da](https://github.com/webmappsrl/webmapp-app/commit/d5111da5b74fd0f5c1a0acc0128be04336e12a2e))
-* enrich changelog with commit descriptions ([fc23f74](https://github.com/webmappsrl/webmapp-app/commit/fc23f748b7ed4699db27d1be1c099e37d24dda83))
 * enrich changelog with commit descriptions ([0514c99](https://github.com/webmappsrl/webmapp-app/commit/0514c993efbe04c930e63a2a1b01d49324038c17))
-* enrich changelog with commit descriptions ([a71512b](https://github.com/webmappsrl/webmapp-app/commit/a71512b6ec454988ab4935322b0941f8dc224cf9))
 * **map-core:** changelog for bump to 02a86a5 ([ae55d86](https://github.com/webmappsrl/webmapp-app/commit/ae55d86621e772b94ba459e7fe7672d896fcbd67))
-* **map-core:** changelog for bump to 63ea27e ([d910600](https://github.com/webmappsrl/webmapp-app/commit/d910600e2f7803a7c9eb8f046eb1b9510abdea19))
+<!-- COMMIT_DESC -->
+    
+    - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): ref delle tracce tradotto sulla mappa (#68)
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): buildRefStyle traduce il ref con la callback della mappa
+    
+    Il testo sulla traccia è translationCallback(ref) quando il contesto di stile
+    espone la callback; senza callback resta ref com'è. Callback chiamata una volta
+    per traccia e mai con ref vuoto; un ref numerico si porta a stringa.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): la direttiva dei layer riceve wmMapTranslationCallback
+    
+    Stesso binding condiviso che <wm-map> passa già alle altre direttive, con
+    default value => value, esposto a buildRefStyle nel contesto di stile.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): overview, piano e note del ref tradotto sulle tracce
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * **map-core:** changelog for bump to 8a66e5c ([19c86b9](https://github.com/webmappsrl/webmapp-app/commit/19c86b986d28a42f244c3cebe89f30c1608a91c8))
-* **map-core:** changelog for bump to fadf175 ([e9e2138](https://github.com/webmappsrl/webmapp-app/commit/e9e2138631d2babcd399461a4170719f1d3bc0c8))
-* **oc:9073:** aggiornamento a Angular 22, Ionic 9, Capacitor 8 e OpenLayers 10 ([#250](https://github.com/webmappsrl/webmapp-app/issues/250)) ([1873df1](https://github.com/webmappsrl/webmapp-app/commit/1873df12843ae9659cbffb610de6bfcea0fb38e5))
-* **oc:9114:** toglie il wireframe del passaporto ([62a99f5](https://github.com/webmappsrl/webmapp-app/commit/62a99f5234d3d537c1fdcc4cd9e0292d75e1e0ec))
+<!-- COMMIT_DESC -->
+    
+    - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): le tracce compaiono alla prima apertura della mappa (#70)
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): le tracce compaiono alla prima apertura della mappa
+    
+    Il server dei pbf risponde 404 per le zone senza tracce e non ha pbf sotto il
+    livello 5 (wm-package, PBF_MIN_ZOOM). Da OpenLayers 10 un tile di rendering
+    con anche un solo pbf in errore non viene disegnato e la mappa si considera
+    completa: alla prima apertura della tab Mappa le tracce mancavano finché un
+    pan o uno zoom non provocava un altro rendering. In OpenLayers 7 il ripiego
+    useInterimTilesOnError lo nascondeva.
+    
+    - loadPbfTile tratta il 404 come pbf vuoto (setFeatures([])); gli altri
+      errori restano errori.
+    - La sorgente delle tracce dichiara minZoom 5, come il server.
+    Test in ol-vector-tile.spec.ts, aggiunto agli spec della CI.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk69u1Th8jebKMb3Lr
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): tracce assenti alla prima apertura della mappa
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk69u1Th8jebKMb3Lr
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): pbf delle tracce mancanti su S3 trattati come vuoti
+    
+    S3, da cui la webapp legge i pbf, risponde 403 AccessDenied per un pbf che
+    non esiste: come per il 404, il tile si carica vuoto invece di andare in
+    errore, e le tracce compaiono alla prima apertura della mappa.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk69u1Th8jebKMb3Lr
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+    - chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): Angular 22, Ionic 9, OpenLayers 10 e TypeScript 6 (#69)
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): OpenLayers 10, Angular 22 e Ionic 9 in map-core
+    
+    ol 10.11 e ol-ext 4.0.39, tolto @types/ol; peer su Angular 22 e Ionic 9; tsconfig senza
+    opzioni deprecate da TypeScript 6. Codice adattato: generici di VectorSource e MapBrowserEvent,
+    imgSize tolto da Icon, getFeaturesInExtent sul layer, readGeometry al posto di readFeature,
+    createComponent al posto di ComponentFactoryResolver; template al control flow; import Ionic da
+    @ionic/angular/lazy.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): overview, piano e note dell'aggiornamento delle dipendenze
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): OpenLayers 10 e import di Ionic da @ionic/angular/lazy
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): i marker creati da HTML tornano visibili con OpenLayers 10
+    
+    Da OpenLayers 10 un Icon costruito su un <img> ancora in caricamento resta
+    in LOADING e il renderer non lo disegna mai: senza imgSize (tolto per OL 10)
+    sparivano i marker di partenza e arrivo delle tracce e i marker dei POI
+    correlati. createIconFeatureFromHtml e createIconFromHtmlAndGeometry passano
+    l'SVG come src (data URL), che OpenLayers carica da sé; createCanvasForHtml
+    restituisce l'immagine già caricata. Test in ol-icons.spec.ts, aggiunto agli
+    spec della CI.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): @types/jasmine 6, come jasmine-core
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): note di map-core con le rotture di OpenLayers e il bug delle icone
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* **<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>:** aggiornamento a Angular 22, Ionic 9, Capacitor 8 e OpenLayers 10 ([#250](https://github.com/webmappsrl/webmapp-app/issues/250)) ([1873df1](https://github.com/webmappsrl/webmapp-app/commit/1873df12843ae9659cbffb610de6bfcea0fb38e5))
+<!-- COMMIT_DESC -->
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): listener di errore nel download, GPS non obbligatorio nel manifest, spec di search-bar
+    
+    - getUrlFile: req.on('error') evita che l'abort su risposta non-2xx faccia cadere gulp.
+    - manageAndroidPermissions: android.hardware.location.gps con required="false" e
+      tools:node="replace", perché la dichiarazione di background-geolocation bloccava l'invio a
+      Google Play.
+    - angular.json e tsconfig.spec.json: la cartella search-bar di wm-core fra i test.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): Angular 22, Ionic 9, Capacitor 8, OpenLayers 10 e dipendenze dell'app
+    
+    Angular 20 -> 22 con ng update (control flow, ChangeDetectionStrategy.Eager,
+    $safeNavigationMigration, provideZoneChangeDetection in main.ts), TypeScript 6.0 con
+    "strict": false esplicito e tsconfig senza baseUrl/downlevelIteration (paths con alias src/* e
+    package.json), NgRx 22, Ionic 9 con import da @ionic/angular/lazy, Capacitor 8 e plugin,
+    OpenLayers 10, Swiper 14, ngx-translate 18, chart.js 4, Cypress 16, jasmine-core 6.3 e il resto
+    all'ultima versione. Aggiunto @types/geojson (prima arrivava per via transitiva).
+    
+    Correzioni emerse dall'aggiornamento: etichetta e valore nello stesso @case nella linguetta della
+    plancia (la migrazione al control flow mostrava solo le etichette), isRecording() booleano
+    nell'AppComponent.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): ESLint 10 con configurazione flat
+    
+    eslint.config.js sostituisce .eslintrc.json, che estendeva le config ng-cli-compat non più
+    esistenti in @angular-eslint (il lint non partiva). Regole del team invariate, più le config
+    consigliate di angular-eslint e typescript-eslint.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): gulpfile per Capacitor 8: CocoaPods, iOS 16.4, Gradle del template
+    
+    - cap add ios --packagemanager CocoaPods: Capacitor 8 crea progetti SPM di default.
+    - Deployment target iOS 16.4 nel Podfile e nel progetto Xcode (Ionic 9 e Swiper 14).
+    - Dopo cap add, cap update ios e, se fallisce, pod install --repo-update: prima il progetto
+      restava senza plugin senza nessun errore.
+    - Tolta la forzatura di AGP 8.10.0 e Gradle 8.11.1, che abbassava il template di Capacitor 8.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): overview, piano e note dell'aggiornamento delle dipendenze
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatori di map-core, wm-core e wm-types sui branch del ticket
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatore di wm-core con i test sistemati
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * test(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): E2E Cypress con TypeScript 6 e Cypress 16
+    
+    - rootDir in core/tsconfig.json: TypeScript 6 lo chiede con outDir, e senza
+      gli spec non compilavano (TS5011).
+    - e2eLogin legge le credenziali con cy.env(): Cypress 16 ha rimosso
+      Cypress.env().
+    - support/e2e.ts concede il GPS con una posizione precisa (l'avviso di
+      <a href="https://orchestrator.maphub.it/resources/customer-stories/8766" target="_blank" rel="noopener noreferrer">OC[8766]</a> copriva i controlli) e fissa navigator.language su en-US, come in
+      CI: su un Mac in italiano l'app partiva in italiano.
+    - favourites aspetta l'elenco dei preferiti prima del clic; translation torna
+      attivo con il dispositivo in italiano.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * ci(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): E2E su github-action v7, spec camminiditalia a parte
+    
+    - cypress-io/github-action passa da v6 a v7: la v6 gira su Node 20, che
+      GitHub forza su Node 24, e il job falliva prima dei test con "Socket closed
+      before the connection was established".
+    - route-filters prova la searchbar montata da fileReplacements solo nella
+      build camminiditalia: sta in cypress/e2e/camminiditalia/ (spostato nel
+      commit precedente), con cypress.camminiditalia.config.ts (porta 8101), lo
+      script npm run e2e:camminiditalia e un secondo passo nella CI. La run
+      predefinita resta su cypress/e2e/app_52/; timeout del job da 20 a 30 minuti.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatore di wm-core con il bottone di upload sopra il titolo
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): note su HttpClient, guide di aggiornamento ed E2E
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): stack, convenzioni, conoscenza e trappole dopo l'aggiornamento
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatori di wm-core e map-core con la documentazione aggiornata
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * ci(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): il passo E2E camminiditalia parte solo se il primo è stato eseguito
+    
+    Con l'installazione fallita il primo passo veniva saltato, mentre il secondo
+    partiva comunque per via di !cancelled() e falliva senza node_modules
+    ("npx ... could not determine executable to run"), mescolando l'errore vero
+    con uno finto.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): deployment target iOS anche sulle piattaforme già generate
+    
+    updateIosPlatform alza il deployment target a 16.4 prima di pod install anche
+    quando ios/ esiste già: su un'istanza generata con Capacitor 7 (minimo iOS 14)
+    i pod di Capacitor 8 vogliono almeno iOS 15. La trappola in gulp-e-risorse
+    dice che le istanze generate prima di Capacitor 8 vanno rigenerate con
+    --force.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * refactor(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): varianti camminiditalia di profilo e tab migrate come le predefinite
+    
+    Le migrazioni di ng update non vedono i file montati da fileReplacements: il
+    profilo camminiditalia restava senza changeDetection, quindi OnPush per
+    default di Angular 22, mentre la variante predefinita ha Eager. Ora ha Eager
+    anche lui, e i due template usano il control flow @if/@for.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): lint senza i submodule, @types/jasmine 6
+    
+    - eslint.config.js ignora src/app/shared/: i submodule hanno convenzioni
+      proprie (wm-types senza prefisso I, selettori wm-) e le regole dell'app li
+      segnalavano nella direzione sbagliata. Errori del lint da 8364 a 1396.
+    - @types/jasmine 6, come jasmine-core.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLjosrgnzw6VCJ7LiuQ
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): divergenze dal piano, bug e follow-up dalla review finale
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatori dei submodule con le correzioni della review finale
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): --force del gulpfile funziona davvero, npm install controllato
+    
+    L'opzione --force era dichiarata come stringa con default false: scritta da
+    sola valeva false, e l'istanza non veniva mai rigenerata né reinstallata.
+    Ora è booleana. L'npm install dell'istanza in copy() scartava l'esito: un
+    install fallito ora ferma la build invece di lasciare le dipendenze vecchie.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): Capacitor resta alla 8, il bug di --force
+    
+    Capacitor 9 provato su camminiditaliadev: iOS compila, su Android
+    background-geolocation e capawesome-posthog non supportano AGP 9 senza
+    correzioni a mano. Decisione del dev: resta la 8, follow-up.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatore di map-core con le tracce visibili alla prima apertura della mappa
+    
+    Note: il bug delle tracce e due fallimenti della CI dovuti a cause esterne.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk69u1Th8jebKMb3Lr
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): puntatori di wm-core e wm-types ai commit mergiati su develop e main
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk69u1Th8jebKMb3Lr
+    
+    * Updated submodule core/src/app/shared/map-core
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * release-as 4.0.0 temporaneo per la release ([14c6bbf](https://github.com/webmappsrl/webmapp-app/commit/14c6bbf74cd53d166846e3ced523b181381e0e41))
-* tolto release-as dopo la release 3.1.19 ([3c4904b](https://github.com/webmappsrl/webmapp-app/commit/3c4904b0b6f16502325cc4cb07c7025667c6a6c7))
+<!-- COMMIT_DESC -->
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 * **wm-core:** changelog for bump to 0dbfb08 ([ab06adb](https://github.com/webmappsrl/webmapp-app/commit/ab06adbcf0dc914c1fc4eb3646519d14ed1d2630))
-* **wm-core:** changelog for bump to 0fc909d ([8ff343a](https://github.com/webmappsrl/webmapp-app/commit/8ff343a5f8ef85a03095def0976302e5e1f70afc))
+<!-- COMMIT_DESC -->
+    
+    - docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>): icons.json di GeoHub sta in geohub/icons/<app>.json
+    La review aveva cercato geohub/<app>/icons.json e concluso a torto che GeoHub non
+    avesse icons.json. Le icone inline nella copia offline servono alle app il cui
+    icons.json non ha quel nome (es. l'app 49 senza txn-hiking).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    - feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>): tassonomie del dettaglio traccia in forma v1
+    - adaptTrackToCurrentVersion (utils/aws-version-adapter.ts): porta a v1 la traccia
+      non v1, con activity da taxonomy.activity, where dalla mappa taxonomy_where e
+      gli SVG inline restituiti come icone; spec con fixture reali (Forestas dev,
+      GeoHub, maphub, camminiditalia)
+    - EcService: URL tracks/<versione>/<id>.json secondo awsVersions dello shard,
+      adapter su rete e su copia offline, getEcTrackWithIcons per l'effect
+    - copia offline sempre in v1, con awsVersion e le icone inline usate dalla traccia
+    - addIcons e merge in loadIconsSuccess, con icons.json che vince
+    - track-properties, tab-howto e wm-txn-where leggono solo taxonomies
+    - sottotitolo della lista dei download ricostruito da taxonomies.where
+    - rimosso il pipe wmgetdata, non usato
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/8958" target="_blank" rel="noopener noreferrer">OC[8958]</a>): filtro cammini nella lingua attiva anche senza lingua scelta (#222)
+    Al primo avvio, senza una lingua scelta dal profilo, LangService chiama
+    solo setDefaultLang: currentLang resta undefined e non parte
+    onLangChange. Il filtro della variante camminiditalia ripiegava su 'it'
+    e mostrava le regioni in italiano con l'app in inglese. Ora la lingua si
+    risolve come in wmtrans (currentLang ?? defaultLang ?? 'it') e le
+    opzioni si ricalcolano anche su onLangChange e onFallbackLangChange.
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+    - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): la mappa ridisegna i ref quando cambia la lingua (#221)
+    * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): la mappa ridisegna i ref quando cambia la lingua
+    
+    refreshLayer$ emette anche su un cambio reale di lingua: startWith(currentLang),
+    distinctUntilChanged, skip(1). Niente filtro sui null: alla prima visita
+    currentLang è undefined e il primo cambio di lingua deve ridisegnare.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): overview, piano e note del ref tradotto sulle tracce
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * **wm-core:** changelog for bump to 6553f9e ([27fac17](https://github.com/webmappsrl/webmapp-app/commit/27fac17d236bbb99c276f3d727a8be88dea3805c))
-* **wm-core:** changelog for bump to 9db7372 ([8bc939c](https://github.com/webmappsrl/webmapp-app/commit/8bc939c135c0e2bd2a700c1e07d5320fb5b44a93))
+<!-- COMMIT_DESC -->
+    
+    - Link «Apri PDF» della traccia: API dello shard e colore primary (<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>) (#226)
+    * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>): link «Apri PDF» dalla rotta print dello shard, in wm-core
+    
+    Il link vive in wm-feature-useful-urls, acceso da wm-track-properties solo
+    per le tracce EC. buildTrackPdfUrl() tiene l'URL di Geohub sugli shard
+    geohub/geohubdev e usa /print/ec-track/<id>?lang= altrove, con la lingua
+    corrente o di fallback.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>): link «Apri PDF» fra i lavori senza una pagina dedicata
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * **wm-types:** changelog for bump to 08c3a10 ([248e281](https://github.com/webmappsrl/webmapp-app/commit/248e281fb58b3447fd09d703a2fdb27ccb9bc21a))
-* **wm-types:** changelog for bump to 2d9666d ([b2d97f7](https://github.com/webmappsrl/webmapp-app/commit/b2d97f79f0a1b4d3a663bc04740ef56ce4adbf2c))
+<!-- COMMIT_DESC -->
+    
+    - feat: redirect di map.sardegnasentieri.it e map.forestas.maphub.it sullo shard forestas
+    I due domini della webapp di produzione di Forestas caricano l'app 1
+    dello shard forestas.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    - fix: il backend di forestas risponde su catasto.forestas.maphub.it (#39)
+    Sulla produzione di Forestas il nome `forestas.maphub.it` passa al sito
+    WordPress, e il backend Laravel prende il nome `catasto.forestas.maphub.it`,
+    dove risponde gia' con il suo certificato.
+    
+    Lo shard `forestas` punta quindi al nome nuovo per `origin` ed `elasticApi`.
+    Il backend continua a rispondere anche sul nome vecchio finche' il sito non
+    viene spostato, cosi' il passaggio non lascia buchi per chi legge gli shard.
+    
+    Claude-Session: https://claude.ai/code/session_01CWUD4pA6BiDBgCGQ5vNUSh
+    
+    Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
+    - fix: awsApi di forestas al bucket S3, come le altre produzioni (#38)
+    Lo shard `forestas` dichiarava `awsApi` come `https://forestas.maphub.it/wmfe/forestas`,
+    la forma di dev e UAT, dove `/wmfe/` e' il proxy verso il MinIO locale. In produzione
+    MinIO non c'e' e i file stanno su S3: quel percorso risponde 404, e senza `config.json`
+    e `pois.geojson` il sito non riempie la copia dei percorsi e le pagine dei sentieri
+    restano vuote.
+    
+    Le altre produzioni (geohub, maphub, camminiditalia, osm2cai2) puntano gia' dritte al
+    bucket: questa riga allinea forestas alla stessa forma. Dev e UAT restano come sono,
+    perche' li' MinIO c'e'.
+    
+    Claude-Session: https://claude.ai/code/session_01CWUD4pA6BiDBgCGQ5vNUSh
+    
+    Co-authored-by: peppedeka <giuseppebonfanti@webmapp.it>
+    Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
 * **wm-types:** changelog for bump to be97816 ([92d7c7a](https://github.com/webmappsrl/webmapp-app/commit/92d7c7a5763f17b9a5bebd1fdf6ca5fa5d558b93))
-
+<!-- COMMIT_DESC -->
+    
+    - Link «Apri PDF» della traccia: API dello shard e colore primary (<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>) (#37)
+    * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>): ec_pdf_enabled in OPTIONS, print_track_enable deprecato
+    
+    Il flag della stampa PDF emesso da wm-package (<a href="https://orchestrator.maphub.it/resources/customer-stories/8982" target="_blank" rel="noopener noreferrer">OC[8982]</a>), con il nome
+    snake_case che il backend usa.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>): ec_pdf_enabled in ordine alfabetico, nomi delle chiavi di OPTIONS dal backend
+    
+    La trappola diceva che le chiavi di OPTIONS sono camelCase: download_track_enable,
+    print_track_enable ed ec_pdf_enabled sono snake_case perché wm-package li emette così.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 ## [3.1.19](https://github.com/webmappsrl/webmapp-app/compare/v3.1.18...v3.1.19) (2026-11-05)
 
 
@@ -92,7 +569,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* **<a href="https://orchestrator.maphub.it/resources/customer-stories/8808" target="_blank" rel="noopener noreferrer">OC[8808]</a>:** testo neutro nella conferma di eliminazione registrazione ([#242](https://github.com/webmappsrl/webmapp-app/issues/242)) ([f9280a8](https://github.com/webmappsrl/webmapp-app/commit/f9280a8f15e3f85a627a1383bc6391ce090772f0))
 <!-- COMMIT_DESC -->
     
     Nell'alert «Elimina per sempre?» che compare scartando una registrazione
@@ -191,7 +667,6 @@
     - Docs: cantiere, pagina di conoscenza, varianti per shard.
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-## [3.1.18](https://github.com/webmappsrl/webmapp-app/compare/v3.1.17...v3.1.18) (2026-10-16)
 
 
 ### Bug Fixes
@@ -340,7 +815,6 @@
     mancasse il negativo. Aggiunta chiave i18n `slope` (generica) usata
     al posto di `ascent` quando properties.roundtrip è true.
     docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/8493" target="_blank" rel="noopener noreferrer">OC[8493]</a>): aggiorna CLAUDE.md con feature e decisioni etichetta dislivello anello
-<!-- COMMIT_DESC -->
     
     - Passaporto: passaporto del camminatore e funzioni collegate (#217)
     * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/7980" target="_blank" rel="noopener noreferrer">OC[7980]</a>): QR code deep link per poi, tappa e cammino (#175)
@@ -1442,7 +1916,6 @@
     (asseriti da test unitari).
     
     Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-
 * align overlayXYZ URL to CARG origin ([bbb20b4](https://github.com/webmappsrl/webmapp-app/commit/bbb20b4325245de85c6b01dd13d656f545ebc5af))
 <!-- COMMIT_DESC -->
     
@@ -1489,7 +1962,6 @@
     
     overview.md, notes.md documenting the wmMapPadding binding added to
     modal-ugc-uploader as part of the map-core padding fix.
-
 * enrich changelog with commit descriptions ([89c3d3a](https://github.com/webmappsrl/webmapp-app/commit/89c3d3ac081bde63875159cd6c83b4679dab08c4))
 <!-- COMMIT_DESC -->
     
@@ -1592,7 +2064,6 @@
     ---------
     
     Co-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
         - poi-recorder: dispatch refreshMapFeaturesInLocationRange before opening modal to pre-populate nearby layer; move setEnablePoiRecorderPanel to onDidDismiss.
         - modal-save: add layer_id top-level in properties (POI recorder save flow)
         - cypress: add E2E tests for layer selection feature (4 tests, fixture-based)
@@ -1890,7 +2361,6 @@
         - Updated `ConfEffects` to include `isAppMobile` in the configuration state.
         - Modified the `conf.reducer.ts` to initialize `isAppMobile`.
         - Extended the `ICONF` interface to define the `isAppMobile` property.
-
         This change improves the ability to differentiate between mobile app environments and browser-based environments, which can be critical for certain app behaviors and optimizations.
 
         - refactor(modal-release-update): ✨ rename productionVersion to gitVersion
