@@ -55,7 +55,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-### Bug Fixes
 
 * **<a href="https://orchestrator.maphub.it/resources/customer-stories/8808" target="_blank" rel="noopener noreferrer">OC[8808]</a>:** testo neutro nella conferma di eliminazione registrazione ([#242](https://github.com/webmappsrl/webmapp-app/issues/242)) ([f9280a8](https://github.com/webmappsrl/webmapp-app/commit/f9280a8f15e3f85a627a1383bc6391ce090772f0))
 <!-- COMMIT_DESC -->
@@ -78,7 +77,6 @@
     Claude-Session: https://claude.ai/code/session_01TthDLjLX4gBpCDLX65Zr3n
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-
 ### Miscellaneous
 
 * enrich changelog with commit descriptions ([dfb051c](https://github.com/webmappsrl/webmapp-app/commit/dfb051cee5a92a67efd744929655c8b70511782a))
@@ -94,7 +92,6 @@
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
     Claude-Session: https://claude.ai/code/session_01TthDLjLX4gBpCDLX65Zr3n
-<!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/8169" target="_blank" rel="noopener noreferrer">OC[8169]</a>): pulsante del diario solo dopo il confronto con le tappe, scheda del percorso su cammino iniziato
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -302,7 +299,6 @@
     
     Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
     Claude-Session: https://claude.ai/code/session_016yeiLkv4wsvQonvFbJhGTh
-<!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/8493" target="_blank" rel="noopener noreferrer">OC[8493]</a>): etichetta generica dislivello su percorsi ad anello (#195)
     Su un anello (roundtrip) il dislivello positivo è pari al negativo,
@@ -1203,7 +1199,6 @@
     Co-authored-by: Claude Sonnet 5 <noreply@anthropic.com>
     Co-authored-by: Rubens <122286591+RubensGarofalo@users.noreply.github.com>
     Co-authored-by: Cursor <cursoragent@cursor.com>
-### Bug Fixes
 
 * inject shardName alongside appId for E2E CI environment ([#214](https://github.com/webmappsrl/webmapp-app/issues/214)) ([a1eba3d](https://github.com/webmappsrl/webmapp-app/commit/a1eba3d62b39f7c8b58f3c2e9a8e2511740b30d7))
 <!-- COMMIT_DESC -->
@@ -1395,7 +1390,6 @@
     _isUpdateInProgress flag prevents concurrent double-invocation on rapid foreground events.
     
     Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/8369" target="_blank" rel="noopener noreferrer">OC[8369]</a>): pulizia post-review di 2 log a valore diagnostico nullo
     conf.reducer.ts: rimosso console.log('error') dentro catch (stringa
@@ -1463,7 +1457,6 @@
     
     overview.md, notes.md documenting the wmMapPadding binding added to
     modal-ugc-uploader as part of the map-core padding fix.
-
 ### Miscellaneous
 
 * enrich changelog with commit descriptions ([89c3d3a](https://github.com/webmappsrl/webmapp-app/commit/89c3d3ac081bde63875159cd6c83b4679dab08c4))
@@ -1568,7 +1561,6 @@
     ---------
     
     Co-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>
-
 * trigger release 3.1.13 ([d9e5a6a](https://github.com/webmappsrl/webmapp-app/commit/d9e5a6a3d6ef88894a3934f9ea146dc7b0080e88))
 <!-- COMMIT_DESC -->
         - poi-recorder: dispatch refreshMapFeaturesInLocationRange before opening modal to pre-populate nearby layer; move setEnablePoiRecorderPanel to onDidDismiss.
@@ -1672,7 +1664,6 @@
         - Refactored the form component to change the event from `ionChange` to `ionInput` for better input handling and added an attribute for end-to-end testing.
         - Enhanced the select all title text functionality to ensure proper selection of input text on the first click.
         feat(core): ✨ add swiper element registration in WmCoreModule
-
         - Import `register` from `swiper/element/bundle` to enable swiper functionality.
         - Implement module constructor to invoke `register()`, ensuring swiper elements are properly initialized during module loading.
         - This change allows for enhanced carousel and slider capabilities within the module.
@@ -1863,7 +1854,6 @@
         Exports the new types for external use.
         Relates to oc_6780
         Enhanced the URL query parameters for the 'home' tab by including the 'search' parameter. This ensures that the search state is preserved and properly handled when navigating to the home tab.
-
         - chore(device): ✨ add isAppMobile property to enhance mobile detection
         Introduced a new property `isAppMobile` in the `DeviceService` to better determine if the application is running on a mobile device but not in a browser. Updated the configuration effect and reducer to incorporate this new property.
 
