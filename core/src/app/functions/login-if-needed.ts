@@ -1,4 +1,4 @@
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {LoginComponent} from '@wm-core/login/login.component';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';

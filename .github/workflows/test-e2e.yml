@@ -11,7 +11,7 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     name: E2E tests (Cypress)
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +47,8 @@ jobs:
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v1
       - name: Run Cypress E2E
-        uses: cypress-io/github-action@v6
+        id: e2e-default
+        uses: cypress-io/github-action@v7
         with:
           browser: chrome
           headed: false
@@ -56,6 +57,25 @@ jobs:
           wait-on: http://localhost:8100
           wait-on-timeout: 280
           install: false
+          config: >-
+            defaultCommandTimeout=5000,pageLoadTimeout=10000,viewportWidth=412,viewportHeight=832,testIsolation=false
+        env:
+          CI: true
+      # Gli spec di cypress/e2e/camminiditalia/ provano le varianti montate da fileReplacements,
+      # che esistono solo nella build camminiditalia: secondo server sulla 8101 (oc:9073). Parte
+      # anche se il primo passo ha test rossi, ma non se è stato saltato (installazione fallita).
+      - name: Run Cypress E2E (camminiditalia)
+        if: ${{ !cancelled() && (steps.e2e-default.outcome == 'success' || steps.e2e-default.outcome == 'failure') }}
+        uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+          headed: false
+          start: npx ng serve --configuration=camminiditalia --port 8101
+          working-directory: core
+          wait-on: http://localhost:8101
+          wait-on-timeout: 280
+          install: false
+          config-file: cypress.camminiditalia.config.ts
           config: >-
             defaultCommandTimeout=5000,pageLoadTimeout=10000,viewportWidth=412,viewportHeight=832,testIsolation=false
         env:

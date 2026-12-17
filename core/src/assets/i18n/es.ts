@@ -235,6 +235,7 @@ export const appES = {
       'downloadpanel': {
         'complete': 'Descarga completada',
         'dontclose': 'No cierres la aplicación durante la fase de instalación de datos',
+        'failed': "Descarga fallida. Comprueba tu conexión e inténtalo de nuevo.",
         'downdata': 'Descargando datos',
         'downsize': 'Tamaño de descarga',
         'download': 'Descargar',
@@ -432,6 +433,7 @@ export const appES = {
       'downloadpanel': {
         'complete': 'Descarga completada',
         'dontclose': 'No cierres la aplicación durante la fase de instalación de datos',
+        'failed': "Descarga fallida. Comprueba tu conexión e inténtalo de nuevo.",
         'downdata': 'Descargando datos',
         'downsize': 'Tamaño de descarga',
         'download': 'Descargar',

@@ -1,5 +1,9 @@
 import {clearTestState, confURL} from 'cypress/utils/test-utils';
 
+// Gira solo sulla build camminiditalia, dove `fileReplacements` monta la searchbar con i filtri
+// (`search-bar.component.camminiditalia.ts`): nella build predefinita il toggle non esiste. In CI
+// è il secondo passo di test-e2e.yml, in locale `npm run e2e:camminiditalia` con
+// `ng serve --configuration=camminiditalia --port 8101` acceso (oc:9073).
 // Endpoint reale usato in CI: test-e2e.yml inietta shardName 'geohub', il cui elasticApi è
 // 'https://elastic-json.webmapp.it/v2/search' (wm-types/src/environment.ts) — non
 // '/api/v2/elasticsearch' come nel template di wm-core/CLAUDE.md, che documenta un altro shard.

@@ -1,11 +1,21 @@
-import {Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import {GeohubService} from 'src/app/services/geohub.service';
-import {Animation, AnimationController, Platform} from '@ionic/angular';
+import {Animation, AnimationController, Platform} from '@ionic/angular/lazy';
 import {Feature, LineString} from 'geojson';
 @Component({
   standalone: false,
   selector: 'webmapp-map-track-card',
   templateUrl: './map-track-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./map-track-card.component.scss'],
 })
 export class MapTrackCardComponent implements OnInit {

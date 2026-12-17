@@ -1,5 +1,5 @@
 import {TestBed, fakeAsync, flushMicrotasks} from '@angular/core/testing';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {LoginComponent} from '@wm-core/login/login.component';
 import {setEnablePoiRecorderPanel} from '@wm-core/store/user-activity/user-activity.action';

@@ -1,5 +1,5 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {IonInfiniteScroll} from '@ionic/angular';
+import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {IonInfiniteScroll} from '@ionic/angular/lazy';
 import {GeohubService} from 'src/app/services/geohub.service';
 import {NavigationExtras, Router} from '@angular/router';
 import {BehaviorSubject, Observable, Subject} from 'rxjs';
@@ -13,6 +13,7 @@ import {UrlHandlerService} from '@wm-core/services/url-handler.service';
   standalone: false,
   selector: 'webmapp-favourites',
   templateUrl: './favourites.page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./favourites.page.scss'],
 })
 export class FavouritesPage implements OnInit, OnDestroy {

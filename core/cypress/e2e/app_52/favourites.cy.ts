@@ -39,8 +39,12 @@ describe('Favourites [oc:4757] [https://orchestrator.maphub.it/resources/develop
     e2eLogin();
     cy.get('ion-alert button').click();
     goHome();
+    cy.intercept('GET', '**/api/ec/track/favorite/list').as('favouriteList');
     openLayer(data.layers.ecTrack);
     openTrack(data.tracks.exampleOne);
+    // L'elenco chiesto all'apertura della traccia imposta lo stato del cuore: se arriva dopo il
+    // clic dei test seguenti lo riporta indietro (oc:9073).
+    cy.wait('@favouriteList');
 
     cy.get('ion-fab-button:has(.icon-outline-heart)').should('exist');
   });

@@ -7,7 +7,7 @@ import {
   EventEmitter,
   Output,
 } from '@angular/core';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 import {downloadPanelStatus} from '@wm-core/types/downloadpanel.enum';
 import {WmFeature} from '@wm-types/feature';

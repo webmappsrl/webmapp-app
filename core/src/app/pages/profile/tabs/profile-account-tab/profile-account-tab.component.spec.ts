@@ -3,7 +3,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {CommonModule} from '@angular/common';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {of} from 'rxjs';
 import {AuthService} from '@wm-core/store/auth/auth.service';
 import {LangService} from '@wm-core/localization/lang.service';

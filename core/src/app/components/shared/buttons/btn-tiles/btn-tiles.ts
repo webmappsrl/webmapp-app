@@ -1,4 +1,3 @@
-import {XYZ} from 'ol/source';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,30 +8,36 @@ import {
 } from '@angular/core';
 
 import {BehaviorSubject} from 'rxjs';
-import TileLayer from 'ol/layer/Tile';
+import BaseLayer from 'ol/layer/Base';
 
 @Component({
   selector: 'wm-btn-tiles',
   template: `
-  <div class="layer-button" *ngIf="showButton$|async">
-    <ion-icon name="layers-outline" (click)="toggle$.next(!toggle$.value)"></ion-icon>
-  </div>
-  <ion-list  *ngIf="toggle$|async" class="layer-content">
-    <ion-radio-group [value]="currentValue">
-      <ion-item *ngFor="let tileLayer of tileLayers;let idx = index">
-        <ion-label>{{tileLayer.getClassName()}}</ion-label>
-        <ion-radio slot="start" [value]="'v'+idx" (click)="selectTileLayer(idx)"></ion-radio>
-      </ion-item>
-    </ion-radio-group>
-  </ion-list>
-`,
+  @if (showButton$|async) {
+    <div class="layer-button">
+      <ion-icon name="layers-outline" (click)="toggle$.next(!toggle$.value)"></ion-icon>
+    </div>
+  }
+  @if (toggle$|async) {
+    <ion-list  class="layer-content">
+      <ion-radio-group [value]="currentValue">
+        @for (tileLayer of tileLayers; track tileLayer; let idx = $index) {
+          <ion-item>
+            <ion-label>{{tileLayer.getClassName()}}</ion-label>
+            <ion-radio slot="start" [value]="'v'+idx" (click)="selectTileLayer(idx)"></ion-radio>
+          </ion-item>
+        }
+      </ion-radio-group>
+    </ion-list>
+  }
+  `,
   styleUrls: ['btn-tiles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   standalone: false,
 })
 export class BtnTiles implements OnChanges {
-  @Input() tileLayers: TileLayer<XYZ>[];
+  @Input() tileLayers: BaseLayer[];
 
   currentTileLayerIdx$: BehaviorSubject<number> = new BehaviorSubject<number>(0);
   currentValue = 'v0';

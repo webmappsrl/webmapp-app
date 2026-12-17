@@ -1,5 +1,13 @@
-import {Component, ElementRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {AlertController, ModalController, NavController} from '@ionic/angular';
+import {
+  Component,
+  ElementRef,
+  Input,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import {AlertController, ModalController, NavController} from '@ionic/angular/lazy';
 import {GeoutilsService} from '@wm-core/services/geoutils.service';
 import {UgcTrackStatsService} from '@wm-core/services/ugc-track-stats.service';
 import {ESuccessType} from '../../types/esuccess.enum';
@@ -8,12 +16,7 @@ import {map, take, takeUntil} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {confMAP, confOPTIONS} from '@wm-core/store/conf/conf.selector';
 import {ugcTracksFeatures} from '@wm-core/store/features/ugc/ugc.selector';
-import {
-  LineStringProperties,
-  Media,
-  PointProperties,
-  WmFeature,
-} from '@wm-types/feature';
+import {LineStringProperties, Media, PointProperties, WmFeature} from '@wm-types/feature';
 import {Point, LineString} from 'geojson';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
 import {EUgcTrackShareState} from '@wm-core/types/eugc-track-share-state.enum';
@@ -23,6 +26,7 @@ import {ShareService} from 'src/app/services/share.service';
   standalone: false,
   selector: 'webmapp-modal-registersuccess',
   templateUrl: './modal-success.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./modal-success.component.scss'],
 })
 export class ModalSuccessComponent implements OnInit, OnDestroy {
@@ -122,7 +126,10 @@ export class ModalSuccessComponent implements OnInit, OnDestroy {
     this._store
       .select(ugcTracksFeatures)
       .pipe(
-        map(features => features?.some(f => f.properties?.uuid === uuid && f.properties?.id != null) ?? false),
+        map(
+          features =>
+            features?.some(f => f.properties?.uuid === uuid && f.properties?.id != null) ?? false,
+        ),
         takeUntil(this._destroy$),
       )
       .subscribe(synced => {
@@ -164,9 +171,7 @@ export class ModalSuccessComponent implements OnInit, OnDestroy {
 
     const result = await this._shareSvc.shareTrackToStories(this.track);
 
-    this.shareState$.next(
-      result.success ? EUgcTrackShareState.SUCCESS : EUgcTrackShareState.ERROR,
-    );
+    this.shareState$.next(result.success ? EUgcTrackShareState.SUCCESS : EUgcTrackShareState.ERROR);
 
     if (!result.success) {
       await this._presentShareErrorAlert(result.errorMessage ?? 'Condivisione non riuscita');

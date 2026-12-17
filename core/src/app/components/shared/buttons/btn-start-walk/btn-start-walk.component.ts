@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, ViewEncapsulation, inject} from '@angular/core';
-import {IonicModule, ModalController} from '@ionic/angular';
+import {IonicModule, ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {GeolocationService} from '@wm-core/services/geolocation.service';

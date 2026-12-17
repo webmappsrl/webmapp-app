@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 
 import {BehaviorSubject} from 'rxjs';
-import {IonModal} from '@ionic/angular';
+import {IonModal} from '@ionic/angular/lazy';
 
 @Component({
   standalone: false,

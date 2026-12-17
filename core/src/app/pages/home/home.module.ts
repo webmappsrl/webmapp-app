@@ -3,7 +3,7 @@ import {CommonModule} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {HomePage} from './home.page';
 import {HomePageRoutingModule} from './home-routing.module';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {NgModule} from '@angular/core';
 import {SharedModule} from 'src/app/components/shared/shared.module';
 import {IntroComponent} from './intro/intro.component';

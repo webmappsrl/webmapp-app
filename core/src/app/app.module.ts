@@ -1,6 +1,6 @@
 import {HttpClientModule} from '@angular/common/http';
 import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from '@angular/core';
-import {IonicModule, IonicRouteStrategy} from '@ionic/angular';
+import {IonicModule, IonicRouteStrategy} from '@ionic/angular/lazy';
 import {WmCoreModule} from '@wm-core/wm-core.module';
 import {registerLocaleData} from '@angular/common';
 import localeIt from '@angular/common/locales/it';

@@ -1,6 +1,6 @@
 import {TrackRecorderComponent} from './track-recorder.component';
 import {CommonModule} from '@angular/common';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {NgModule} from '@angular/core';
 import {SharedModule} from '../shared/shared.module';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';

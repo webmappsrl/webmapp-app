@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/lazy';
 import { ModalCoinsComponent } from '../components/modal-coins/modal-coins.component';
 import { ModalGiftCoinsComponent } from '../components/modal-gift-coins/modal-gift-coins.component';
 import { ModalStoreSuccessComponent } from '../components/modal-store-success/modal-store-success.component';

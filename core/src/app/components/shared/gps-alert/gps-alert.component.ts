@@ -10,7 +10,7 @@ import {
   ViewEncapsulation,
   inject,
 } from '@angular/core';
-import {CommonModule} from '@angular/common';
+
 import {Subscription} from 'rxjs';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {DeviceService} from '@wm-core/services/device.service';
@@ -49,7 +49,10 @@ const ALERT_TEXT: Record<GpsAlertKind, [string, string]> = {
     'La posizione non è disponibile',
     "Controlla che la localizzazione sia attiva e che l'app abbia il permesso",
   ],
-  disabled: ['Attiva la localizzazione del telefono', 'Serve per vedere la tua posizione sulla mappa'],
+  disabled: [
+    'Attiva la localizzazione del telefono',
+    'Serve per vedere la tua posizione sulla mappa',
+  ],
 };
 
 /** Rettangolo relativo all'host dell'avviso. */
@@ -72,7 +75,7 @@ interface Box {
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, WmPipeModule, GpsSignalIconComponent],
+  imports: [WmPipeModule, GpsSignalIconComponent],
 })
 export class GpsAlertComponent implements AfterViewInit, OnDestroy {
   /** Elemento del badge su cui atterra l'avviso di segnale debole. */
@@ -100,7 +103,9 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
   /** Si iscrive agli avvisi dopo la vista, perché `_onAlert` ha bisogno di `card` per animare. */
   ngAfterViewInit(): void {
     this._sub = this.gpsAlertSvc.alert$.subscribe(kind => this._onAlert(kind));
-    this._panelSub = this._panelLayoutSvc.panelBottom$.subscribe(bottom => this._belowPanel(bottom));
+    this._panelSub = this._panelLayoutSvc.panelBottom$.subscribe(bottom =>
+      this._belowPanel(bottom),
+    );
   }
 
   /** Chiude l'avviso (ricerca, permesso negato o localizzazione spenta). */
@@ -145,7 +150,13 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
     if (kind) [this.title, this.subtitle] = ALERT_TEXT[kind];
     this._cdr.detectChanges();
     if (kind) {
-      this._play([{opacity: 0, transform: 'translate(-50%, -12px)'}, {opacity: 1, transform: 'translate(-50%, 0)'}], ENTER_MS);
+      this._play(
+        [
+          {opacity: 0, transform: 'translate(-50%, -12px)'},
+          {opacity: 1, transform: 'translate(-50%, 0)'},
+        ],
+        ENTER_MS,
+      );
     }
     if (kind === 'poor') {
       this._readTimer = setTimeout(() => {
@@ -166,7 +177,15 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
     this._cancelAnimations();
     // bottone della posizione nascosto (per esempio col pannello di registrazione): niente volo
     const anchorHidden = !anchor || anchor.getClientRects().length === 0;
-    if (!card || !icon || !text || !anchor || anchorHidden || prefersReducedMotion() || typeof card.animate !== 'function') {
+    if (
+      !card ||
+      !icon ||
+      !text ||
+      !anchor ||
+      anchorHidden ||
+      prefersReducedMotion() ||
+      typeof card.animate !== 'function'
+    ) {
       if (await this._finished(this._play([{opacity: 1}, {opacity: 0}], FADE_OUT_MS))) {
         this.gpsAlertSvc.collapse();
       }
@@ -183,13 +202,26 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
     const cardStyle = getComputedStyle(card);
     const px = (v: number) => `${v}px`;
     // la scheda passa a coordinate esplicite per poter cambiare forma e posizione
-    Object.assign(card.style, {left: px(c.left), top: px(c.top), width: px(c.width), height: px(c.height), transform: 'none', maxWidth: 'none'});
+    Object.assign(card.style, {
+      left: px(c.left),
+      top: px(c.top),
+      width: px(c.width),
+      height: px(c.height),
+      transform: 'none',
+      maxWidth: 'none',
+    });
 
     // 1. il testo sfuma, l'icona resta
-    if (!(await this._finished(this._run(text, [{opacity: 1}, {opacity: 0}], TEXT_FADE_MS)))) return;
+    if (!(await this._finished(this._run(text, [{opacity: 1}, {opacity: 0}], TEXT_FADE_MS))))
+      return;
 
     // 2. la scheda si stringe attorno all'icona
-    const shrunk: Box = {left: i.left - ring, top: i.top - ring, width: i.width + ring * 2, height: i.height + ring * 2};
+    const shrunk: Box = {
+      left: i.left - ring,
+      top: i.top - ring,
+      width: i.width + ring * 2,
+      height: i.height + ring * 2,
+    };
     const shrink = this._run(
       card,
       [
@@ -204,7 +236,15 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
     // 3. vola lungo un arco fino al badge, riducendosi alla sua misura
     const easing = 'cubic-bezier(.45,0,.25,1)';
     const to = {x: a.left + a.width / 2, y: a.top + a.height / 2};
-    this._run(icon, [{width: px(i.width), height: px(i.height)}, {width: px(badgeSize - ring * 2), height: px(badgeSize - ring * 2)}], FLY_MS, easing);
+    this._run(
+      icon,
+      [
+        {width: px(i.width), height: px(i.height)},
+        {width: px(badgeSize - ring * 2), height: px(badgeSize - ring * 2)},
+      ],
+      FLY_MS,
+      easing,
+    );
     const fly = this._run(card, this._flightFrames(shrunk, to, badgeSize, ring), FLY_MS, easing);
     if (!(await this._finished(fly))) return;
     this.gpsAlertSvc.collapse();
@@ -219,7 +259,12 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
    * @param ring spessore del bordo bianco
    * @returns i keyframe dell'animazione
    */
-  private _flightFrames(from: Box, to: {x: number; y: number}, size: number, ring: number): Keyframe[] {
+  private _flightFrames(
+    from: Box,
+    to: {x: number; y: number},
+    size: number,
+    ring: number,
+  ): Keyframe[] {
     const start = {x: from.left + from.width / 2, y: from.top + from.height / 2};
     const ctrl = {x: to.x + FLY_ARC_OFFSET, y: start.y};
     const frames: Keyframe[] = [];
@@ -229,7 +274,12 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
       const x = q * q * start.x + 2 * q * p * ctrl.x + p * p * to.x;
       const y = q * q * start.y + 2 * q * p * ctrl.y + p * p * to.y;
       const s = from.width + (size - from.width) * p;
-      frames.push({...this._frame({left: x - s / 2, top: y - s / 2, width: s, height: s}), padding: `${ring}px`, borderRadius: '50%', offset: p});
+      frames.push({
+        ...this._frame({left: x - s / 2, top: y - s / 2, width: s, height: s}),
+        padding: `${ring}px`,
+        borderRadius: '50%',
+        offset: p,
+      });
     }
     return frames;
   }
@@ -275,7 +325,12 @@ export class GpsAlertComponent implements AfterViewInit, OnDestroy {
    * @param easing curva di andamento
    * @returns l'animazione avviata
    */
-  private _run(el: HTMLElement, frames: Keyframe[], duration: number, easing = 'ease-out'): Animation {
+  private _run(
+    el: HTMLElement,
+    frames: Keyframe[],
+    duration: number,
+    easing = 'ease-out',
+  ): Animation {
     const anim = el.animate(frames, {duration, easing, fill: 'forwards'});
     this._animations.push(anim);
     return anim;

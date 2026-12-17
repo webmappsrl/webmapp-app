@@ -1,6 +1,6 @@
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {StatusService} from 'src/app/services/status.service';
 import {LangService} from '@wm-core/localization/lang.service';
 
@@ -8,6 +8,7 @@ import {LangService} from '@wm-core/localization/lang.service';
   standalone: false,
   selector: 'app-modal-store-success',
   templateUrl: './modal-store-success.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./modal-store-success.component.scss'],
 })
 export class ModalStoreSuccessComponent implements OnInit {
@@ -37,7 +38,7 @@ export class ModalStoreSuccessComponent implements OnInit {
   ngOnInit() {
     if (this._statusSvc.route) {
       this.trackname = this._translateSvc.instant(
-        this._statusSvc.route.properties.name[this._translateSvc.currentLang] || '',
+        this._statusSvc.route.properties.name[this._translateSvc.getCurrentLang()] || '',
       );
     }
   }

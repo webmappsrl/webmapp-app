@@ -4,7 +4,7 @@ import {BtnFilterComponent} from './btn-filter/btn-filter.component';
 import {CommonModule} from '@angular/common';
 import {CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
 import {FormFieldComponent} from './form-field/form-field.component';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {NgModule} from '@angular/core';
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {RecordingBtnComponent} from './recording-btn/recording-btn.component';

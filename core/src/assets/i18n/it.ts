@@ -240,6 +240,7 @@ export const appIT = {
       'downloadpanel': {
         'complete': 'Download completato',
         'dontclose': "Non chiudere l'applicazione durante la fase di installazione dei dati",
+        'failed': "Download non riuscito. Controlla la connessione e riprova.",
         'downdata': 'Download dei dati',
         'downsize': 'Dimensione download',
         'download': 'Download',
@@ -440,6 +441,7 @@ export const appIT = {
       'downloadpanel': {
         'complete': 'Download completato',
         'dontclose': "Non chiudere l'applicazione durante la fase di installazione dei dati",
+        'failed': "Download non riuscito. Controlla la connessione e riprova.",
         'downdata': 'Download dei dati',
         'downsize': 'Dimensione download',
         'download': 'Download',

@@ -1,7 +1,7 @@
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import {CommonModule} from '@angular/common';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {NgModule} from '@angular/core';
 import {ProfilePage} from './profile.page';
 import {ProfilePageRoutingModule} from './profile-routing.module';

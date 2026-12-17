@@ -3,9 +3,7 @@
   <h1>OFFLINE</h1>
 </ion-text>
 <div class="downloaded-tracks-box-content">
-  <wm-search-box
-    *ngFor="let property of tracks$|async"
-    [data]="property"
-    (clickEVT)="open(property.id)"
-  ></wm-search-box>
+  @for (property of tracks$|async; track property) {
+  <wm-search-box [data]="property" (clickEVT)="open(property.id)"></wm-search-box>
+  }
 </div>

@@ -1,6 +1,6 @@
 import {CommonModule} from '@angular/common';
 import {NgModule} from '@angular/core';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 
 import {WmPipeModule} from '@wm-core/pipes/pipe.module';
 import {SharedModule} from '../shared/shared.module';

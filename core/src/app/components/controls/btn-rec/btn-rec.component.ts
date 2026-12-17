@@ -1,10 +1,11 @@
-import {Component, EventEmitter, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Output, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {BehaviorSubject} from 'rxjs';
 
 @Component({
   standalone: false,
   selector: 'wm-btn-rec',
   templateUrl: './btn-rec.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./btn-rec.component.scss'],
 })
 export class BtnRecComponent {

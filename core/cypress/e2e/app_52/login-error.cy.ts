@@ -13,7 +13,7 @@ describe('Login error [oc:5027] [https://orchestrator.maphub.it/resources/develo
   });
 
   it('should show login error for incorrect password', () => {
-    e2eLogin(Cypress.env('email'), 'wrongPassword');
+    e2eLogin(undefined, 'wrongPassword');
     cy.get('ion-alert').should('contain', 'The password entered is incorrect. Please try again.');
   });
 });

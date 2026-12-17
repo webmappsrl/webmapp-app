@@ -1,6 +1,6 @@
 <ion-item button lines="none" class="webmapp-cardtrack-card">
   <wm-img
-    [src]="track?.properties?.feature_image"
+    [src]="$safeNavigationMigration(track?.properties?.feature_image)"
     size="118x138"
     (click)="open()"
     class="webmapp-cardtrack-image"
@@ -12,37 +12,33 @@
       >{{track.properties.name | wmtrans
       }}</ion-label
     >
-    <ion-label *ngIf="!isDownload" class="webmapp-cardtrack-info-label webmapp-cardtrack-info-time">
+    @if (!isDownload) {
+    <ion-label class="webmapp-cardtrack-info-label webmapp-cardtrack-info-time">
       {{track.properties.duration_forward | minutetime}}</ion-label
     >
-    <ion-label
-      *ngIf="isDownload && track?.properties?.size"
-      class="webmapp-cardtrack-info-label webmapp-cardtrack-info-time"
-    >
+    } @if (isDownload && track?.properties?.size) {
+    <ion-label class="webmapp-cardtrack-info-label webmapp-cardtrack-info-time">
       {{track.properties.size| wmToMb}}</ion-label
     >
-    <ion-label
-      class="webmapp-cardtrack-info-label webmapp-cardtrack-info-difficulty"
-      *ngIf="track?.properties?.difficulty"
-    >
+    } @if (track?.properties?.difficulty) {
+    <ion-label class="webmapp-cardtrack-info-label webmapp-cardtrack-info-difficulty">
       <i
         class="webmapp-cardtrack-info-icon wπcard-traebmapp-maptrackcard-info-icon webmapp-icon-difficulty-high"
       >
       </i>
       {{track.properties.difficulty | wmtrans }}
     </ion-label>
-    <ion-label
-      class="webmapp-cardtrack-info-label webmapp-cardtrack-info-distance"
-      *ngIf="track?.properties?.distance"
-    >
+    } @if (track?.properties?.distance) {
+    <ion-label class="webmapp-cardtrack-info-label webmapp-cardtrack-info-distance">
       <i class="webmapp-cardtrack-info-icon webmapp-icon-distance"> </i>
       {{track.properties.distance}} Km
     </ion-label>
+    }
   </div>
   <ion-icon slot="end" name="chevron-forward-outline" (click)="open()" color="primary"></ion-icon>
   <ion-label class="webmapp-cardtrack-remove" (click)="remove()"
     >{{
-      (isDownload?'components.cardtrack.delete': "components.cardtrack.remove") |
-    wmtrans }}
+          (isDownload?'components.cardtrack.delete': "components.cardtrack.remove") |
+          wmtrans }}
   </ion-label>
 </ion-item>

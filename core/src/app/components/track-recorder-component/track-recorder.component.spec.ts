@@ -1,7 +1,7 @@
 import {CUSTOM_ELEMENTS_SCHEMA, Pipe, PipeTransform} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {ModalController, NavController} from '@ionic/angular';
+import {ModalController, NavController} from '@ionic/angular/lazy';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {BehaviorSubject, of, ReplaySubject} from 'rxjs';
 import {Location} from '@wm-types/feature';

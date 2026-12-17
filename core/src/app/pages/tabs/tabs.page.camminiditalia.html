@@ -8,20 +8,15 @@
       <i class="icon-outline-map-outline webmapp-tabs-icon"></i>
       <ion-label class="webmapp-tabs-label"> {{'tabs.map' | wmtrans}} </ion-label>
     </ion-tab-button>
-    <ion-tab-button
-      tab="favourites"
-      (click)="setCurrentTab('favourites')"
-      *ngIf="(authEnable$ | async) && (isLogged$ | async)"
-    >
+    @if ((authEnable$ | async) && (isLogged$ | async)) {
+    <ion-tab-button tab="favourites" (click)="setCurrentTab('favourites')">
       <i class="icon-outline-heart webmapp-tabs-icon"></i>
       <ion-label class="webmapp-tabs-label"> {{'tabs.favourites' | wmtrans}} </ion-label>
     </ion-tab-button>
+    }
     <!-- voce Passaporto, solo camminiditalia (oc:8703): stessa condizione di Preferiti -->
-    <ion-tab-button
-      tab="passport"
-      (click)="setCurrentTab('passport')"
-      *ngIf="(authEnable$ | async) && (isLogged$ | async)"
-    >
+    @if ((authEnable$ | async) && (isLogged$ | async)) {
+    <ion-tab-button tab="passport" (click)="setCurrentTab('passport')">
       <!-- icona dedicata (oc:8703): libretto con timbro; il font dell'app non ha un passaporto -->
       <ion-icon
         class="webmapp-tabs-icon"
@@ -30,6 +25,7 @@
       ></ion-icon>
       <ion-label class="webmapp-tabs-label"> {{'tabs.passport' | wmtrans}} </ion-label>
     </ion-tab-button>
+    }
     <ion-tab-button tab="profile" (click)="setCurrentTab('profile')">
       <i class="icon-outline-user webmapp-tabs-icon"></i>
       <ion-label class="webmapp-tabs-label"> {{'tabs.profile' | wmtrans}} </ion-label>

@@ -235,6 +235,7 @@ export const appDE = {
       'downloadpanel': {
         'complete': 'Download abgeschlossen',
         'dontclose': 'Schließen Sie die App nicht während der Dateninstallation',
+        'failed': "Download fehlgeschlagen. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
         'downdata': 'Daten werden heruntergeladen',
         'downsize': 'Download-Größe',
         'download': 'Herunterladen',
@@ -432,6 +433,7 @@ export const appDE = {
       'downloadpanel': {
         'complete': 'Download abgeschlossen',
         'dontclose': 'Schließen Sie die App nicht während der Dateninstallation',
+        'failed': "Download fehlgeschlagen. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
         'downdata': 'Daten werden heruntergeladen',
         'downsize': 'Download-Größe',
         'download': 'Herunterladen',

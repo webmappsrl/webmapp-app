@@ -1,5 +1,5 @@
 import {Injectable, inject} from '@angular/core';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {LangService} from '@wm-core/localization/lang.service';
 import {loadSignOuts} from '@wm-core/store/auth/auth.actions';

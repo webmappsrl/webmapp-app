@@ -1,4 +1,4 @@
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {
   ChangeDetectionStrategy,
   Component,

@@ -1,8 +1,8 @@
-<ng-container *ngIf="(isOpen$|async) === true">
-  <ion-fab-button (click)="back()" color="light" size="small" class="wm-close-btn">
-    <ion-icon name="arrow-back-outline"></ion-icon>
-  </ion-fab-button>
-</ng-container>
+@if ((isOpen$|async) === true) {
+<ion-fab-button (click)="back()" color="light" size="small" class="wm-close-btn">
+  <ion-icon name="arrow-back-outline"></ion-icon>
+</ion-fab-button>
+}
 <ion-card [class.open]="isOpen$|async">
   <ion-card-header class="wm-drag" #cardHeader>
     <div class="wm-drag-btn" #dragHandleIcon>

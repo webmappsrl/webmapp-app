@@ -12,7 +12,8 @@ const gulp = require('gulp'),
   {hideBin} = require('yargs/helpers'),
   dotenv = require('dotenv'),
   packageNPM = require('./package.json'),
-  {applyR8ToBuildGradle, ensureR8CompatMode} = require('./scripts/android-r8');
+  {applyR8ToBuildGradle, ensureR8CompatMode} = require('./scripts/android-r8'),
+  {setPodfilePlatform, setPbxprojDeploymentTarget} = require('./scripts/ios-deployment-target');
 let version = {
   version: packageNPM.version,
   code: versionToBundleCode(packageNPM.version),
@@ -47,6 +48,8 @@ const CONSOLE_COLORS = {
 const APIGEOHUB = 'https://geohub.webmapp.it';
 const APIOSM2CAI = 'https://osm2cai.cai.it';
 const APICARG = 'https://carg.geosciences-ir.it/';
+// Minimo iOS dei progetti generati: Ionic 9 supporta iOS 16+, Swiper 14 iOS 16.4+ (oc:9073).
+const IOS_DEPLOYMENT_TARGET = '16.4';
 let API = APIGEOHUB;
 const wrongInstanceVersion = [
   'fumaiolosentieri',
@@ -172,7 +175,9 @@ const argv = yargs(hideBin(process.argv))
       default: false,
       describe:
         'Force the update of the instance reinstalling npm, plugins and the capacitor project',
-      type: 'string',
+      // boolean: con type string `--force` da solo valeva false, e l'istanza non veniva mai
+      // rigenerata (oc:9073).
+      type: 'boolean',
     },
     skipResourceValidation: {
       demandOption: false,
@@ -220,9 +225,15 @@ function copy(src, dest, options, force) {
       .on('end', () => {
         if (force) {
           if (verbose) debug('Installing npm');
-          sh.exec('npm install' + outputRedirect, {
+          const installResult = sh.exec('npm install' + outputRedirect, {
             cwd: dest,
           });
+          // Un install fallito lascerebbe nell'istanza le dipendenze vecchie, e `cap add`
+          // genererebbe il progetto nativo con la CLI vecchia (oc:9073).
+          if (installResult.code !== 0) {
+            reject(new Error('npm install non riuscito in ' + dest + ': rilancia con --verbose'));
+            return;
+          }
         }
         if (verbose) debug('Copy completed from ' + src + ' to ' + dest);
         resolve();
@@ -249,6 +260,11 @@ function getUrlFile(file, src, dest) {
     // scritta su disco come se fosse il file atteso — nessun rifiuto della Promise, quindi
     // l'eventuale fallback del chiamante (es. notification_icon.png -> icon.png) non scattava
     // mai. Interrompe subito lo stream su status non-2xx invece di lasciarlo proseguire.
+    // req.abort() su una risposta già ricevuta fa emettere a request un 'error' ("aborted"):
+    // senza un listener diventa un'eccezione non gestita che fa cadere l'intero processo gulp,
+    // anche quando il chiamante tratta il 404 come opzionale. La Promise è già rifiutata, quindi
+    // il secondo reject è un no-op.
+    req.on('error', reject);
     req.on('response', response => {
       if (response.statusCode < 200 || response.statusCode >= 300) {
         req.abort();
@@ -1289,63 +1305,6 @@ function _updateAndroidFiles(instanceName, appId, appName, resolve, reject) {
       },
     );
 }
-function updateGradleVersion(instanceName, newVersion) {
-  return new Promise((resolve, reject) => {
-    const buildGradlePath = `${instancesDir}${instanceName}/android/build.gradle`;
-
-    if (!fs.existsSync(buildGradlePath)) {
-      if (verbose) debug(`build.gradle not found for instance ${instanceName}, skipping update`);
-      resolve(); // Non è un errore critico se il file non esiste ancora
-      return;
-    }
-
-    gulp
-      .src(buildGradlePath)
-      .pipe(
-        replace(
-          /classpath\s+['"]com\.android\.tools\.build:gradle:[^'"]+['"]/g,
-          `classpath 'com.android.tools.build:gradle:${newVersion}'`,
-        ),
-      )
-      .pipe(gulp.dest(`${instancesDir}${instanceName}/android/`))
-      .on('end', () => {
-        if (verbose) debug(`build.gradle updated successfully to version ${newVersion}`);
-        resolve();
-      })
-      .on('error', err => {
-        reject(`Error updating build.gradle: ${err}`);
-      });
-  });
-}
-
-function updateGradleWrapperVersion(instanceName, gradleVersion) {
-  return new Promise((resolve, reject) => {
-    const wrapperPropertiesPath = `${instancesDir}${instanceName}/android/gradle/wrapper/gradle-wrapper.properties`;
-
-    if (fs.existsSync(wrapperPropertiesPath)) {
-      gulp
-        .src(wrapperPropertiesPath)
-        .pipe(
-          replace(
-            /distributionUrl=.*gradle-([0-9.]+)-.*/g,
-            `distributionUrl=https\\://services.gradle.org/distributions/gradle-${gradleVersion}-all.zip`,
-          ),
-        )
-        .pipe(gulp.dest(`${instancesDir}${instanceName}/android/gradle/wrapper/`))
-        .on('end', () => {
-          if (verbose) debug(`gradle-wrapper.properties updated successfully to Gradle version ${gradleVersion}`);
-          resolve();
-        })
-        .on('error', err => {
-          reject(`Error updating gradle-wrapper.properties: ${err}`);
-        });
-    } else {
-      if (verbose) debug(`gradle-wrapper.properties not found, skipping wrapper update`);
-      resolve(); // Non è un errore critico se il file non esiste ancora
-    }
-  });
-}
-
 function configureGradleJdk(instanceName) {
   return new Promise((resolve, reject) => {
     const gradlePropertiesPath = `${instancesDir}${instanceName}/android/gradle.properties`;
@@ -1492,16 +1451,10 @@ function buildAndroid(instanceName, geohubInstanceId, shardName) {
           () => {
             updateResources(instanceName, 'android').then(
               () => {
-                // Aggiorna il plugin Gradle Android a 8.10.0 (supporta Java 21 e Gradle 8.11+)
-                updateGradleVersion(instanceName, '8.10.0')
-                  .then(() => {
-                    // Aggiorna il Gradle wrapper a 8.11.1 (versione minima richiesta)
-                    return updateGradleWrapperVersion(instanceName, '8.11.1');
-                  })
-                  .then(() => {
-                    // Configura il JDK per Gradle
-                    return configureGradleJdk(instanceName);
-                  })
+                // AGP e Gradle wrapper sono quelli del template di Capacitor 8 (8.13.0 e
+                // 8.14.3): forzarli qui li riportava indietro a ogni aggiornamento (oc:9073).
+                // Configura il JDK per Gradle
+                configureGradleJdk(instanceName)
                   .then(() => {
                     resolve();
                   })
@@ -1811,7 +1764,9 @@ function addIosPlatform(instanceName, force) {
   }
   if (!fs.existsSync(instancesDir + instanceName + '/ios')) {
     if (verbose) debug('Adding ios platform');
-    sh.exec('npx cap add ios' + outputRedirect, {
+    // Capacitor 8 crea progetti Swift Package Manager di default: il resto del gulpfile
+    // (fixPodfile, pod install, App.xcworkspace) presuppone CocoaPods (oc:9073).
+    sh.exec('npx cap add ios --packagemanager CocoaPods' + outputRedirect, {
       cwd: instancesDir + instanceName,
     });
     if (verbose) debug('Ios platform added successfully');
@@ -1819,22 +1774,56 @@ function addIosPlatform(instanceName, force) {
     // Installa i pod subito dopo aver aggiunto la piattaforma iOS
     const podfilePath = instancesDir + instanceName + '/ios/App/Podfile';
     if (fs.existsSync(podfilePath)) {
-      if (verbose) debug('Installing CocoaPods dependencies after platform addition');
-      const podInstallResult = sh.exec('pod install' + outputRedirect, {
-        cwd: instancesDir + instanceName + '/ios/App',
+      setIosDeploymentTarget(instanceName);
+      // Con Capacitor 8, se il `pod install` interno di `cap add` fallisce (per esempio perché
+      // l'indice locale di CocoaPods non conosce ancora il pod PostHog richiesto dal plugin
+      // capawesome) il Podfile resta senza i plugin e nessuno lo segnala: `cap update` li
+      // riscrive e rifà `pod install`; se fallisce si riprova aggiornando l'indice (oc:9073).
+      if (verbose) debug('Registering Capacitor plugins and installing CocoaPods dependencies');
+      const updateResult = sh.exec('npx cap update ios' + outputRedirect, {
+        cwd: instancesDir + instanceName,
         silent: !verbose,
       });
-      if (podInstallResult.code !== 0) {
-        warn(
-          'pod install potrebbe non essere riuscito, codice di uscita: ' + podInstallResult.code,
-        );
-      } else {
-        if (verbose) debug('CocoaPods dependencies installed successfully');
+      if (updateResult.code !== 0) {
+        warn('npx cap update ios non riuscito: riprovo con pod install --repo-update');
+        const retryResult = sh.exec('pod install --repo-update' + outputRedirect, {
+          cwd: instancesDir + instanceName + '/ios/App',
+          silent: !verbose,
+        });
+        if (retryResult.code !== 0) {
+          throw new Error(
+            'pod install --repo-update non riuscito (codice ' +
+              retryResult.code +
+              '): il progetto iOS resterebbe senza i plugin Capacitor',
+          );
+        }
       }
+      if (verbose) debug('CocoaPods dependencies installed successfully');
     } else {
-      if (verbose) debug('Podfile non trovato dopo npx cap add ios in: ' + podfilePath);
+      warn('Podfile non trovato dopo npx cap add ios in: ' + podfilePath);
     }
   }
+}
+
+/**
+ * Alza il deployment target iOS del progetto generato a IOS_DEPLOYMENT_TARGET, nel Podfile e nel
+ * project.pbxproj: Ionic 9 supporta iOS 16+ e Swiper 14 iOS 16.4+ (oc:9073).
+ *
+ * @param {string} instanceName nome dell'istanza
+ */
+function setIosDeploymentTarget(instanceName) {
+  const appDir = instancesDir + instanceName + '/ios/App';
+  const podfilePath = appDir + '/Podfile';
+  const pbxprojPath = appDir + '/App.xcodeproj/project.pbxproj';
+  fs.writeFileSync(
+    podfilePath,
+    setPodfilePlatform(fs.readFileSync(podfilePath, 'utf8'), IOS_DEPLOYMENT_TARGET),
+  );
+  fs.writeFileSync(
+    pbxprojPath,
+    setPbxprojDeploymentTarget(fs.readFileSync(pbxprojPath, 'utf8'), IOS_DEPLOYMENT_TARGET),
+  );
+  if (verbose) debug('Deployment target iOS impostato a ' + IOS_DEPLOYMENT_TARGET);
 }
 
 function updateIosPlatform(instanceName, appId, appName) {
@@ -1850,6 +1839,9 @@ function updateIosPlatform(instanceName, appId, appName) {
     // Installa i pod per completare la struttura iOS dopo npx cap copy
     const podfilePath = instancesDir + instanceName + '/ios/App/Podfile';
     if (fs.existsSync(podfilePath)) {
+      // Anche su una piattaforma generata prima di Capacitor 8 (minimo iOS 14): i pod di
+      // Capacitor 8 vogliono almeno iOS 15 e `pod install` fallirebbe (oc:9073).
+      setIosDeploymentTarget(instanceName);
       if (verbose) debug('Installing CocoaPods dependencies after npx cap copy');
       const podInstallResult = sh.exec('pod install' + outputRedirect, {
         cwd: instancesDir + instanceName + '/ios/App',
@@ -2725,6 +2717,25 @@ function manageAndroidPermissions(hasUgc) {
       const toAdd = ugcPermissions.map(p => p.tag).join('\n    ');
       content = content.replace(/<\/manifest>/, `    ${toAdd}\n</manifest>`);
     }
+
+    // @capacitor-community/background-geolocation dichiara android.hardware.location.gps senza
+    // required="false": il merge del manifest lo rende obbligatorio e Google Play blocca l'invio
+    // perché esclude i dispositivi senza GPS. tools:node="replace" fa prevalere questa
+    // dichiarazione su quella del plugin.
+    if (!/xmlns:tools=/.test(content)) {
+      content = content.replace(
+        /<manifest\b/,
+        '<manifest xmlns:tools="http://schemas.android.com/tools"',
+      );
+    }
+    content = content.replace(
+      /\s*<uses-feature[^>]*android:name="android\.hardware\.location\.gps"[^>]*\/>/g,
+      '',
+    );
+    content = content.replace(
+      /<\/manifest>/,
+      '    <uses-feature android:name="android.hardware.location.gps" android:required="false" tools:node="replace" />\n</manifest>',
+    );
 
     file.contents = Buffer.from(content, encoding);
     this.push(file);

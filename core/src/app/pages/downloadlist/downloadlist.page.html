@@ -36,16 +36,19 @@
     >
   </div>
 
-  <div class="webmapp-downloadlist-nodata" *ngIf="!tracks || !tracks.length">
+  @if (!tracks || !tracks.length) {
+  <div class="webmapp-downloadlist-nodata">
     <ion-label> {{'pages.downloadlist.nodata' | wmtrans}}</ion-label>
     <ion-label> {{ 'pages.downloadlist.nodata2' | wmtrans }}</ion-label>
     <ion-button class="webmapp-downloadlist-nodata-button" (click)="gotoMap()"
       >{{ 'pages.downloadlist.nodatabtn' | wmtrans }}</ion-button
     >
   </div>
+  }
 
   <ion-list>
-    <div *ngFor="let track of tracks" class="webmapp-downloadlist-list-container">
+    @for (track of tracks; track track) {
+    <div class="webmapp-downloadlist-list-container">
       <ion-checkbox
         class="webmapp-downloadlist-list-checkbox"
         [class.ion-hide]="!isSelectedActive"
@@ -61,5 +64,6 @@
       >
       </webmapp-card-track>
     </div>
+    }
   </ion-list>
 </ion-content>

@@ -1,6 +1,6 @@
 import {ChangeDetectorRef, Directive, ViewChild, inject} from '@angular/core';
 import {Browser} from '@capacitor/browser';
-import {IonFab, Platform} from '@ionic/angular';
+import {IonFab, Platform} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {Feature} from 'ol';
 import Geometry from 'ol/geom/Geometry';

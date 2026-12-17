@@ -11,12 +11,9 @@
 </ion-header>
 
 <ion-content>
-  <div
-    class="wm-project-content"
-    *ngIf="innerHtml$|async as inner;else empty"
-    [innerHTML]="sanitizer.bypassSecurityTrustHtml(inner.HTML)"
-  ></div>
-  <ng-template #empty>
-    <div class="wm-project-content"></div>
-  </ng-template>
+  @if (innerHtml$|async; as inner) {
+  <div class="wm-project-content" [innerHTML]="sanitizer.bypassSecurityTrustHtml(inner.HTML)"></div>
+  } @else {
+  <div class="wm-project-content"></div>
+  }
 </ion-content>

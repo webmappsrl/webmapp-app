@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, ViewEncapsulation} from '@angular/core';
 import {Store} from '@ngrx/store';
-import {Platform} from '@ionic/angular';
+import {Platform} from '@ionic/angular/lazy';
 import {App} from '@capacitor/app';
 import {Observable, Subscription, merge} from 'rxjs';
 import {filter, startWith, tap} from 'rxjs/operators';

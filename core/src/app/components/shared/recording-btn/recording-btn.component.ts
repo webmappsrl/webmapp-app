@@ -1,4 +1,4 @@
-import {Component, OnInit, EventEmitter, Output} from '@angular/core';
+import {Component, OnInit, EventEmitter, Output, ChangeDetectionStrategy} from '@angular/core';
 import {GeoutilsService} from '@wm-core/services/geoutils.service';
 import {GeolocationService} from '@wm-core/services/geolocation.service';
 
@@ -6,6 +6,7 @@ import {GeolocationService} from '@wm-core/services/geolocation.service';
   standalone: false,
   selector: 'webmapp-recording-btn',
   templateUrl: './recording-btn.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./recording-btn.component.scss'],
 })
 export class RecordingBtnComponent implements OnInit {
