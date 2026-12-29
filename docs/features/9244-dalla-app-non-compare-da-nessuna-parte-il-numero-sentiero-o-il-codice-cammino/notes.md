@@ -5,6 +5,15 @@
 
 ## Modifiche ai requisiti
 
+### 2026-12-29 — Titolo su tre righe nella variante forestas
+- **Requisito:** [R9](overview.md#r9)
+- **Effetto:** aggiunto
+- **Decide:** dev
+- **Perché:** la bandierina toglie spazio al titolo. A 390px, su 618 tracce con il codice, i nomi tagliati passano da 25 con due righe a 1 con tre. In più la riga vuota di `wm-updated-at` aggiungeva i puntini anche a nomi interi: nella variante è nascosta.
+- **Scartato:** due righe, come nel default.
+- **Testo nuovo:**
+  > Con la variante, il titolo di una traccia occupa fino a tre righe prima di essere tagliato; per gli altri clienti restano due.
+
 ## Divergenze dal piano, task per task
 
 ### Task 2: allineamento della bandierina
@@ -25,10 +34,10 @@ Con `position: sticky` dentro la parte che scorre, alle densità di schermo non 
 
 ## Decisioni
 
-### 2026-12-29 — Titolo su tre righe nella variante forestas
-La bandierina toglie spazio al titolo. A 390px, su 618 tracce con il codice, i nomi tagliati passano da 25 con due righe a 1 con tre. In più la riga vuota di `wm-updated-at` aggiungeva i puntini anche a nomi interi: nella variante è nascosta.
+### 2026-12-29 — Bundle per telefoni pubblicato prima del merge
+`/etc/apache2/oc9169/map-mobile.conf` punta a `mobile.forestas.webmapp.it/`. La prova con `X-Oc9169-Mobile` non era possibile: con `mobile-on` acceso l'header non separa la prova dal traffico vero. Il bundle è stato provato prima in locale, poi con lo user agent di un telefono.
 - **Decide:** dev
-- **Scartato:** due righe, come nel default.
+- **Conseguenza:** fino al merge su `main` il deploy automatico non aggiorna quella cartella.
 
 ### 2026-12-29 — Titolo fermo solo per Forestas
 - **Decide:** dev, perché lo ha chiesto quel cliente
@@ -37,8 +46,6 @@ La bandierina toglie spazio al titolo. A 390px, su 618 tracce con il codice, i n
 ## Follow-up
 
 - Slot `[header]` di `wm-map-details` per gli altri clienti.
-
 - Prova con una traccia UGC: richiede l'accesso, quindi non è stata fatta nel browser. Il template mostra la bandierina solo se c'è `ref`.
-
 - `gulpfile.js` esclude dalla copia nelle istanze solo `core/www`: dopo un deploy web locale copia anche `www-forestas` e `www-camminiditalia`.
-- `:has()` non esiste nelle WebView Android più vecchie: lì il pulsante arancione può coprire la bandierina e le ultime righe del dettaglio possono restare sotto il bordo. Da guardare nella prova su telefono.
+- `:has()` non esiste nelle WebView Android più vecchie: lì il pulsante arancione può coprire la bandierina e le ultime righe del dettaglio possono restare sotto il bordo.

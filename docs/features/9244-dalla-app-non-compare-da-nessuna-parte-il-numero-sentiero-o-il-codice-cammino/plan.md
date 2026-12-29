@@ -1,5 +1,5 @@
 > Ticket: oc:9244 (comprende la parte sullo scorrimento di oc:9254)
-> Stato: approvato il 2026-12-29
+> Stato: seguito, con 2 divergenze annotate in notes.md
 
 # App Sardegna Sentieri: variante `.forestas` — piano
 

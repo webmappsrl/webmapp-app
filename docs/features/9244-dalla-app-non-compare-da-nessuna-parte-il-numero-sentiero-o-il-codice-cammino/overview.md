@@ -1,5 +1,5 @@
 > Ticket: oc:9244 (comprende la parte sullo scorrimento di oc:9254)
-> Stato: approvata il 2026-12-29
+> Stato: chiusa il 2026-12-29 · approvata il 2026-12-29
 
 # App: configuration `forestas` per Sardegna Sentieri
 
@@ -26,21 +26,31 @@ Con oc:9254 chiede che il nome non sparisca scorrendo; il dev ha confermato che 
 
 ## Requisiti
 - <a id="r1"></a>**R1** — Il build con gulp e `--shardName forestas`, l'opzione già necessaria per quell'istanza, usa la variante `.forestas` senza altro da aggiungere.
+  - Verifica: [gulpfile.js](../../../gulpfile.js) › `resolveBuildConfiguration`
+  - Verifica: [angular.json](../../../core/angular.json) › `src/app/pages/map/map.page.forestas.ts`
 - <a id="r2"></a>**R2** — `npm start` con `shardName` `forestas`, `forestasdev` o `forestasuat` avvia l'app con la variante.
+  - Verifica: [angular.json](../../../core/angular.json) › `app:build:forestas`
 - <a id="r3"></a>**R3** — Le app degli altri clienti non cambiano: né bandierina né titolo fermo.
+  - Verifica: a mano — agente, 2026-12-29: build generico con una traccia che ha il codice, titolo come prima; il build di `camminiditalia` riesce
 - <a id="r4"></a>**R4** — Con la variante, se la traccia ha `ref`, accanto al titolo del pannello compare la bandierina; se non lo ha, solo il titolo.
+  - Verifica: a mano — agente, 2026-12-29: tracce 90 e 241 su `map.sardegnasentieri.it` con user agent iPhone
 - <a id="r5"></a>**R5** — Con la variante, titolo e bandierina di una traccia restano visibili in alto mentre il dettaglio scorre, e il contenuto non si vede attraverso. Con un POI aperto, anche se correlato alla traccia, il titolo non è fermo.
+  - Verifica: a mano — agente, 2026-12-29: scorrimento e POI aperto, a densità 1,1, 1,5 e 2,625
+  - Verifica: a mano — dev, 2026-12-29: su un telefono vero, `map.sardegnasentieri.it`
 - <a id="r6"></a>**R6** — La variante usa lo stesso `map.page.html` del default: nessuna copia da tenere pari a mano.
+  - Verifica: [map.page.forestas.ts](../../../core/src/app/pages/map/map.page.forestas.ts) › `./map.page.html`
 - <a id="r7"></a>**R7** — Un comando pubblica il bundle web dell'app per Forestas in una cartella dedicata, `/var/www/html/mobile.forestas.webmapp.it/`; una versione completa pubblica anche gli assets.
+  - Verifica: [deploy-to-web-forestas.js](../../../core/scripts/deploy-to-web-forestas.js) › `--full`
+  - Verifica: a mano — agente, 2026-12-29: deploy completo da una copia pulita, 1620 file uguali al build
 - <a id="r8"></a>**R8** — Da telefono `map.sardegnasentieri.it` serve quel bundle senza cambiare indirizzo, e i link del sito a una traccia si aprono come prima.
+  - Verifica: a mano — agente, 2026-12-29: `/`, `/map` e `/map?track=90` con user agent iPhone e Android; dev, su un telefono vero
+- <a id="r9"></a>**R9** — Con la variante, il titolo di una traccia occupa fino a tre righe prima di essere tagliato; per gli altri clienti restano due.
+  - Verifica: [map.page.forestas.scss](../../../core/src/app/pages/map/map.page.forestas.scss) › `-webkit-line-clamp: 3`
 
 ## Rischi
-- **Il puntatore di `wm-core` nell'app è indietro rispetto a quello della webapp.** Aggiornandolo entra anche il commit di oc:9245 (larghezza della home), l'unico in mezzo al 29/12/2026: la home va controllata sull'app.
-- **Il titolo fermo occupa spazio in un pannello basso.** Il titolo dell'app è già limitato a due righe; va provato con un nome lungo e il pannello nella posizione iniziale. La bandierina sta fuori dal testo limitato, altrimenti verrebbe tagliata.
-- **La regola Apache di oc:9169 è in produzione.** Si cambia dopo il deploy completo nella cartella nuova, provandola prima con l'header `X-Oc9169-Mobile: 1`; per tornare indietro si rimette la cartella di prima.
-- **Uat e dev da telefono portano a un'altra app**, su `1.mobile.webmapp.it`: lì la versione per telefoni non si può provare. Si prova in locale e poi con l'header su produzione.
-- **Una release sugli store non si ritira.** Prima si prova su un telefono vero, con il pannello nelle tre posizioni.
-- **`map.page.html` è condiviso.** La bandierina è spenta per default e il titolo fermo è solo nello stile della variante.
+Superati quelli del passaggio sul server e del puntatore di `wm-core`. Restano aperti:
+- **Una release sugli store non si ritira**: il build nativo va provato su un telefono, con il pannello nelle tre posizioni, prima della pubblicazione.
+- **`:has()` manca nelle WebView Android più vecchie**: è fra i follow-up di [notes.md](notes.md#follow-up).
 
 ## Out of scope
 - La correzione dello slot `[header]` per tutti i clienti: resta come follow-up.
@@ -48,10 +58,10 @@ Con oc:9254 chiede che il nome non sparisca scorrendo; il dev ha confermato che 
 - Versione per telefoni sui domini uat e dev.
 
 ## Moduli toccati
-Previsti:
-- `core/angular.json`
+- `core/angular.json`, `core/package.json`, `core/.gitignore`
 - `core/src/app/pages/map/`: `map.page.html`, `map.page.base.ts`, nuova variante `map.page.forestas.ts` con il suo stile
-- `core/scripts/`: script del deploy web per Forestas e orchestratore; `core/package.json`
+- `core/scripts/`: `deploy-to-web-forestas.js` (nuovo), `deploy-to-web.js`
+- `.github/workflows/deploy_prod.yml`
+- `docs/knowledge/build-e-deploy-web.md`, `docs/knowledge/temi-e-varianti-di-shard.md`, `.claude/rules/temi-css-per-app.md`, `CLAUDE.md`
 - puntatore del submodule `wm-core`
-- fuori dal repo: cartella sul server e regola Apache di oc:9169
-- `CLAUDE.md` o `docs/knowledge/`, se descrivono le configuration per cliente
+- fuori dal repo: `/var/www/html/mobile.forestas.webmapp.it/` e `/etc/apache2/oc9169/map-mobile.conf`
