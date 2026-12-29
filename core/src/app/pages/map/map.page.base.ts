@@ -99,6 +99,16 @@ export abstract class MapPageBase {
    */
   readonly showStartWalk: boolean = false;
   /**
+   * Mostra la bandierina con il codice del sentiero accanto al titolo del pannello (oc:9244). La
+   * accende la variante forestas; il template è uno solo.
+   */
+  readonly showTrailFlag: boolean = false;
+  /**
+   * Con `true` il titolo sta nell'intestazione di `wm-map-details`, ferma mentre il dettaglio scorre
+   * (oc:9254). Lo accende la variante forestas; altrove il titolo scorre con il contenuto.
+   */
+  readonly fixedTrackTitle$: Observable<boolean> = of(false);
+  /**
    * Avvisi e badge sullo stato del GPS (oc:8766). Con `inject()` e non nel costruttore, per non
    * toccare la firma che le varianti di shard ereditano.
    */

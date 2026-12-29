@@ -1,0 +1,50 @@
+// Stili della sola variante forestas della mappa (oc:9244): il foglio è negli `styleUrls` di
+// `map.page.forestas.ts`, quindi gli altri shard non lo caricano.
+webmapp-map-page {
+  .webmapp-info-header-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    // A destra c'è il pulsante arancione che riduce il pannello, e coprirebbe la bandierina.
+    &:has(.wm-trail-flag) {
+      padding-right: 52px;
+    }
+
+    // Tre righe e non due come nel default: la bandierina toglie spazio al titolo, e molti nomi
+    // verrebbero tagliati.
+    > ion-label {
+      min-width: 0;
+      -webkit-line-clamp: 3;
+
+      // Senza data restano due `div` vuoti, che contano come riga in più: un nome intero finirebbe
+      // comunque con i puntini di sospensione.
+      wm-updated-at:not(:has(> div:not(:empty))) {
+        display: none;
+      }
+    }
+
+    // In alto e non al centro: con un titolo di due righe, nella posizione «solo titolo» il
+    // pannello è alto 60px e la taglierebbe.
+    > wm-trail-flag {
+      margin-top: 2px;
+    }
+  }
+
+  // Con il titolo nell'intestazione, la parte che scorre prende l'altezza che resta: con il
+  // `height: 100%` di default le ultime righe del dettaglio finirebbero sotto il bordo.
+  wm-map-details > ion-card:has(> ion-card-header > [header]) {
+    display: flex;
+    flex-direction: column;
+
+    > ion-card-header {
+      flex: none;
+    }
+
+    > ion-card-content {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+    }
+  }
+}
