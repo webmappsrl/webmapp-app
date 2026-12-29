@@ -54,6 +54,7 @@ Tutti dalla directory `core/`, salvo dove indicato.
 | Build | `npm run build` (`ng build`), oppure `ionic build` (output in `www/`) |
 | Deploy web generico | `npm run deploy-to-web` — include già la build |
 | Deploy web camminiditalia | `npm run deploy-to-web-camminiditalia` — output in `www-camminiditalia/` |
+| Deploy web forestas | `npm run deploy-to-web-forestas`, o `deploy-to-web-forestas-full` con gli assets — output in `www-forestas/` |
 | Build native | `gulp build-android` (prepara, R8 compreso; `--skip-r8` solo in emergenza), poi compilazione e firma da Android Studio; `gulp build-ios` — `build-android-apk`/`-bundle` funzionano solo per lo shard geohub |
 | Test unitari | `npm run test` (Karma + Jasmine) |
 | Test delle funzioni del gulpfile | `npm run test:gulp` dalla root |
@@ -95,7 +96,7 @@ effects, selettori) e `types/`. I tre submodule stanno sotto `core/src/app/share
 | Argomento | Cosa copre | Ticket | Pagina |
 |---|---|---|---|
 | Avvisi sullo stato del GPS | Avviso animato che diventa badge sul bottone della posizione, regole per episodio e per avvio, posizione sotto la plancia di registrazione; il dominio è in wm-core | oc:8766, plancia-registrazione-riducibile | [docs/knowledge/8766-mappa-indicazione-di-segnale-gps-scarso-posizione-non-disponibile-o-poco-affidabile.md](docs/knowledge/8766-mappa-indicazione-di-segnale-gps-scarso-posizione-non-disponibile-o-poco-affidabile.md) |
-| Build di produzione e deploy web | Perché esistono due deploy, il vincolo multi-tenant, perché `--prod` non funzionava, Sardegna Sentieri servita da telefono sullo stesso hostname e i link con `#/` | oc:8382, oc:9170 | [docs/knowledge/build-e-deploy-web.md](docs/knowledge/build-e-deploy-web.md) |
+| Build di produzione e deploy web | Perché esistono tre deploy, il vincolo multi-tenant, perché `--prod` non funzionava, Sardegna Sentieri servita da telefono sullo stesso hostname e i link con `#/` | oc:8382, oc:9170, oc:9244 | [docs/knowledge/build-e-deploy-web.md](docs/knowledge/build-e-deploy-web.md) |
 | CI, preview e deploy | I workflow, i submodule testati dalla loro directory, il fork guard | oc:8023 | [docs/knowledge/ci-e-pipeline.md](docs/knowledge/ci-e-pipeline.md) |
 | Condivisione sui social | `ShareService` come unico punto di orchestrazione, il gating sulla sincronizzazione, la parte comune spostata in `wm-core` | oc:8183, oc:8702 | [docs/knowledge/condivisione-social.md](docs/knowledge/condivisione-social.md) |
 | Deep link | Listener nativo `appUrlOpen`, navigazione Home→Map, apertura del pannello al mount | oc:8470, oc:7980 | [docs/knowledge/deep-link.md](docs/knowledge/deep-link.md) |
@@ -106,7 +107,7 @@ effects, selettori) e `types/`. I tre submodule stanno sotto `core/src/app/share
 | Preferiti | I due tab, il default reattivo e il guard sulla scelta manuale | oc:8176, oc:8465 | [docs/knowledge/preferiti.md](docs/knowledge/preferiti.md) |
 | Registrazione di una traccia | La plancia con la barra di avanzamento partenza/arrivo, la riduzione a linguetta con l'informazione a scelta, la riduzione automatica camminando, cosa è stato provato e ritirato, i valori della plancia e del riepilogo letti da wm-core, l'avvio senza slider da «Inizia il tuo cammino» | oc:8284, oc:8743, oc:8762, oc:8798, oc:8808, plancia-registrazione-riducibile | [docs/knowledge/registrazione-traccia.md](docs/knowledge/registrazione-traccia.md) |
 | Tab Passaporto | Voce e rotta solo camminiditalia, guardia che aspetta il login ripristinato, ascolto del logout a pagina visibile | oc:8703 | [docs/knowledge/tab-passaporto.md](docs/knowledge/tab-passaporto.md) |
-| Temi e varianti di shard | Come questo prodotto usa `fileReplacements` e i fogli per app — che stanno in `wm-core`, e lì è documentato il dominio; qui i tre temi nati qui, i dodici punti che invocano il controllo sui temi, il gulpfile; la searchbar camminiditalia; il profilo camminiditalia a tab; quando estrarre una classe base (`MapPageBase`) | oc:8305, oc:8391, oc:8414, oc:8406, oc:8613, oc:8703, oc:8764, oc:8762, oc:8169 | [docs/knowledge/temi-e-varianti-di-shard.md](docs/knowledge/temi-e-varianti-di-shard.md) |
+| Temi e varianti di shard | Come questo prodotto usa `fileReplacements` e i fogli per app — che stanno in `wm-core`, e lì è documentato il dominio; qui i tre temi nati qui, i tredici punti che invocano il controllo sui temi, il gulpfile; la searchbar camminiditalia; il profilo camminiditalia a tab; bandierina e titolo fermo di forestas; quando estrarre una classe base (`MapPageBase`) | oc:8305, oc:8391, oc:8414, oc:8406, oc:8613, oc:8703, oc:8764, oc:8762, oc:8169, oc:9244 | [docs/knowledge/temi-e-varianti-di-shard.md](docs/knowledge/temi-e-varianti-di-shard.md) |
 | Versioni delle dipendenze | Le eccezioni all'ultima versione, Ionic da `@ionic/angular/lazy`, Zone.js, `strict: false`, `HttpClient` su `fetch`, iOS 16.4, cosa è stato scartato (Vitest, SPM, standalone) | oc:9073 | [docs/knowledge/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin.md](docs/knowledge/9073-aggiornamento-dipendenze-app-angular-ionic-capacitor-openlayers-e-plugin.md) |
 
 ## Trappole

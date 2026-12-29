@@ -73,7 +73,7 @@ Il perché di questi file sta in
 - **Una glob che non trova niente non protesta.** I temi sono pubblicati da una voce di `assets`
   in `core/angular.json` e nessuno li referenzia a compile-time: se il submodule è a un commit che
   precede oc:8613, la cartella non c'è, la build **riesce** e l'app esce senza i CSS dei clienti.
-  Per questo `npm run build`, i sette script che invocano `ionic build` direttamente, i due deploy
+  Per questo `npm run build`, i sette script che invocano `ionic build` direttamente, i tre deploy
   web, `preview.yml` e `runIonicBuild` nel `gulpfile` passano tutti da
   `node src/app/shared/wm-core/scripts/check-themes.js`. Vale la regola generale: in una
   scansione, *zero risultati* e *zero problemi* si leggono uguale — serve un'aspettativa

@@ -5,28 +5,40 @@
   [class.register-panel-enabled]="enableRecorderPanel$|async"
 >
   <wm-geobox-map #geoboxMap (openPopupEVT)="openPopup($event)">
-    <wm-map-details #details (closeEVT)="close()">
-      @if (showMapDetailsContent$|async) { @if ((currentEcImageGalleryIndex$|async) == null) {
-      <div header>
-        <div class="webmapp-info-header-container">
-          @if ((currentUgcPoiProperties$|async); as ugcPoiProperties) {
-          <ion-label e2e-map-details-title>
-            {{ugcPoiProperties.name|wmtrans}}
-            <wm-updated-at
-              [updatedAt]="$safeNavigationMigration(ugcPoiProperties?.updatedAt)"
-            ></wm-updated-at>
-          </ion-label>
-          } @else { @if (currentTrack$|async; as currentTrack;) {
-          <ion-label e2e-map-details-title>
-            {{$safeNavigationMigration(currentTrack?.properties?.name)|wmtrans }}
-            <wm-updated-at
-              [updatedAt]="$safeNavigationMigration(currentTrack?.properties?.updatedAt)"
-            ></wm-updated-at
-          ></ion-label>
-          } }
-        </div>
+    <ng-template #detailsTitle>
+      <div class="webmapp-info-header-container">
+        @if ((currentUgcPoiProperties$|async); as ugcPoiProperties) {
+        <ion-label e2e-map-details-title>
+          {{ugcPoiProperties.name|wmtrans}}
+          <wm-updated-at
+            [updatedAt]="$safeNavigationMigration(ugcPoiProperties?.updatedAt)"
+          ></wm-updated-at>
+        </ion-label>
+        } @else { @if (currentTrack$|async; as currentTrack;) {
+        <ion-label e2e-map-details-title>
+          {{$safeNavigationMigration(currentTrack?.properties?.name)|wmtrans }}
+          <wm-updated-at
+            [updatedAt]="$safeNavigationMigration(currentTrack?.properties?.updatedAt)"
+          ></wm-updated-at
+        ></ion-label>
+        @if (showTrailFlag && currentTrack?.properties?.ref; as trailCode) {
+        <wm-trail-flag [code]="trailCode"></wm-trail-flag>
+        } } }
       </div>
-      } @if (popup$|async; as popup) {
+    </ng-template>
+    <wm-map-details #details (closeEVT)="close()">
+      <!-- Angular proietta un `@if` nello slot `[header]` solo se è figlio diretto di
+      `wm-map-details` e ha un unico elemento: annidarlo riporta il titolo nella parte che scorre. -->
+      @if (fixedTrackTitle$|async) {
+      <div header>
+        <ng-container *ngTemplateOutlet="detailsTitle"></ng-container>
+      </div>
+      } @if (showMapDetailsContent$|async) { @if ((currentEcImageGalleryIndex$|async) == null) { @if
+      ((fixedTrackTitle$|async) !== true) {
+      <div header>
+        <ng-container *ngTemplateOutlet="detailsTitle"></ng-container>
+      </div>
+      } } @if (popup$|async; as popup) {
       <wm-inner-component-html
         [html]="popup.html"
         [enableDismiss]="false"

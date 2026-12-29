@@ -37,6 +37,12 @@ le varianti). Una variante può avere
 anche uno stile tutto suo, aggiungendo un `.scss` ai
 `styleUrls` del gemello, come la tab bar per l'icona SVG del Passaporto.
 
+**Per `forestas`** (oc:9244) i gemelli sono due: `map.page.ts` nell'app e `track-properties` in
+`wm-core`. Quello della pagina accende `showTrailFlag`, la bandierina con il numero del sentiero
+accanto al titolo, e `fixedTrackTitle$`, che rende il titolo nello slot `[header]` di
+`wm-map-details`, fuori dalla parte che scorre. È `false` con un POI, un popup o la galleria aperti.
+Il titolo arriva a tre righe invece di due.
+
 **Il profilo camminiditalia** (oc:8169) ha la tab «Il mio diario», la prima da loggato, e la tab
 «Account» con download, consenso dati, «Esci» ed «Elimina account» come voci di elenco nel flusso
 della pagina. Le rotte sono nel gemello `profile-routing.module.camminiditalia.ts`; `profile-data`
@@ -83,6 +89,10 @@ ricordare.
   `favourites-layers.component.scss` non ripete più l'altezza di `.wm-box`, che ora ce l'ha propria
   in `wm-core` — elimina alla radice il rischio di disallineamento cross-repo che un numero copiato
   avrebbe lasciato aperto.
+
+- **Il titolo fermo è nello slot `[header]`, non `position: sticky`** (oc:9244): dentro la parte che
+  scorre, sugli schermi a densità non intera il titolo si spostava di 1 pixel e sopra si vedeva una
+  riga del testo.
 
 ## Come ci siamo arrivati
 
@@ -135,8 +145,8 @@ icone dichiara **due** nomi, `'webmapp'` e l'alias `'wm'` usato dalla webapp
 (`core/src/assets/icons/webmapp-icons/style.css`): una `font-family` sconosciuta non è un errore,
 il browser ricade sulla font di sistema e il glifo sparisce in silenzio.
 
-**Il controllo che ferma la build è invocato da dodici punti**, non da uno. Undici passano da
-`npm run check-themes`, definito una volta in `core/package.json`; il dodicesimo è
+**Il controllo che ferma la build è invocato da tredici punti**, non da uno. Dodici passano da
+`npm run check-themes`, definito una volta in `core/package.json`; il tredicesimo è
 `checkInstanceThemes()` nel `gulpfile`, che lancia `node` sullo script per la ragione spiegata più
 sotto. I fogli sono pubblicati
 da una glob di `assets` in `core/angular.json` e nessuno li referenzia a compile-time: se il
@@ -148,7 +158,7 @@ e va chiamato ovunque si builda:
 - i **sette** script che invocano `ionic build` direttamente — `deploy-cai-to-web`,
   `deploy-to-web-verbose`, `deploy-to-web-assets` e i quattro `surge-*` — perché `ionic build` non
   passa da `npm run build` e il `prebuild` non scatterebbe;
-- `deploy-to-web-default.js` e `deploy-to-web-camminiditalia.js`, che lo invocano via `run()`;
+- `deploy-to-web-default.js`, `deploy-to-web-camminiditalia.js` e `deploy-to-web-forestas.js`, che lo invocano via `run()`;
 - il passo prima di `Build` in `.github/workflows/preview.yml`;
 - `runIonicBuild()` nel `gulpfile.js`.
 
@@ -173,7 +183,7 @@ quando una build si ferma perché non coincidono. È il suo scopo, ma è una ret
 controllo a monte.
 
 E **togliere un tema dal repo non lo toglie dalla produzione**: nessuno dei deploy cancella —
-`deploy-to-web-default.js` e `-camminiditalia.js` usano `rsync` senza `--delete`, gli altri tre
+`deploy-to-web-default.js`, `-camminiditalia.js` e `-forestas.js` usano `rsync` senza `--delete`, gli altri tre
 (`deploy-cai-to-web`, `deploy-to-web-verbose`, `deploy-to-web-assets`) copiano con `scp -r`, che
 non cancella per costruzione. Il file resta quindi sul server. Disattivare un cliente sono due operazioni —
 vedi [build-e-deploy-web](build-e-deploy-web.md).
@@ -187,8 +197,11 @@ interrompe**.
 
 ## Debito noto
 
-- **Nessuna copertura CI o E2E sulla configuration `camminiditalia`**: un refactor in `wm-core` che
-  rinomini o sposti i file `.camminiditalia.ts` la rompe in silenzio.
+- **Il titolo del pannello scorre via in tutte le altre app** (oc:9244): in `map.page.html` il suo
+  `<div header>` è annidato in altri `@if`, e Angular non lo proietta nello slot `[header]`. Corretto
+  solo per Forestas, che lo ha chiesto: per gli altri cambierebbe la resa.
+- **Nessun test e nessun controllo sulle PR costruisce la configuration `forestas`** (oc:9244): la
+  costruisce solo il deploy su `main`. `camminiditalia` invece ha i suoi E2E sulle PR (oc:9073).
 - **Le icone dei filtri sono a metà** (oc:8414): il developer ha fornito le SVG esatte del sito solo
   per Lunghezza, Tipologia, Temi e Stagioni; Portata e Regioni sono ricreate a mano.
 - **`route-filters.cy.ts` è scritto ma non è mai stato eseguito** (oc:8414), né in CI né in locale.
