@@ -2,7 +2,7 @@
 
 ## Come funziona oggi
 
-Ci sono **due deploy web separati**: `deploy-to-web-default.js` e `deploy-to-web-camminiditalia.js`, quest'ultimo con output in `www-camminiditalia/` per non sovrascrivere `www/`. Entrambi usano `--configuration=production` — il secondo combinato con `camminiditalia`.
+Ci sono **tre deploy web separati**: `deploy-to-web-default.js`, `deploy-to-web-camminiditalia.js` e `deploy-to-web-forestas.js` (oc:9244). Gli ultimi due hanno l'output in `www-camminiditalia/` e `www-forestas/`, per non sovrascrivere `www/`, e combinano `production` con la configuration del cliente. `npm run deploy-to-web` li lancia tutti e tre. Quello di Forestas senza argomenti esclude `assets`; `npm run deploy-to-web-forestas-full` pubblica tutto e si lancia a mano quando cambia un asset.
 
 Gli script includono già la build: `npm run deploy-to-web` chiama `ionic build` internamente, quindi in CI non serve uno step di build separato.
 
@@ -25,11 +25,11 @@ Sul branch RDO è poi emerso un errore in più (`ion-segment`/`SegmentValue` in 
 
 ## Il deploy aggiunge e sovrascrive, non cancella
 
-**Nessuno dei cinque percorsi di deploy cancella**, ma per due meccanismi diversi:
+**Nessuno dei sei percorsi di deploy cancella**, ma per due meccanismi diversi:
 
 | deploy | come copia |
 |---|---|
-| `deploy-to-web-default.js`, `deploy-to-web-camminiditalia.js` | `rsync` con `RSYNC_ARGS = ['-av', '--exclude', 'assets']`, **senza `--delete`** |
+| `deploy-to-web-default.js`, `deploy-to-web-camminiditalia.js`, `deploy-to-web-forestas.js` | `rsync` con `RSYNC_ARGS = ['-av', '--exclude', 'assets']`, **senza `--delete`** |
 | `deploy-cai-to-web`, `deploy-to-web-verbose`, `deploy-to-web-assets` | `scp -r`, che non cancella per costruzione |
 
 Un file tolto dal repo resta quindi sul server finché qualcuno non lo cancella a mano, qualunque
@@ -43,18 +43,19 @@ Il flag non è stato aggiunto di proposito (oc:8613): su un percorso sbagliato `
 quello che trova, quindi va introdotto e provato per conto suo, non di passaggio.
 
 **La conclusione vale anche per `wm-webapp`, ma il meccanismo è diverso**: lì solo
-`deploy-camminiditalia.js` usa `rsync` con gli stessi `RSYNC_ARGS`, mentre `deploy-default.js`
-copia con `scp -r`. Nessuno dei due cancella, quindi l'esito è identico — ma non è «la stessa
+`deploy-camminiditalia.js` e `deploy-forestas.js` usano `rsync` con gli stessi `RSYNC_ARGS`, mentre `deploy-default.js`
+copia con `scp -r`. Nessuno cancella, quindi l'esito è identico — ma non è «la stessa
 riga», e chi ci andasse a cercare `RSYNC_ARGS` non lo troverebbe.
 
 ## Sardegna Sentieri sulla versione per telefoni
 
-Da telefono `map.sardegnasentieri.it` riceve il bundle di `mobile.webmapp.it` **senza cambiare
-indirizzo** (oc:9169, oc:9170). La regola sta sul server, in
-`/etc/apache2/oc9169/map-mobile.conf`: ai telefoni serve `/var/www/html/mobile.webmapp.it/`
+Da telefono `map.sardegnasentieri.it` riceve il bundle web dell'app con la variante `.forestas`
+**senza cambiare indirizzo** (oc:9169, oc:9170, oc:9244). La regola sta sul server, in
+`/etc/apache2/oc9169/map-mobile.conf`: ai telefoni serve `/var/www/html/mobile.forestas.webmapp.it/`
 attraverso l'alias interno `/__mobile_internal__/`. È accesa finché esiste il file
 `/etc/apache2/oc9169/mobile-on`, che Apache controlla a ogni richiesta (nessun reload per
 accendere o spegnere); l'header `X-Oc9169-Mobile: 1` la forza per provarla prima di accendere.
+`deploy-to-web-default` da solo non aggiorna quei telefoni.
 `redirect-32.conf` manda la vecchia webapp 32 su `map.sardegnasentieri.it`.
 
 - **Stesso hostname, non un redirect a `mobile.webmapp.it`** (oc:9170): lo shard si sceglie da
@@ -66,6 +67,8 @@ accendere o spegnere); l'header `X-Oc9169-Mobile: 1` la forza per provarla prima
   si scarta perché la webapp ha una sola route e l'app non ha una route `**`: un percorso
   sconosciuto copiato alla lettera farebbe fallire la prima navigazione. Una regola Apache non può
   farlo, perché la parte dopo `#` non arriva al server.
+- **Fino a oc:9244 la cartella era `mobile.webmapp.it/`**, comune a tutti: la variante `.forestas` è
+  compilata nel bundle, quindi ne serve uno a parte.
 - **Ritorno indietro** (oc:9170): `rm /etc/apache2/oc9169/mobile-on` per i telefoni di Sardegna
   Sentieri; per il bundle, un nuovo deploy dal commit precedente. Una copia della cartella sul server
   prima del deploy è stata scartata: il rideploy basta, e non aggiunge passi su un server di
