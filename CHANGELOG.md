@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.0.1](https://github.com/webmappsrl/webmapp-app/compare/v4.0.0...v4.0.1) (2026-12-31)
+
+
+### Miscellaneous
+
+* enrich changelog with commit descriptions ([66a5fa6](https://github.com/webmappsrl/webmapp-app/commit/66a5fa6639538d0f1f08af98abd09a0307b7d3b8))
+* enrich changelog with commit descriptions ([0a4c218](https://github.com/webmappsrl/webmapp-app/commit/0a4c21818be5729b0f1d5535065b1bd704470fb9))
+* enrich changelog with commit descriptions ([6b806ca](https://github.com/webmappsrl/webmapp-app/commit/6b806caed08db7c2fb0aace6fc65bd071b931ce8))
+* **map-core:** changelog for bump to f567aa4 ([0cf8e1a](https://github.com/webmappsrl/webmapp-app/commit/0cf8e1a33a3e88fdcb93ecbfbee5c201571ce736))
+* **oc:9244:** bandierina e titolo fermo nell'app forestas ([#256](https://github.com/webmappsrl/webmapp-app/issues/256)) ([90f99a6](https://github.com/webmappsrl/webmapp-app/commit/90f99a692e204c53d5de43b7e04146c4fec5df4c))
+* tolto release-as dopo la release 4.0.0 ([32d5e94](https://github.com/webmappsrl/webmapp-app/commit/32d5e94c8e516a99485bb098b0799248f33ae698))
+* **wm-core:** changelog for bump to f5b777e ([227374e](https://github.com/webmappsrl/webmapp-app/commit/227374e09aba320a26ba3102492019dd38a54409))
+
 ## [4.0.0](https://github.com/webmappsrl/webmapp-app/compare/v3.1.19...v4.0.0) (2026-12-17)
 
 
