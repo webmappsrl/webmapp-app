@@ -6,13 +6,61 @@
 ### Miscellaneous
 
 * enrich changelog with commit descriptions ([66a5fa6](https://github.com/webmappsrl/webmapp-app/commit/66a5fa6639538d0f1f08af98abd09a0307b7d3b8))
-* enrich changelog with commit descriptions ([0a4c218](https://github.com/webmappsrl/webmapp-app/commit/0a4c21818be5729b0f1d5535065b1bd704470fb9))
 * enrich changelog with commit descriptions ([6b806ca](https://github.com/webmappsrl/webmapp-app/commit/6b806caed08db7c2fb0aace6fc65bd071b931ce8))
-* **map-core:** changelog for bump to f567aa4 ([0cf8e1a](https://github.com/webmappsrl/webmapp-app/commit/0cf8e1a33a3e88fdcb93ecbfbee5c201571ce736))
-* **oc:9244:** bandierina e titolo fermo nell'app forestas ([#256](https://github.com/webmappsrl/webmapp-app/issues/256)) ([90f99a6](https://github.com/webmappsrl/webmapp-app/commit/90f99a692e204c53d5de43b7e04146c4fec5df4c))
-* tolto release-as dopo la release 4.0.0 ([32d5e94](https://github.com/webmappsrl/webmapp-app/commit/32d5e94c8e516a99485bb098b0799248f33ae698))
+* **<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>:** bandierina e titolo fermo nell'app forestas ([#256](https://github.com/webmappsrl/webmapp-app/issues/256)) ([90f99a6](https://github.com/webmappsrl/webmapp-app/commit/90f99a692e204c53d5de43b7e04146c4fec5df4c))
+<!-- COMMIT_DESC -->
+    
+    * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): bandierina e titolo fermo nell'app forestas
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): chiusura dell'overview
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): variante forestas nella documentazione
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): puntatore di wm-core
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    * Updated submodule core/src/app/shared/wm-core
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>
 * **wm-core:** changelog for bump to f5b777e ([227374e](https://github.com/webmappsrl/webmapp-app/commit/227374e09aba320a26ba3102492019dd38a54409))
-
+<!-- COMMIT_DESC -->
+    
+    - feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): bandierina e codice catastale nella variante forestas (#231)
+    * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): bandierina e codice catastale nella variante forestas
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): chiusura dell'overview
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    * docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/9244" target="_blank" rel="noopener noreferrer">OC[9244]</a>): variante forestas nella documentazione
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01TthDLk96zpX3aJU7prNXrj
+    
+    ---------
+    
+    Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>
+    - feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9245" target="_blank" rel="noopener noreferrer">OC[9245]</a>): larghezza della home in una variabile e elenco che segue la mappa (#230)
+    I temi di Sardegna Sentieri e Forestas impostano --wm-home-panel-width al posto dei 521px ripetuti; wm-features-in-viewport non si sposta più da sé, perché con la home aperta è la mappa a restringersi.
+    
+    Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>
 ## [4.0.0](https://github.com/webmappsrl/webmapp-app/compare/v3.1.19...v4.0.0) (2026-12-17)
 
 
@@ -69,7 +117,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-
 ### Bug Fixes
 
 * **troncamento-descrizione-tab-description:** descrizione a righe intere con «…» e animazione ([#253](https://github.com/webmappsrl/webmapp-app/issues/253)) ([d5e0dfa](https://github.com/webmappsrl/webmapp-app/commit/d5e0dfa3b04548d099bac5030be23a01e6257bf3))
@@ -89,7 +136,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-
 * enrich changelog with commit descriptions ([d5111da](https://github.com/webmappsrl/webmapp-app/commit/d5111da5b74fd0f5c1a0acc0128be04336e12a2e))
 <!-- COMMIT_DESC -->
     
@@ -116,7 +162,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): le tracce compaiono alla prima apertura della mappa (#70)
     * fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9073" target="_blank" rel="noopener noreferrer">OC[9073]</a>): le tracce compaiono alla prima apertura della mappa
@@ -391,7 +436,6 @@
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-* **wm-core:** changelog for bump to 0dbfb08 ([ab06adb](https://github.com/webmappsrl/webmapp-app/commit/ab06adbcf0dc914c1fc4eb3646519d14ed1d2630))
 <!-- COMMIT_DESC -->
     
     - docs(<a href="https://orchestrator.maphub.it/resources/customer-stories/8998" target="_blank" rel="noopener noreferrer">OC[8998]</a>): icons.json di GeoHub sta in geohub/icons/<app>.json
@@ -514,7 +558,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-## [3.1.19](https://github.com/webmappsrl/webmapp-app/compare/v3.1.18...v3.1.19) (2026-11-05)
 
 
 ### Features
@@ -588,7 +631,6 @@
     Claude-Session: https://claude.ai/code/session_01TthDLjLX4gBpCDLX65Zr3n
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-* enrich changelog with commit descriptions ([dfb051c](https://github.com/webmappsrl/webmapp-app/commit/dfb051cee5a92a67efd744929655c8b70511782a))
 <!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/8918" target="_blank" rel="noopener noreferrer">OC[8918]</a>): tappe e km senza varianti nella card e nel passaporto camminiditalia
@@ -1702,7 +1744,6 @@
     Co-authored-by: Claude Sonnet 5 <noreply@anthropic.com>
     Co-authored-by: Rubens <122286591+RubensGarofalo@users.noreply.github.com>
     Co-authored-by: Cursor <cursoragent@cursor.com>
-<!-- COMMIT_DESC -->
     
     test-e2e.yml only overwrote appId (to 52) while leaving shardName
     untouched. Since commit bbb20b43 changed the local dev default
@@ -2168,7 +2209,6 @@
         - Implemented thorough validation and logging for PostHog properties initialization.
         - Introduced `forRoot` method to `WmCoreModule` for module configuration with `appVersion`, `environment`, `posthog`, and optional `translations`.
         - Ensured app initialization robustness by handling errors gracefully during initialization.
-
         chore(swiper): ✨ enhance swiper component styles and functionality
 
         - Updated `profile-auth.component.scss` to improve bullet styles for Swiper pagination, enhancing visual feedback for active and inactive states.
@@ -2356,7 +2396,6 @@
         - refactor(modal-release-update): ✨ rename productionVersion to gitVersion
         The `productionVersion` input has been renamed to `gitVersion` across several components to better reflect its purpose. Updated the modal-release-update component and related service logic accordingly.
         fix(device.service): 🐛 modify checkIfUpdateNeeded to return boolean
-
         Changed the function `checkIfUpdateNeeded` to consistently return a boolean value, avoiding null returns and ensuring a more predictable flow.
 
         refactor(store): 🔥 remove unused APP_VERSION injection
