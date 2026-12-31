@@ -28,7 +28,7 @@
     "yargs": "^16.2.0"
   },
   "name": "webmapp-app",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "author": "Webmapp S.r.l.",
   "homepage": "https://webmapp.it/",
   "scripts": {

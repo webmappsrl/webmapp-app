@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.2](https://github.com/webmappsrl/webmapp-app/compare/v4.0.1...v4.0.2) (2026-12-31)
+
+
+### Miscellaneous
+
+* enrich changelog with commit descriptions ([e8ac17a](https://github.com/webmappsrl/webmapp-app/commit/e8ac17aabff68a6bc7d35ec8e8ae22b5b8524ffa))
+
 ## [4.0.1](https://github.com/webmappsrl/webmapp-app/compare/v4.0.0...v4.0.1) (2026-12-31)
 
 
