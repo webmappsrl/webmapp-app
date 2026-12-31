@@ -36,7 +36,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     * chore(<a href="https://orchestrator.maphub.it/resources/customer-stories/9170" target="_blank" rel="noopener noreferrer">OC[9170]</a>): wm-types a 08c3a10, indirizzi nuovi di forestas
     
@@ -77,10 +76,8 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-### Miscellaneous
 
 * enrich changelog with commit descriptions ([d5111da](https://github.com/webmappsrl/webmapp-app/commit/d5111da5b74fd0f5c1a0acc0128be04336e12a2e))
-* **map-core:** changelog for bump to 02a86a5 ([ae55d86](https://github.com/webmappsrl/webmapp-app/commit/ae55d86621e772b94ba459e7fe7672d896fcbd67))
 <!-- COMMIT_DESC -->
     
     - fix(<a href="https://orchestrator.maphub.it/resources/customer-stories/9044" target="_blank" rel="noopener noreferrer">OC[9044]</a>): ref delle tracce tradotto sulla mappa (#68)
@@ -379,7 +376,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 * **wm-core:** changelog for bump to 0dbfb08 ([ab06adb](https://github.com/webmappsrl/webmapp-app/commit/ab06adbcf0dc914c1fc4eb3646519d14ed1d2630))
@@ -432,7 +428,6 @@
     ---------
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     - Link «Apri PDF» della traccia: API dello shard e colore primary (<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>) (#226)
     * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>): link «Apri PDF» dalla rotta print dello shard, in wm-core
@@ -487,7 +482,6 @@
     
     Co-authored-by: peppedeka <giuseppebonfanti@webmapp.it>
     Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
-<!-- COMMIT_DESC -->
     
     - Link «Apri PDF» della traccia: API dello shard e colore primary (<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>) (#37)
     * feat(<a href="https://orchestrator.maphub.it/resources/customer-stories/9094" target="_blank" rel="noopener noreferrer">OC[9094]</a>): ec_pdf_enabled in OPTIONS, print_track_enable deprecato
@@ -581,7 +575,6 @@
     Claude-Session: https://claude.ai/code/session_01TthDLjLX4gBpCDLX65Zr3n
     
     Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-
 * enrich changelog with commit descriptions ([dfb051c](https://github.com/webmappsrl/webmapp-app/commit/dfb051cee5a92a67efd744929655c8b70511782a))
 <!-- COMMIT_DESC -->
     
@@ -659,7 +652,6 @@
     - Docs: cantiere, pagina di conoscenza, varianti per shard.
     
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-
 ### Bug Fixes
 
 * **map-core:** zoom sulla posizione con «Inizia il cammino» ([c55082d](https://github.com/webmappsrl/webmapp-app/commit/c55082dd5cd02fd234d95a16f761165902d47a68))
@@ -1697,7 +1689,6 @@
     Co-authored-by: Claude Sonnet 5 <noreply@anthropic.com>
     Co-authored-by: Rubens <122286591+RubensGarofalo@users.noreply.github.com>
     Co-authored-by: Cursor <cursoragent@cursor.com>
-* inject shardName alongside appId for E2E CI environment ([#214](https://github.com/webmappsrl/webmapp-app/issues/214)) ([a1eba3d](https://github.com/webmappsrl/webmapp-app/commit/a1eba3d62b39f7c8b58f3c2e9a8e2511740b30d7))
 <!-- COMMIT_DESC -->
     
     test-e2e.yml only overwrote appId (to 52) while leaving shardName
@@ -2158,7 +2149,6 @@
         - Implement module constructor to invoke `register()`, ensuring swiper elements are properly initialized during module loading.
         - This change allows for enhanced carousel and slider capabilities within the module.
         feat(initialization): ✨ enhance environment and posthog configuration
-
         - Replaced inline `EnvironmentConfig` interface with imported `Environment` type from `@wm-types/environment`.
         - Introduced `ENVIRONMENT_CONFIG` token for dependency injection of environment configurations.
         - Added initialization logic for `EnvironmentService` and `PosthogCapacitorClient` in `WmCoreModule`.
@@ -2352,7 +2342,6 @@
         This change improves the ability to differentiate between mobile app environments and browser-based environments, which can be critical for certain app behaviors and optimizations.
         - refactor(modal-release-update): ✨ rename productionVersion to gitVersion
         The `productionVersion` input has been renamed to `gitVersion` across several components to better reflect its purpose. Updated the modal-release-update component and related service logic accordingly.
-
         fix(device.service): 🐛 modify checkIfUpdateNeeded to return boolean
 
         Changed the function `checkIfUpdateNeeded` to consistently return a boolean value, avoiding null returns and ensuring a more predictable flow.
